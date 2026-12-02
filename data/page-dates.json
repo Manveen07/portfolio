@@ -1,11 +1,11 @@
 {
   "/": {
-    "date": "2026-11-24",
-    "hash": "92feaa4881941db2"
+    "date": "2026-12-02",
+    "hash": "6f1a2757e3cf09ed"
   },
   "/writing": {
     "date": "2026-12-02",
-    "hash": "41f6825a3585a617"
+    "hash": "bd9ba2d9eb6606f0"
   },
   "/how-i-build": {
     "date": "2026-11-19",
@@ -17,7 +17,7 @@
   },
   "/writing/an-inbound-crm-on-hubspot-and-n8n": {
     "date": "2026-12-02",
-    "hash": "e588d487c2c7c25d"
+    "hash": "6e6fbfc8c7249bef"
   },
   "/writing/a-champion-tracker-that-can-say-it-isnt-sure": {
     "date": "2026-11-03",

@@ -1542,7 +1542,7 @@ test("the home page lists the three newest posts after the work: the titles only
   // 24 Nov: the inbound-CRM post (HubSpot + n8n) is the newest, so the drawings post moves behind "All writing" too.
   assert.deepEqual(items.map((m) => m[1]), ["an-inbound-crm-on-hubspot-and-n8n", "a-champion-tracker-that-can-say-it-isnt-sure", "149-tests-for-a-few-slack-buttons"], "not the three newest, newest first");
   // 24 Nov, later: its list title says what the page is about in plain words (the post became a drawn page).
-  assert.equal(items[0][2], "What happens after a demo form: lead routing I built on HubSpot and n8n");
+  assert.equal(items[0][2], "After a form or a cold email reply: lead routing I built on HubSpot and n8n");
   assert.equal(items[1][2], "A champion tracker that can say it isn&#x27;t sure");
   assert.equal(items[2][2], "How I test an n8n workflow before it goes live");
   assert.doesNotMatch(plain(w), /because of one week of green ticks|still crashed every morning/, "a flagged line is back");
@@ -1941,17 +1941,17 @@ test("the inbound CRM post: the numbers in the first two lines, eleven headings 
   // Trimmed 24 Nov ("to much text"): two words a non-technical reader needs, in one short paragraph.
   assert.match(opening[2], /^HubSpot is a CRM, where a sales team keeps its contacts, companies and deals\. n8n runs the automations/);
   assert.equal(opening.length, 3);
-  // Eleven sections under their headings, in order, then the list of other posts (2 Dec: the outbound hand-off section).
+  // Eleven sections under their headings, in order, then the list of other posts (2 Dec: the outbound hand-off is part of the story, after the rep's yes or no).
   const article = page.match(/<article[\s\S]*?<\/article>/)[0];
   const heads = [...article.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => plain(m[1]).trim());
   assert.deepEqual(heads, [
     "Priya fills in a form",
     "One team gets her, with a reason and a deadline",
     "The clock starts, and the rep says yes or no",
+    "The second way in: replies to cold email",
     "Mistake one: HubSpot made extra copies of every company",
     "Mistake two: my tidy-up job changed 44 companies outside the project",
     "300 leads in, counted at every step",
-    "Added 2 Dec: replies to cold email, in the same HubSpot",
     "What it doesn't do",
     "How I checked it, and the code",
     "More writing",

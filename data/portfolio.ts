@@ -794,9 +794,9 @@ export const INBOUND: {
   bands: { head: string; under: string; rows: InboundRow[]; note: string };
   sections: InboundSection[];
 } = {
-  // 81 characters: the share card sets a long title at 54px (app/writing/[slug]/opengraph-image.tsx).
-  title: "What happens after someone fills in your demo form, tested with 300 made-up leads",
-  lede: "When someone asks for a demo on a company's website, something has to decide who calls them back and how fast. I built that on HubSpot and n8n and tested it with 300 made-up leads. All 300 landed where my rules said they should.",
+  // 76 characters (2 Dec: both ways in, his words "so they get idea what we have built"): the share card sets a long title at 54px (app/writing/[slug]/opengraph-image.tsx).
+  title: "What happens after someone fills in your form or replies to your cold email",
+  lede: "When someone asks for a demo on a company's website, or replies to its cold email, something has to decide who follows up and how fast. I built that on HubSpot and n8n and tested it with 300 made-up leads. All 300 landed where my rules said they should.",
   /** The words before each click's label. */
   moreTag: "Read more:",
 
@@ -979,7 +979,7 @@ export const INBOUND: {
     {
       parts: [
         { t: "p", s: "All the leads here are made-up data, in a free HubSpot account and a copy of n8n I run myself. It has never handled a real lead." },
-        { t: "p", s: "What a business would get: every enquiry goes to one team with a written reason, those worth a call get a deadline, late ones are flagged, and a weekly report counts what happened." },
+        { t: "p", s: "What a business would get: every enquiry goes to one team with a written reason, those worth a call get a deadline, late ones are flagged, and a weekly report counts what happened. Enquiries come in two ways: the website's forms, and replies to the company's cold email." },
         { t: "fig", fig: "route" },
         { t: "p", s: "HubSpot is a CRM, where a sales team keeps its contacts, companies and deals. n8n runs the automations: steps that happen by themselves, like when a form is sent." },
       ],
@@ -1124,6 +1124,34 @@ export const INBOUND: {
         },
       ],
     },
+    // The second way in (2 Dec 2026: written as part of the story, his words: "it should be in the same blog as a
+    // part of it", not a dated add-on). Sources, all in github.com/Manveen07/hubspot-n8n-inbound-crm at 3a05515:
+    // RULES.md "Outbound reply hand-off" (the labels and what each does, 4 h / 24 h answer times, outcomes, the agency
+    // never answers or books); RESULTS.md "Result, 1 Dec 2026 (feature 9)" (24 made-up replies, 13 of 13 then 24 of
+    // 24, the outbound tables: 21 replies, 14 hand-offs, median 25 min, 3 referrals, equal to the SQL recount; w1
+    // escalated 5 with 5 manager tasks, w2 0) and its "Code changed after these runs, and run again" paragraph (the
+    // bug, the 2 Dec rerun). The 25 minutes is test time: said as such.
+    {
+      parts: [
+        { t: "h2", s: "The second way in: replies to cold email" },
+        { t: "p", s: "Leads also come from cold email. An outbound agency emails people for the company, and when someone replies with interest, the agency hands the reply over. That hand-off is where good replies die: the rep sees it late, or without the emails before it." },
+        { t: "p", s: "So the same HubSpot takes those replies. The agency marks each reply with what it says: interested, a question, wrong person, no thanks or out of office. An interested reply or a question becomes a task for the rep who already owns that company, due in 4 hours, with the whole email thread in a note. A late one is flagged once, with a task for the rep's manager." },
+        { t: "p", s: "Not every reply goes to a rep. \"I'm not the right person, talk to Sam\" goes back to the agency as a task to email Sam, so no rep's time is spent on it. \"No thanks\" or \"unsubscribe\" marks the person as do-not-contact, and an out-of-office is ignored." },
+        { t: "p", s: "I tested it with 24 made-up replies, each sent twice: the second time wrote nothing. One bug got past my tests. A rep who marked the task done without recording an outcome left the hand-off \"open\", so that person's next reply reached no rep. A final review caught it, and it is fixed, tested and run live again." },
+      ],
+      more: [
+        {
+          label: "What the rep records, and what the report showed",
+          body: [
+            { t: "p", s: "The agency only hands over and measures. It never answers, books or chases for the company." },
+            { t: "p", s: "A rep closes a hand-off with an outcome: worked, meeting booked, not a fit, wrong person, already in the pipeline, or no response from the prospect. Every one except the first two needs a reason. A rep's \"wrong person\" also sends a task back to the agency to contact the person the reply names." },
+            { t: "p", s: "A neutral reply is handed over too, with 24 hours instead of 4. Someone who already came in through a form keeps their rep." },
+            { t: "p", s: "Live test: 5 hand-offs were left open past their deadline on purpose. The first check flagged all 5 and made 5 manager tasks; a second check flagged 0 more." },
+            { t: "p", s: "The weekly report shows replies next to form leads. It counted 21 replies (the out-of-office ones are never stored), 14 hand-offs, 3 sent back to the agency, and a median of 25 minutes to the rep's first answer. That is test time, not how fast a real rep is. The numbers matched a separate recount in SQL." },
+          ],
+        },
+      ],
+    },
     // 5
     {
       parts: [
@@ -1225,33 +1253,6 @@ export const INBOUND: {
             },
             { t: "p", s: "The test is a one-sided Fisher exact test of the top band against the bottom band, and it gives p < 0.001." },
             { t: "p", s: 'For win rate the report says "not enough data". The top band had 22 closed deals and the bottom band 2, and the report wants 10 in each before it gives a p-value.' },
-          ],
-        },
-      ],
-    },
-    // 8. Added 2 Dec 2026 (his words: "update blog as well", after the hand-off was pushed). Sources, all in
-    // github.com/Manveen07/hubspot-n8n-inbound-crm at 3a05515: RULES.md "Outbound reply hand-off" (the labels and what
-    // each does, 4 h / 24 h answer times, outcomes, the agency never answers or books); RESULTS.md "Result, 1 Dec 2026
-    // (feature 9)" (24 made-up replies, 13 of 13 then 24 of 24, the outbound tables: 21 replies, 14 hand-offs, median 25
-    // min, 3 referrals, equal to the SQL recount; w1 escalated 5 with 5 manager tasks, w2 0) and its "Code changed after
-    // these runs, and run again" paragraph (the bug, the 2 Dec rerun). The 25 minutes is test time: said as such.
-    {
-      parts: [
-        { t: "h2", s: "Added 2 Dec: replies to cold email, in the same HubSpot" },
-        { t: "p", s: "Leads also come from an outbound agency's cold email: someone replies with interest, and the agency hands the reply to the company's reps. That is where good replies die, because the rep sees it late or without context." },
-        { t: "p", s: "Now the same HubSpot takes those replies. An interested reply or a question becomes a task for the rep who already owns that company, due in 4 hours, with the email thread in a note. \"Wrong person\" goes back to the agency, an unsubscribe gets a do-not-contact mark, and an out-of-office is ignored." },
-        { t: "p", s: "Tested with 24 made-up replies sent twice: the second time wrote nothing. A late hand-off is flagged once, with a task for the rep's manager, and the weekly report shows inbound and outbound side by side." },
-        { t: "p", s: "A final review found a real bug: a task marked done without an outcome left the hand-off \"open\", so the next reply from that person reached no rep. Fixed, tested and run live again." },
-      ],
-      more: [
-        {
-          label: "What the rep records, and what the report showed",
-          body: [
-            { t: "p", s: "The agency only hands over and measures. It never answers, books or chases for the company." },
-            { t: "p", s: "A rep closes a hand-off with an outcome: worked, meeting booked, not a fit, wrong person, already in the pipeline, or no response from the prospect. Every one except the first two needs a reason. \"Wrong person\" opens a task for the agency to contact the person the reply names." },
-            { t: "p", s: "A neutral reply is handed over too, with 24 hours instead of 4. Someone who already came in through a form keeps their rep." },
-            { t: "p", s: "Live test: 5 hand-offs were left open past their deadline on purpose. The first check flagged all 5 and made 5 manager tasks; a second check flagged 0 more." },
-            { t: "p", s: "The report counted 21 replies (the out-of-office ones are never stored), 14 hand-offs, 3 sent back to the agency, and a median of 25 minutes to the rep's first answer. That is test time, not how fast a real rep is. The numbers matched a separate recount in SQL." },
           ],
         },
       ],

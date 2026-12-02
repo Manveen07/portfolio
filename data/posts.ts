@@ -67,8 +67,8 @@ export const POSTS: Post[] = [
     // reason, the step rates, the on-time table by team, google's 72 leads and 7 wins). The technical detail of draft 1
     // sits behind closed "read more" clicks and is whole in the markdown copy (lib/md/posts.ts).
     title: INBOUND.title,
-    cardTitle: "What happens after a demo form: lead routing I built on HubSpot and n8n",
-    line: "One made-up lead followed from the form to the weekly report, then 300 more to test it. Since 2 Dec it also takes replies an outbound agency hands over.",
+    cardTitle: "After a form or a cold email reply: lead routing I built on HubSpot and n8n",
+    line: "One made-up lead followed from the form to the weekly report, then 300 more to test it, plus replies to cold email in the same HubSpot.",
     date: "2026-11-24",
     // Cut to 5 minutes 24 Nov (his words: "a five minute read is a mark that I want to reach"): about 1,500 words on
     // the open path. Before: 2,240 after the first trim ("to much text"), and about 2,720
