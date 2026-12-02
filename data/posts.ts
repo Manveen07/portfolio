@@ -68,13 +68,13 @@ export const POSTS: Post[] = [
     // sits behind closed "read more" clicks and is whole in the markdown copy (lib/md/posts.ts).
     title: INBOUND.title,
     cardTitle: "What happens after a demo form: lead routing I built on HubSpot and n8n",
-    line: "One made-up lead followed from the form to the weekly report, then 300 more to test it.",
+    line: "One made-up lead followed from the form to the weekly report, then 300 more to test it. Since 2 Dec it also takes replies an outbound agency hands over.",
     date: "2026-11-24",
     // Cut to 5 minutes 24 Nov (his words: "a five minute read is a mark that I want to reach"): about 1,500 words on
     // the open path. Before: 2,240 after the first trim ("to much text"), and about 2,720
     // with every figure's words after the review round (plain definitions and the notes that say what a number is), so
-    // 10 is the least it allows.
-    readMins: 5,
+    // 10 is the least it allows. 2 Dec: the outbound hand-off section adds about 180 open words (about 1,680), so 6.
+    readMins: 6,
     tags: ["hubspot", "n8n", "revops"],
     summary: INBOUND.lede,
     body: { component: "inbound-crm" },

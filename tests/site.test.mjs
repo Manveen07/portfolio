@@ -1571,7 +1571,7 @@ test("the writing index lists every post newest first, with the date each one sh
   const html = markup("writing.html");
   const items = [...html.matchAll(/<li><a href="\/writing\/([a-z0-9-]+)"><p class="small">([^<]*)<\/p><h2 class="h3">/g)].map((m) => [m[1], m[2]]);
   assert.deepEqual(items, [
-    ["an-inbound-crm-on-hubspot-and-n8n", "24 November 2026 · 5 min read"],
+    ["an-inbound-crm-on-hubspot-and-n8n", "24 November 2026 · 6 min read"],
     ["a-champion-tracker-that-can-say-it-isnt-sure", "3 November 2026 · 3 min read"],
     ["149-tests-for-a-few-slack-buttons", "25 October 2026 · 3 min read"],
     ["marking-the-ais-homework", "Marked 26 Sep 2026 · 2 min read"],
@@ -1910,7 +1910,7 @@ const inboundOpen = () => postBody(IN_SLUG).replace(/<details class="more"[\s\S]
 const widths = (html) => [...html.matchAll(/--w:([\d.]+)/g)].map((m) => +m[1]);
 const near = (a, b) => Math.abs(a - b) < 0.0001;
 
-test("the inbound CRM post: the numbers in the first two lines, ten headings in order, always made-up data", () => {
+test("the inbound CRM post: the numbers in the first two lines, eleven headings in order, always made-up data", () => {
   const I = INBOUND;
   const page = markup(IN_PAGE);
   const body = postBody(IN_SLUG);
@@ -1941,7 +1941,7 @@ test("the inbound CRM post: the numbers in the first two lines, ten headings in 
   // Trimmed 24 Nov ("to much text"): two words a non-technical reader needs, in one short paragraph.
   assert.match(opening[2], /^HubSpot is a CRM, where a sales team keeps its contacts, companies and deals\. n8n runs the automations/);
   assert.equal(opening.length, 3);
-  // Ten sections under their headings, in order, then the list of other posts.
+  // Eleven sections under their headings, in order, then the list of other posts (2 Dec: the outbound hand-off section).
   const article = page.match(/<article[\s\S]*?<\/article>/)[0];
   const heads = [...article.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => plain(m[1]).trim());
   assert.deepEqual(heads, [
@@ -1951,11 +1951,12 @@ test("the inbound CRM post: the numbers in the first two lines, ten headings in 
     "Mistake one: HubSpot made extra copies of every company",
     "Mistake two: my tidy-up job changed 44 companies outside the project",
     "300 leads in, counted at every step",
+    "Added 2 Dec: replies to cold email, in the same HubSpot",
     "What it doesn't do",
     "How I checked it, and the code",
     "More writing",
   ]);
-  assert.deepEqual(I.sections.flatMap((s) => s.parts.filter((p) => p.t === "h2").map((p) => p.s)), heads.slice(0, 8));
+  assert.deepEqual(I.sections.flatMap((s) => s.parts.filter((p) => p.t === "h2").map((p) => p.s)), heads.slice(0, 9));
   // The opening has no heading: the route sketch sits under two short paragraphs, with its own title.
   assert.ok(!I.sections[0].parts.some((p) => p.t === "h2"));
   assert.deepEqual(I.sections[0].parts.map((p) => p.t), ["p", "p", "fig", "p"]);
@@ -1971,7 +1972,7 @@ test("the inbound CRM post: the numbers in the first two lines, ten headings in 
   // came from.
   assert.equal(count(t, "Salesforce"), count(t, "Need SSO and Salesforce, budget approved."));
   assert.equal(count(t, /[Ll]inked[Ii]n/), 3, "LinkedIn is named outside the slip's line and the click on link tags");
-  assert.match(page, /· 5 min read · hubspot, n8n, revops<\/p>/);
+  assert.match(page, /· 6 min read · hubspot, n8n, revops<\/p>/);
 });
 
 test("the inbound CRM post: the mistakes, the caveat and the limits are on the open page, not behind a click", () => {
@@ -2018,12 +2019,12 @@ test("the inbound CRM post: the mistakes, the caveat and the limits are on the o
   assert.ok(open.indexOf("What it doesn't do") > open.indexOf("300 leads in, counted at every step"));
 });
 
-test("the inbound CRM post: fourteen read-more clicks, closed, labelled, whole in the markdown copy", () => {
+test("the inbound CRM post: fifteen read-more clicks, closed, labelled, whole in the markdown copy", () => {
   const I = INBOUND;
   const body = postBody(IN_SLUG);
   const labels = I.sections.flatMap((s) => s.more.map((m) => m.label));
-  assert.equal(labels.length, 14);
-  assert.equal(count(body, '<details class="more">'), 14);
+  assert.equal(labels.length, 15);
+  assert.equal(count(body, '<details class="more">'), 15);
   assert.doesNotMatch(body, /<details[^>]*\sopen/, "a click is open in the server HTML");
   const shown = [...body.matchAll(/<summary><span class="more-line"><span class="crm-more-tag">Read more:<\/span> <span class="more-label">([\s\S]*?)<\/span><\/span><span class="more-hint" aria-hidden="true"><\/span><\/summary>/g)].map((m) => plain(m[1]));
   assert.deepEqual(shown, labels);

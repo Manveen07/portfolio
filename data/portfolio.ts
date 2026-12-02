@@ -1229,6 +1229,33 @@ export const INBOUND: {
         },
       ],
     },
+    // 8. Added 2 Dec 2026 (his words: "update blog as well", after the hand-off was pushed). Sources, all in
+    // github.com/Manveen07/hubspot-n8n-inbound-crm at 3a05515: RULES.md "Outbound reply hand-off" (the labels and what
+    // each does, 4 h / 24 h answer times, outcomes, the agency never answers or books); RESULTS.md "Result, 1 Dec 2026
+    // (feature 9)" (24 made-up replies, 13 of 13 then 24 of 24, the outbound tables: 21 replies, 14 hand-offs, median 25
+    // min, 3 referrals, equal to the SQL recount; w1 escalated 5 with 5 manager tasks, w2 0) and its "Code changed after
+    // these runs, and run again" paragraph (the bug, the 2 Dec rerun). The 25 minutes is test time: said as such.
+    {
+      parts: [
+        { t: "h2", s: "Added 2 Dec: replies to cold email, in the same HubSpot" },
+        { t: "p", s: "Leads also come from an outbound agency's cold email: someone replies with interest, and the agency hands the reply to the company's reps. That is where good replies die, because the rep sees it late or without context." },
+        { t: "p", s: "Now the same HubSpot takes those replies. An interested reply or a question becomes a task for the rep who already owns that company, due in 4 hours, with the email thread in a note. \"Wrong person\" goes back to the agency, an unsubscribe gets a do-not-contact mark, and an out-of-office is ignored." },
+        { t: "p", s: "Tested with 24 made-up replies sent twice: the second time wrote nothing. A late hand-off is flagged once, with a task for the rep's manager, and the weekly report shows inbound and outbound side by side." },
+        { t: "p", s: "A final review found a real bug: a task marked done without an outcome left the hand-off \"open\", so the next reply from that person reached no rep. Fixed, tested and run live again." },
+      ],
+      more: [
+        {
+          label: "What the rep records, and what the report showed",
+          body: [
+            { t: "p", s: "The agency only hands over and measures. It never answers, books or chases for the company." },
+            { t: "p", s: "A rep closes a hand-off with an outcome: worked, meeting booked, not a fit, wrong person, already in the pipeline, or no response from the prospect. Every one except the first two needs a reason. \"Wrong person\" opens a task for the agency to contact the person the reply names." },
+            { t: "p", s: "A neutral reply is handed over too, with 24 hours instead of 4. Someone who already came in through a form keeps their rep." },
+            { t: "p", s: "Live test: 5 hand-offs were left open past their deadline on purpose. The first check flagged all 5 and made 5 manager tasks; a second check flagged 0 more." },
+            { t: "p", s: "The report counted 21 replies (the out-of-office ones are never stored), 14 hand-offs, 3 sent back to the agency, and a median of 25 minutes to the rep's first answer. That is test time, not how fast a real rep is. The numbers matched a separate recount in SQL." },
+          ],
+        },
+      ],
+    },
     // 9. The limits: an open list, never behind a click.
     {
       parts: [
@@ -1236,7 +1263,7 @@ export const INBOUND: {
         {
           t: "ul",
           items: [
-            "It has only handled made-up leads, in a free account with one user.",
+            "It has only handled made-up leads and replies, in a free account with one user.",
             "Deadlines are plain clock hours, so nights and weekends count.",
             "The three timers (late flag, nightly tidy-up, weekly report) are switched off. Switching them on is the account owner's decision, because two of them change HubSpot with nobody watching.",
             "Alerts when an automation fails are the next part, and they are not built yet.",
@@ -1264,7 +1291,7 @@ export const INBOUND: {
     {
       parts: [
         { t: "h2", s: "How I checked it, and the code" },
-        { t: "p", s: "I built it one part at a time and tested each part in the HubSpot test account before starting the next. 88 automated tests pass, every live check passed, and all 300 test leads went to the team the rules predicted." },
+        { t: "p", s: "I built it one part at a time and tested each part in the HubSpot test account before starting the next. 178 automated tests pass, every live check passed, and all 300 test leads went to the team the rules predicted." },
         { t: "p", s: "The automations, the rules in plain words, every test result and the tests are public: [github.com/Manveen07/hubspot-n8n-inbound-crm](https://github.com/Manveen07/hubspot-n8n-inbound-crm)." },
       ],
       more: [
@@ -1275,22 +1302,24 @@ export const INBOUND: {
               t: "table",
               head: ["What was checked", "Result"],
               rows: [
-                ["The rules on their own, automated tests", "88 pass"],
+                ["The rules on their own, automated tests", "178 pass"],
                 ["Sorting, company records and where a lead came from", "14 of 14 live checks"],
                 ["Late flag", "13 of 13"],
                 ["A rep's yes or no", "16 of 16"],
                 ["Nightly tidy-up", "20 of 20"],
                 ["Weekly report", "15 of 15, and equal to a separate recount"],
                 ["The 300 test leads", "300 of 300 went to the team the rules predicted"],
+                ["Agency replies, 24 sent twice", "13 of 13"],
+                ["Rep outcomes, late hand-offs and the report's outbound part", "24 of 24, and equal to a separate recount"],
               ],
             },
           ],
         },
         {
-          label: "The key on the two form addresses",
+          label: "The key on the addresses that accept data",
           body: [
-            { t: "p", s: "The two addresses that accept data (webhooks, web addresses another system posts to) need a shared secret in a header. Without it the request is refused with a 401 and nothing is written." },
-            { t: "p", s: "Tested live: a lead and a rep decision sent with no key, and with a wrong key, were refused every time and nothing changed in HubSpot." },
+            { t: "p", s: "The three addresses that accept data (webhooks, web addresses another system posts to: the form, a rep's decision and the agency's replies) need a shared secret in a header. Without it the request is refused with a 401 and nothing is written." },
+            { t: "p", s: "Tested live: a lead, a rep decision and an agency reply sent with no key, and with a wrong key, were refused every time and nothing changed in HubSpot." },
           ],
         },
       ],
