@@ -41,7 +41,9 @@ const IBMPlexMono = localFont({
 
 const TITLE = `Manveen Singh | ${ME.role}`;
 // The hero's h1 and its lines (2 Nov, verify loop round 2; version A of 15 Oct until then; two lines since round 4).
-const DESCRIPTION = `${HERO.headline} ${HERO.how.join(" ")}`;
+// 5 Dec: who and what first, so the ~155 characters Google shows name him (his yes: "sure go ahead").
+const WHO = "Manveen Singh, AI & GTM automation engineer in Delhi.";
+const DESCRIPTION = `${WHO} ${HERO.headline} ${HERO.how.join(" ")}`;
 
 export const metadata: Metadata = {
   title: TITLE,

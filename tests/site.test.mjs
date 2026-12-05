@@ -1029,7 +1029,9 @@ test("meta description and share text are current", () => {
   // Decoded since round 5 (2 Nov): the hero's second line has an apostrophe ("the agency's"), written &#x27; here.
   const desc = decodeText(head.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "");
   // Layout pass item 5: the head says what the hero says (2 Nov: the new h1 and its sentence; two lines since round 4).
-  assert.equal(desc, `${HERO.headline} ${HERO.how.join(" ")}`);
+  assert.equal(desc, `Manveen Singh, AI & GTM automation engineer in Delhi. ${HERO.headline} ${HERO.how.join(" ")}`);
+  // Google shows about 155 characters: name, title and the hero headline must all fit.
+  assert.ok(`Manveen Singh, AI & GTM automation engineer in Delhi. ${HERO.headline}`.length <= 155);
   assert.match(head, /<title>Manveen Singh \| GTM engineer<\/title>/);
   assert.doesNotMatch(head, /talk to each other|copies things between|copy-paste work between/);
   assert.doesNotMatch(head, /quote intake/i);
