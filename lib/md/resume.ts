@@ -13,7 +13,7 @@ export function resumeMarkdown(): string {
   const project = (p: (typeof r.projects)[number]) =>
     [
       `### ${p.name}`,
-      para([p.stack.join(", "), ...p.links.map((l) => link(l.label, l.href)), p.date].join(" · ")),
+      para([p.stack.join(", "), ...(p.note ? [p.note] : []), ...p.links.map((l) => link(l.label, l.href)), p.date].join(" · ")),
       list(p.bullets),
     ].join("\n\n");
   return [

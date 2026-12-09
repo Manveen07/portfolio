@@ -1,62 +1,54 @@
-sha256: 8e432cad95ef5f7b51899e2683f2b6fab5d223c6fc6ff6c1aa9858b87a16bfe2
-created: D:20261103190957+00'00'
+sha256: 6a094fae996bc4c6665b5f34259e324bf6a5900028d20bb8861342d413b0a247
+created: D:20261201103241+00'00'
 --- text
 Manveen Singh
-AI & GTM Automation Engineer · Clay, n8n, Python, LLM workflows
-Delhi, India (remote) · +91 9289644633 manveen9650@gmail.com
-LinkedIn
-github.com/Manveen07
-manveen.me
+GTM Engineer · I build lead finding, scoring, routing and follow-up systems, with a check before anything spends or
+sends
+Delhi, India (IST, UTC+5:30) · Can work US or European hours · Open to full-time remote or contract
++91 9289644633 · manveen9650@gmail.com · linkedin.com/in/manveen-singh-b9b7672a0 · github.com/Manveen07 · manveen.me
 Experience
-Precise Leads · Nov. 2025 – Present
+Precise Leads · Nov. 2025 - Present
 GTM Automation Engineer (outbound agency), full-time · Delhi, India · Remote
-–  Built a lead finder for 3 accounts (paused since 27 Oct): 31 Clay workflows posted new people to n8n by webhook; a daily
-Python job screened mail servers, ran a Claygent ICP check and an email waterfall, and wrote leads to client sheets. First 10
-days: 2,205 new people found, 1,000+ delivered with verified emails.
-–  Mapped a 34,044-company market through Clay for 0 data credits, cut 28% with a DNS mail-server check, and checked 24,506
-companies with Claygent at ~0.18 credits each (16,728 fits), after rewriting the shared prompt template that rejected good fits
-on wording and testing it on hand labels.
-–  Found 15,514 decision-makers at 8,639 companies and 12,030 verified emails (78%, in one batch) through a multi-provider
-waterfall (Tomba, LeadMagic, AI Ark, Clay, BounceBan) with per-provider caps and a spend ledger.
-–  Measured bounce rates by mail server across 505,461 sends (Mimecast 5.1%, Barracuda 2.4%, Google 0.5%) and built the
-result into the pipeline: risky servers are skipped before any paid lookup, 2,800+ people in the first 9 days.
-–  Built an unattended weekly Claude Code agent that ranked searches by lead quality and replies and swapped a weak one only
-after a gate passed (paused since 27 Oct; its one full run swapped nothing), and an LLM judge that checks each claim in a cold
-email against the research (300-email test set: the average email had 95.5% of its claims supported, none contradicted). Pipeline
-repo: 870+ tests.
-Caprae Capital Partners · Aug. 2025 – Jan. 2026
-Machine Learning Intern, internship · Remote (Glendale, US)
-–  Built data pipelines that normalized financial records for the firm's internal data engine, with validation that kept malformed
-ones out.
-–  Led a team of 3 building a recruitment automation platform: embeddings-based candidate ranking, an AI-scored video interview
-tool, and n8n automation of intake, scoring and scheduling.
+–  Built a lead finder for the agency and 2 clients: 31 Clay workflows fed n8n, and a daily Python job screened mail servers, ran a
+Claygent ICP check and an email waterfall. First 10 days: 2,205 people found, 1,000+ delivered with verified emails.
+–  Mapped a 34,044-company market through Clay for 0 data credits and cut 28% with a DNS mail-server (MX) check before
+paying for any AI scoring; then rewrote the shared Claygent qualification prompt from yes/no rules, which rejected good fits on
+wording, into a briefing tested on hand labels: it checked 24,506 companies.
+–  Built an AI check that picks which companies fit a LinkedIn campaign; it agreed with a separate Claude review on only 43 of 50
+sampled rows, under my 90% bar, so I held the list, added a second pass that rechecks each pick's evidence, and signed it off
+when a new sample of 50 came back 47 in agreement.
+–  Built Claude Code follow-up agents that run daily (since Oct. 2026): they pick up each lead who replied with interest to the
+agency's own outbound and is due a follow-up, read where the conversation stands and draft the next message; a person
+reviews, edits and approves each draft before it sends.
+–  Built two HubSpot integrations through n8n: a reply-event sync that writes last reply date, campaign and lead category into
+contact properties, and a daily sync from a client's HubSpot that rebuilds 80 exclusions and 501 pipeline companies each
+morning and blocks new customers in the sending tool. First check: 13 leads at 6 excluded companies in live campaigns, 5
+already emailed; all 13 came out.
+–  Built the agency's n8n failure alerts: an error workflow on 40 live workflows posts failures to Slack with the node, error and
+execution link. A daily health check compares replies and bounces with the webhook runs that received them; when I replayed
+13 Oct's data, a day our webhook had dropped a reply, it flagged the miss.
+Caprae Capital Partners · Aug. 2025 - Jan. 2026
+Machine Learning Intern · Remote (Glendale, US)
+–  Led a team of 3 building a recruitment platform (n8n intake, scoring and scheduling, embeddings-based ranking); it cut the
+recruiting team's resume screening from 10 to 3 hours a week.
 Projects
-drawing-proof | Python, Gemini, structured outputs, evals · 2026
-–  Reads engineering-drawing PDFs into a quote sheet with the source text for every value, and flags what the drawing doesn't state
-instead of guessing. Hand-checked on 23 public drawings: 7 wrong of 419 values.
-leadlens | Python, Pydantic, LLM-as-judge · write-up · 2026
-–  LLM classifier for AI-engineering job posts. Fixed failure modes through the output schema instead of prompt rules, and caught
-answer leakage in my own eval, then published the lower score (a later audit found two more leaks, so it needs a re-run).
-Personal AI ops | Claude Code, n8n, Python, Gmail and Slack APIs · 2026
-–  Scheduled agents I run for myself: a Slack inbound monitor that reads 312 community channels plus Reddit and LinkedIn every
-day (an LLM judge went through 4,705 threads in one run) and emails me the few opportunities worth acting on; an Upwork
-alert judge that labels every job alert and drafts proposals for the good ones; and a task tracker with Slack buttons.
-Tender Radar | Python, LLM classification, GitHub Actions · source · 2026
-–  Daily UK public-sector tender finder: pulls new notices; an LLM scored each one against 7 trade profiles until its API key was
-suspended in September.
-Education
-Maharaja Surajmal Institute of Technology · GPA 8.6/10
-Bachelor of Technology in Computer Science · Nov. 2022 – Aug. 2026
+Inbound CRM | HubSpot API, n8n, JavaScript · synthetic data · manveen.me/writing/an-inbound-crm-on-hubspot-and-n8n · 2026
+–  A form webhook scores each lead on fit and intent, routes it to one of 7 queues and writes HubSpot: the contact, one company
+per domain, a deal for sales-ready leads and a first-touch task due by SLA. The first live run caught HubSpot's own company
+auto-create making a second company for every domain; after writing the company first, a replay of 20 leads, sent twice, passed
+8 of 8 checks.
+–  Added rep accept and reject with a reason, an SLA watchdog, nightly data hygiene and a weekly funnel report. Tested with 300
+made-up leads: all 300 landed where my rules said they should.
 Skills
-GTM & data: Clay (workflows, Claygent, Audiences, API/CLI, webhooks), n8n, Smartlead, HubSpot, BounceBan, LeadMagic, AI
-Ark, web scraping
-AI & LLM: Claude Code agents, prompt and agent design, structured outputs, evals and LLM-as-judge, embeddings
-Languages: Python, TypeScript/JavaScript, SQL
-Backend & tools: FastAPI, Next.js, Node.js, PostgreSQL, Docker, Git, CI/CD, PyTorch, scikit-learn
+GTM: n8n (webhooks, Code nodes, error workflows), Clay (waterfalls, Claygent), HubSpot (API), Apollo, Smartlead, Make
+AI & LLM: Claude Code agents, Claude API (in n8n), Gemini API, Claygent prompt design, LLM-as-judge evals, human review steps
+Code: Python, JavaScript/TypeScript, SQL, JSON, REST APIs, webhooks, Git, GitHub Actions, Docker, Playwright
+Education
+Maharaja Surajmal Institute of Technology · Nov. 2022 - Aug. 2026
+Bachelor of Technology in Computer Science · GPA 8.6/10
 --- links
 mailto:manveen9650@gmail.com
 https://www.linkedin.com/in/manveen-singh-b9b7672a0
 https://github.com/Manveen07
 https://manveen.me/
-https://manveen.me/writing/schema-as-eval-spec
-https://github.com/Manveen07/tender-radar-showcase
+https://manveen.me/writing/an-inbound-crm-on-hubspot-and-n8n

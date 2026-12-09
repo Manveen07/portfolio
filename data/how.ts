@@ -406,7 +406,7 @@ export const SKILLS: Skill[] = [
   // NERD.clay[0] (SOURCES.md row 9: 31 loops across 3 accounts), past tense: the searches paused on 27 Oct.
   // Jury (9 Nov, late, hiring manager): "3 accounts" read as 3 target accounts, and "until 27 Oct" as broken; NERD.clay[0]
   // says why it stopped ("paused to save search quota").
-  { id: "skill-finder", title: "Clay lead finder", line: "My 31 Clay workflows found new people on a schedule for the agency and 2 clients until 27 Oct, when the searches paused to save search quota." },
+  { id: "skill-finder", title: "Clay lead finder", line: "My lead finder started as 31 Clay workflows finding new people on a schedule for the agency and 2 clients, paused on 27 Oct to save search quota, came back on 8 Dec, and now runs for 4 clients." },
   // Jury (9 Nov, late, hiring manager): Checking AI output first, the line that proves the h1; the n8n alerts and the
   // public Python repo moved to How I test (TESTING), ids kept so DM links still work.
   // 9 Nov: back the same evening, his call: "i think they add value". Its sentence is HELD.line.
@@ -503,7 +503,7 @@ export const NERD = {
   clay: [
     // SOURCES.md row 9 (31 loops enabled across 3 accounts); the lead finder in the past tense, paused 27 Oct. 2 Nov: no
     // "every day" (the builder check: two runs were killed and one task paused, so a day was missed).
-    "31 Clay workflows across 3 accounts found new people on a schedule until 27 Oct, when the searches were paused to save search quota. Each served one account, wrote its people to Clay Audiences (Clay's saved lists) so nobody was found twice, and posted them to n8n by webhook.",
+    "It started as 31 Clay workflows across 3 accounts, finding new people on a schedule. The searches paused on 27 Oct to save search quota; the lead finder came back on 8 Dec and now runs for 4 clients. Each Clay workflow served one account, wrote its people to Clay Audiences (Clay's saved lists) so nobody was found twice, and posted them to n8n by webhook.",
     // 3 Nov evening, his yes: the line that said the free check figure's numbers in words is cut; the figure above
     // carries every number and caveat it had (FREE_CHECK; tests/how.test.mjs keeps the line as its source).
     // SOURCES.md rows 17 and 18: one batch, never a rate. "multi-provider", never "cheapest first".
@@ -750,6 +750,12 @@ export const LIVE: { items: LiveItem[]; privacy: string; log: LogEntry[] } = {
   // records; tests/how.test.mjs warns when the newest is more than 21 days old. The two 1 Nov entries carry no commit
   // link: that commit's diff shows old comments with internal folder names (decision 4).
   log: [
+    {
+      // 9 Dec (Manveen: "it runs for 4 clients now"; gtm always-on sourcing resumed 8 Dec).
+      id: "log-2026-12-09-lead-finder",
+      date: "2026-12-09",
+      text: "Updated my lead finder lines: it was paused from 27 Oct, came back on 8 Dec, and now runs for 4 clients.",
+    },
     {
       // 9 Nov, late (jury, truth): "since 3 Nov a miss stops the run" on this page and the home page's figure said the
       // gate runs live; SOURCES.md "Claygent production gate (3 Nov 2026)": merged, and the lead finder it guards is paused.

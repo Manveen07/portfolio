@@ -562,7 +562,7 @@ test("what I've built: eleven systems, one plain sentence each with its number, 
   // Jury (9 Nov, late, truth): never "scores about 350" (on 2 Nov it scored one client's 72); the credit and the person's call stay.
   assert.match(row("skill-inbox"), /I built most of our inbox bot \(a teammate built its renewal tracker\): it scores our sending inboxes 0 to 100, and a person decides what we buy\./);
   assert.doesNotMatch(row("skill-inbox"), /scores about 350/, "the tracked count is said as scored");
-  assert.match(row("skill-finder"), /for the agency and 2 clients until 27 Oct, when the searches paused to save search quota\./);
+  assert.match(row("skill-finder"), /for the agency and 2 clients, paused on 27 Oct to save search quota, came back on 8 Dec, and now runs for 4 clients\./);
   assert.match(row("skill-exclusions"), /found 13 live leads, 5 already emailed, all removed; a daily n8n sync now keeps excluded companies out of new uploads\./);
   assert.doesNotMatch(row("skill-exclusions"), /BettrData|Bettr/i, "the client is named");
   // Round 5 (2 Nov): why the map cost 0 data credits (SOURCES.md row 11: "search quota only"; 3 of 4 round 4 readers asked).
