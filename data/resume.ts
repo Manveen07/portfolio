@@ -1,7 +1,8 @@
-// The resume, as data: public/resume.pdf (made 22 Oct 2026), line for line. Nothing is added and nothing is
+// The resume, as data: public/resume.pdf (made 1 Dec 2026), line for line. Nothing is added and nothing is
 // left out: tests/ai.test.mjs checks every line and link of data/resume-pdf.txt (the PDF's text, written by
 // scripts/resume-text.py) against this file, and every string here against the PDF. A new PDF fails the tests
-// until its text is re-extracted and this file matches it.
+// until its text is re-extracted and this file matches it. Where the page knowingly says something newer than the
+// PDF, PDF_OVERRIDES holds the swap and its source.
 //
 // It feeds /resume.md, /resume.json (JSON Resume), /llms.txt, /llms-full.txt and the home page's JSON-LD.
 // No imports, so the tests can load it directly.
@@ -24,26 +25,34 @@ export type ResumeProject = {
   name: string;
   stack: string[];
   links: ResumeLink[];
+  /** Printed after the stack, before the links (the 1 Dec PDF: "synthetic data"). */
+  note?: string;
   date: string;
   bullets: string[];
 };
 
 /** Where the data knowingly differs from public/resume.pdf, with the source. The PDF test swaps these in. */
-export const PDF_OVERRIDES: { pdf: string; data: string; source: string }[] = [];
+export const PDF_OVERRIDES: { pdf: string; data: string; source: string }[] = [
+  {
+    pdf: "Built a lead finder for the agency and 2 clients: 31 Clay workflows fed n8n",
+    data: "Built a lead finder that now runs for 4 clients (paused 27 Oct to 8 Dec). It started as 31 Clay workflows that fed n8n",
+    source: "Manveen, 9 Dec 2026: \"it runs for 4 clients now\"; the agency's always-on sourcing resumed on 8 Dec.",
+  },
+];
 
 export const RESUME = {
   pdf: "/resume.pdf",
   /** The PDF's own creation date (its metadata), so a reader knows how fresh it is. */
-  updated: "2026-11-03",
+  updated: "2026-12-01",
   name: "Manveen Singh",
-  /** The line under the name: "AI & GTM Automation Engineer · Clay, n8n, Python, LLM workflows". */
-  role: "AI & GTM Automation Engineer",
-  focus: "Clay, n8n, Python, LLM workflows",
-  location: "Delhi, India (remote)",
+  /** The line under the name, as printed: "GTM Engineer · I build lead finding, ...". */
+  role: "GTM Engineer",
+  focus: "I build lead finding, scoring, routing and follow-up systems, with a check before anything spends or sends",
+  location: "Delhi, India (IST, UTC+5:30) · Can work US or European hours · Open to full-time remote or contract",
   phone: "+91 9289644633",
   links: [
     { label: "manveen9650@gmail.com", href: "mailto:manveen9650@gmail.com" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/manveen-singh-b9b7672a0" },
+    { label: "linkedin.com/in/manveen-singh-b9b7672a0", href: "https://www.linkedin.com/in/manveen-singh-b9b7672a0" },
     { label: "github.com/Manveen07", href: "https://github.com/Manveen07" },
     { label: "manveen.me", href: "https://manveen.me/" },
   ] as ResumeLink[],
@@ -52,68 +61,42 @@ export const RESUME = {
   experience: [
     {
       org: "Precise Leads",
-      dates: "Nov. 2025 – Present",
+      dates: "Nov. 2025 - Present",
       start: "2025-11",
       title: "GTM Automation Engineer (outbound agency), full-time",
       location: "Delhi, India · Remote",
       bullets: [
-        "Built a lead finder for 3 accounts (paused since 27 Oct): 31 Clay workflows posted new people to n8n by webhook; a daily Python job screened mail servers, ran a Claygent ICP check and an email waterfall, and wrote leads to client sheets. First 10 days: 2,205 new people found, 1,000+ delivered with verified emails.",
-        "Mapped a 34,044-company market through Clay for 0 data credits, cut 28% with a DNS mail-server check, and checked 24,506 companies with Claygent at ~0.18 credits each (16,728 fits), after rewriting the shared prompt template that rejected good fits on wording and testing it on hand labels.",
-        "Found 15,514 decision-makers at 8,639 companies and 12,030 verified emails (78%, in one batch) through a multi-provider waterfall (Tomba, LeadMagic, AI Ark, Clay, BounceBan) with per-provider caps and a spend ledger.",
-        "Measured bounce rates by mail server across 505,461 sends (Mimecast 5.1%, Barracuda 2.4%, Google 0.5%) and built the result into the pipeline: risky servers are skipped before any paid lookup, 2,800+ people in the first 9 days.",
-        "Built an unattended weekly Claude Code agent that ranked searches by lead quality and replies and swapped a weak one only after a gate passed (paused since 27 Oct; its one full run swapped nothing), and an LLM judge that checks each claim in a cold email against the research (300-email test set: the average email had 95.5% of its claims supported, none contradicted). Pipeline repo: 870+ tests.",
+        "Built a lead finder that now runs for 4 clients (paused 27 Oct to 8 Dec). It started as 31 Clay workflows that fed n8n, and a daily Python job screened mail servers, ran a Claygent ICP check and an email waterfall. First 10 days: 2,205 people found, 1,000+ delivered with verified emails.",
+        "Mapped a 34,044-company market through Clay for 0 data credits and cut 28% with a DNS mail-server (MX) check before paying for any AI scoring; then rewrote the shared Claygent qualification prompt from yes/no rules, which rejected good fits on wording, into a briefing tested on hand labels: it checked 24,506 companies.",
+        "Built an AI check that picks which companies fit a LinkedIn campaign; it agreed with a separate Claude review on only 43 of 50 sampled rows, under my 90% bar, so I held the list, added a second pass that rechecks each pick's evidence, and signed it off when a new sample of 50 came back 47 in agreement.",
+        "Built Claude Code follow-up agents that run daily (since Oct. 2026): they pick up each lead who replied with interest to the agency's own outbound and is due a follow-up, read where the conversation stands and draft the next message; a person reviews, edits and approves each draft before it sends.",
+        "Built two HubSpot integrations through n8n: a reply-event sync that writes last reply date, campaign and lead category into contact properties, and a daily sync from a client's HubSpot that rebuilds 80 exclusions and 501 pipeline companies each morning and blocks new customers in the sending tool. First check: 13 leads at 6 excluded companies in live campaigns, 5 already emailed; all 13 came out.",
+        "Built the agency's n8n failure alerts: an error workflow on 40 live workflows posts failures to Slack with the node, error and execution link. A daily health check compares replies and bounces with the webhook runs that received them; when I replayed 13 Oct's data, a day our webhook had dropped a reply, it flagged the miss.",
       ],
     },
     {
       org: "Caprae Capital Partners",
-      // Dates and title per LinkedIn; the PDF matches since 27b3186 (22 Oct 2026).
-      dates: "Aug. 2025 – Jan. 2026",
+      dates: "Aug. 2025 - Jan. 2026",
       start: "2025-08",
       end: "2026-01",
-      title: "Machine Learning Intern, internship",
+      title: "Machine Learning Intern",
       location: "Remote (Glendale, US)",
       bullets: [
-        "Built data pipelines that normalized financial records for the firm's internal data engine, with validation that kept malformed ones out.",
-        "Led a team of 3 building a recruitment automation platform: embeddings-based candidate ranking, an AI-scored video interview tool, and n8n automation of intake, scoring and scheduling.",
+        "Led a team of 3 building a recruitment platform (n8n intake, scoring and scheduling, embeddings-based ranking); it cut the recruiting team's resume screening from 10 to 3 hours a week.",
       ],
     },
   ] as ResumeJob[],
   projects: [
     {
-      name: "drawing-proof",
-      stack: ["Python", "Gemini", "structured outputs", "evals"],
-      links: [],
+      name: "Inbound CRM",
+      stack: ["HubSpot API", "n8n", "JavaScript"],
+      note: "synthetic data",
+      links: [{ label: "manveen.me/writing/an-inbound-crm-on-hubspot-and-n8n", href: "https://manveen.me/writing/an-inbound-crm-on-hubspot-and-n8n" }],
       date: "2026",
       bullets: [
-        "Reads engineering-drawing PDFs into a quote sheet with the source text for every value, and flags what the drawing doesn't state instead of guessing. Hand-checked on 23 public drawings: 7 wrong of 419 values.",
+        "A form webhook scores each lead on fit and intent, routes it to one of 7 queues and writes HubSpot: the contact, one company per domain, a deal for sales-ready leads and a first-touch task due by SLA. The first live run caught HubSpot's own company auto-create making a second company for every domain; after writing the company first, a replay of 20 leads, sent twice, passed 8 of 8 checks.",
+        "Added rep accept and reject with a reason, an SLA watchdog, nightly data hygiene and a weekly funnel report. Tested with 300 made-up leads: all 300 landed where my rules said they should.",
       ],
-    },
-    {
-      name: "leadlens",
-      stack: ["Python", "Pydantic", "LLM-as-judge"],
-      links: [{ label: "write-up", href: "https://manveen.me/writing/schema-as-eval-spec" }],
-      date: "2026",
-      bullets: [
-        "LLM classifier for AI-engineering job posts. Fixed failure modes through the output schema instead of prompt rules, and caught answer leakage in my own eval, then published the lower score (a later audit found two more leaks, so it needs a re-run).",
-      ],
-    },
-    {
-      name: "Personal AI ops",
-      stack: ["Claude Code", "n8n", "Python", "Gmail and Slack APIs"],
-      links: [],
-      date: "2026",
-      bullets: [
-        "Scheduled agents I run for myself: a Slack inbound monitor that reads 312 community channels plus Reddit and LinkedIn every day (an LLM judge went through 4,705 threads in one run) and emails me the few opportunities worth acting on; an Upwork alert judge that labels every job alert and drafts proposals for the good ones; and a task tracker with Slack buttons.",
-      ],
-    },
-    {
-      name: "Tender Radar",
-      stack: ["Python", "LLM classification", "GitHub Actions"],
-      links: [{ label: "source", href: "https://github.com/Manveen07/tender-radar-showcase" }],
-      date: "2026",
-      // Round 6 (2 Nov): past tense. Its LLM step has failed on every new notice since September (a suspended API key)
-      // while the daily runs showed green, so the site took Tender Radar off its home page.
-      bullets: ["Daily UK public-sector tender finder: pulls new notices; an LLM scored each one against 7 trade profiles until its API key was suspended in September."],
     },
   ] as ResumeProject[],
   education: [
@@ -121,7 +104,7 @@ export const RESUME = {
       school: "Maharaja Surajmal Institute of Technology",
       gpa: "GPA 8.6/10",
       degree: "Bachelor of Technology in Computer Science",
-      dates: "Nov. 2022 – Aug. 2026",
+      dates: "Nov. 2022 - Aug. 2026",
       start: "2022-11",
       end: "2026-08",
       /** The degree split for /resume.json. */
@@ -131,18 +114,8 @@ export const RESUME = {
     },
   ],
   skills: [
-    {
-      name: "GTM & data",
-      keywords: ["Clay (workflows, Claygent, Audiences, API/CLI, webhooks)", "n8n", "Smartlead", "HubSpot", "BounceBan", "LeadMagic", "AI Ark", "web scraping"],
-    },
-    {
-      name: "AI & LLM",
-      keywords: ["Claude Code agents", "prompt and agent design", "structured outputs", "evals and LLM-as-judge", "embeddings"],
-    },
-    { name: "Languages", keywords: ["Python", "TypeScript/JavaScript", "SQL"] },
-    {
-      name: "Backend & tools",
-      keywords: ["FastAPI", "Next.js", "Node.js", "PostgreSQL", "Docker", "Git", "CI/CD", "PyTorch", "scikit-learn"],
-    },
+    { name: "GTM", keywords: ["n8n (webhooks, Code nodes, error workflows)", "Clay (waterfalls, Claygent)", "HubSpot (API)", "Apollo", "Smartlead", "Make"] },
+    { name: "AI & LLM", keywords: ["Claude Code agents", "Claude API (in n8n)", "Gemini API", "Claygent prompt design", "LLM-as-judge evals", "human review steps"] },
+    { name: "Code", keywords: ["Python", "JavaScript/TypeScript", "SQL", "JSON", "REST APIs", "webhooks", "Git", "GitHub Actions", "Docker", "Playwright"] },
   ],
 };

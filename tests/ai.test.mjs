@@ -320,15 +320,17 @@ const resumeFlat = () => {
   return [
     r.name,
     `${r.role} · ${r.focus}`,
-    `${r.location} · ${r.phone}`,
-    ...r.links.map((l) => l.label),
+    // The 1 Dec 2026 PDF: location on its own line, then the phone and every link on one line, " · " between.
+    r.location,
+    [r.phone, ...r.links.map((l) => l.label)].join(" · "),
     r.headings.experience,
     // Dates, places and the GPA print inline after a " · " (the PDF since 1 Nov 2026, rendered from the 23 Oct source).
     ...r.experience.flatMap((j) => [`${j.org} · ${j.dates}`, `${j.title} · ${j.location}`, ...j.bullets]),
     r.headings.projects,
-    ...r.projects.flatMap((p) => [`${p.name} | ${p.stack.join(", ")}${p.links.map((l) => ` · ${l.label}`).join("")} · ${p.date}`, ...p.bullets]),
+    ...r.projects.flatMap((p) => [`${p.name} | ${p.stack.join(", ")}${p.note ? ` · ${p.note}` : ""}${p.links.map((l) => ` · ${l.label}`).join("")} · ${p.date}`, ...p.bullets]),
     r.headings.education,
-    ...r.education.flatMap((e) => [`${e.school} · ${e.gpa}`, `${e.degree} · ${e.dates}`]),
+    // The 1 Dec 2026 PDF puts the dates after the school and the GPA after the degree.
+    ...r.education.flatMap((e) => [`${e.school} · ${e.dates}`, `${e.degree} · ${e.gpa}`]),
     r.headings.skills,
     ...r.skills.map((s) => `${s.name}: ${s.keywords.join(", ")}`),
   ].join("\n");
