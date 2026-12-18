@@ -406,7 +406,11 @@ export const SKILLS: Skill[] = [
   // NERD.clay[0] (SOURCES.md row 9: 31 loops across 3 accounts), past tense: the searches paused on 27 Oct.
   // Jury (9 Nov, late, hiring manager): "3 accounts" read as 3 target accounts, and "until 27 Oct" as broken; NERD.clay[0]
   // says why it stopped ("paused to save search quota").
-  { id: "skill-finder", title: "Clay lead finder", line: "My lead finder started as 31 Clay workflows finding new people on a schedule for the agency and 2 clients, paused on 27 Oct to save search quota, came back on 8 Dec, and now runs for 4 clients." },
+  // 18 Dec 2026 (his words, 18 Dec 2026, the job agent's candidate profile "Update 18 Dec 2026"): it runs daily for 4 clients, and
+  // in its first 18 days judged 46,000+ companies, qualified 10,700, found 15,700 people at them. No contactable count:
+  // his call, 18 Dec: the cleared-to-contact count goes, "as all are contactable". Not only Clay any more (the always-on source is another provider; Clay search is back for people), so the
+  // title drops "Clay". How it works, the signals lane and the history sit in NERD.clay.
+  { id: "skill-finder", title: "Lead finder", line: "My lead finder runs daily for 4 clients; in its first 18 days it judged 46,000+ companies, qualified 10,700 and found 15,700 people at them." },
   // Jury (9 Nov, late, hiring manager): Checking AI output first, the line that proves the h1; the n8n alerts and the
   // public Python repo moved to How I test (TESTING), ids kept so DM links still work.
   // 9 Nov: back the same evening, his call: "i think they add value". Its sentence is HELD.line.
@@ -426,7 +430,9 @@ export const SKILLS: Skill[] = [
   // in since 2 Oct); never "HubSpot admin" or CRM work beyond it.
   // Jury (9 Nov, late, hiring manager): the row a RevOps reader looks for named no fields; SOURCES.md's HubSpot section
   // (his 7 Nov wording: "writes last reply date, campaign and lead category into contact properties"), past tense.
-  { id: "skill-crm", title: "HubSpot reply sync", line: "I built an n8n sync that wrote the last reply date, campaign and lead category from the sending tool into HubSpot contact properties." },
+  // 18 Dec 2026 (his words: "on hubspot we sync every touch"): the sync now writes every outreach touch, not only reply
+  // events, so the row is present tense again; the reply fields are said as where it started.
+  { id: "skill-crm", title: "HubSpot outreach sync", line: "I built an n8n sync that writes every outreach touch into a client's HubSpot; it started by writing the last reply date, campaign and lead category into contact properties." },
   // Proof bank 9 and the fleet section below: "365 of the bot's 386 commits are mine" (so "most", with the teammate
   // credit beside it), "scores it 0 to 100", "a person decides what we buy". Jury (9 Nov, late, truth): never "scores
   // about 350": on 2 Nov it scored one client's 72 while about 281 dropped out (the plan lapse); 350 is the tracked count,
@@ -503,7 +509,15 @@ export const NERD = {
   clay: [
     // SOURCES.md row 9 (31 loops enabled across 3 accounts); the lead finder in the past tense, paused 27 Oct. 2 Nov: no
     // "every day" (the builder check: two runs were killed and one task paused, so a day was missed).
-    "It started as 31 Clay workflows across 3 accounts, finding new people on a schedule. The searches paused on 27 Oct to save search quota; the lead finder came back on 8 Dec and now runs for 4 clients. Each Clay workflow served one account, wrote its people to Clay Audiences (Clay's saved lists) so nobody was found twice, and posted them to n8n by webhook.",
+    "It started as 31 Clay workflows across 3 accounts, finding new people on a schedule. The searches paused on 27 Oct to save search quota; the lead finder came back on 8 Dec and now runs daily for 4 clients. Each Clay workflow served one account, wrote its people to Clay Audiences (Clay's saved lists) so nobody was found twice, and posted them to n8n by webhook.",
+    // 18 Dec 2026 (his words, 18 Dec 2026, the job agent's candidate profile "Update 18 Dec 2026"), his lead finder text
+    // nearly word for word. Never name a client.
+    "Now, for each client, it finds companies in their target market, an AI judge checks fit from each company's website, and it finds the right buyers and verifies their emails within set spend limits. A signals lane scans qualified companies for buying signals (new leaders, open roles, recent news, running ads) and moves those companies to the front of the line. In its first 18 days it judged 46,000+ companies, qualified 10,700 and found 15,700 people at them.",
+    // 18 Dec 2026 (his words: "account based program for thier whole tam and getting those specific signals for them";
+    // "we are building a buying commite that lets us get insight of how desicion would be made and we are also checking
+    // continuously that they still work there and all of their activity inside the company and industry"). His approved
+    // wording, word for word. Being built: present tense, no results, and the client (an agency client) is never named.
+    "I'm running an account-based program for one of our clients across their whole TAM, tracking the buying signals they care about. At each account we map the buying committee to see how decisions get made, keep checking that each person still works there, and follow their activity in the company and their industry.",
     // 3 Nov evening, his yes: the line that said the free check figure's numbers in words is cut; the figure above
     // carries every number and caveat it had (FREE_CHECK; tests/how.test.mjs keeps the line as its source).
     // SOURCES.md rows 17 and 18: one batch, never a rate. "multi-provider", never "cheapest first".
@@ -512,8 +526,9 @@ export const NERD = {
     // Review (2 Nov, truth): the Clay lookalike workflow is live, its n8n caller a prototype, so "I built a Clay
     // workflow"; the line before already says Clay posted people to n8n.
     "I built a Clay workflow that takes a company from n8n by webhook and posts its lookalikes back.",
-    // SOURCES.md's HubSpot section (2 Nov). Past tense: nothing received since 2 Oct. "No Salesforce" (his profile).
-    "Reply events from the sending tool updated HubSpot contact properties through n8n: last reply date, campaign and lead category.",
+    // SOURCES.md's HubSpot section (2 Nov). "No Salesforce" (his profile). 18 Dec 2026 (his words: "on hubspot we sync
+    // every touch"): every outreach touch now, so the reply fields are said as where it started.
+    "Through n8n, every outreach touch now goes into the client's HubSpot. It started with reply events from the sending tool, written into contact properties: last reply date, campaign and lead category.",
   ],
 };
 
@@ -751,6 +766,12 @@ export const LIVE: { items: LiveItem[]; privacy: string; log: LogEntry[] } = {
   // link: that commit's diff shows old comments with internal folder names (decision 4).
   log: [
     {
+      // 18 Dec 2026 (his words, 18 Dec 2026, the job agent's candidate profile "Update 18 Dec 2026"; "on hubspot we sync every touch").
+      id: "log-2026-12-18-lead-finder",
+      date: "2026-12-18",
+      text: "Updated my lead finder lines with its first 18 days for 4 clients, and my HubSpot line: the sync now writes every outreach touch, not only replies.",
+    },
+    {
       // 9 Dec (Manveen: "it runs for 4 clients now"; gtm always-on sourcing resumed 8 Dec).
       id: "log-2026-12-09-lead-finder",
       date: "2026-12-09",
@@ -967,12 +988,12 @@ export const FIGS: Record<string, string> = {
   "skill-checking": "Held a list under my 90% bar",
   "skill-agents": "A person's yes on every send",
   "skill-inbox": "Inboxes scored 0 to 100",
-  "skill-finder": "31 Clay workflows",
+  "skill-finder": "46,000+ companies judged in 18 days",
   "skill-clay": "34,044 companies, 0 data credits",
   "skill-emails": "78% of 15,514 found",
   "skill-deliverability": "Bounces 2.7% to 0.7%",
   "skill-exclusions": "13 live leads removed",
-  "skill-crm": "Replies written to HubSpot",
+  "skill-crm": "Every outreach touch in HubSpot",
   "test-suite": "872 tests",
   "test-code": "149 tests",
   "skill-n8n": "Alerts on 40 workflows",

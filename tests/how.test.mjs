@@ -531,7 +531,8 @@ test("what I've built: eleven systems, one plain sentence each with its number, 
     // 9 Nov, late (his pick, "What I've built"): the rows name the systems; Testing AI steps is out, three systems are in.
     // Jury (9 Nov, late): Checking AI output first; the n8n and Python rows moved to How I test; the CRM row names its sync.
     // 10 Nov (three blind readers; his ask to fix what they found): plain results first, then the AI rows.
-    ["Event invites", "Deliverability", "Finding emails", "Clay and Claygent", "Clay lead finder", "Checking AI output", "AI follow-up agents", "HubSpot exclusions", "HubSpot reply sync", "Inbox bot"],
+    // 18 Dec 2026: the lead finder is not only Clay now, and the HubSpot sync writes every outreach touch.
+    ["Event invites", "Deliverability", "Finding emails", "Clay and Claygent", "Lead finder", "Checking AI output", "AI follow-up agents", "HubSpot exclusions", "HubSpot outreach sync", "Inbox bot"],
   );
   assert.equal(new Set(SKILLS.map((s) => s.id)).size, SKILLS.length, "two rows share an id");
   for (const s of SKILLS) {
@@ -562,7 +563,9 @@ test("what I've built: eleven systems, one plain sentence each with its number, 
   // Jury (9 Nov, late, truth): never "scores about 350" (on 2 Nov it scored one client's 72); the credit and the person's call stay.
   assert.match(row("skill-inbox"), /I built most of our inbox bot \(a teammate built its renewal tracker\): it scores our sending inboxes 0 to 100, and a person decides what we buy\./);
   assert.doesNotMatch(row("skill-inbox"), /scores about 350/, "the tracked count is said as scored");
-  assert.match(row("skill-finder"), /for the agency and 2 clients, paused on 27 Oct to save search quota, came back on 8 Dec, and now runs for 4 clients\./);
+  // 18 Dec 2026 (his words): the first 18 days, for 4 clients.
+  assert.match(row("skill-finder"), /My lead finder runs daily for 4 clients; in its first 18 days it judged 46,000\+ companies, qualified 10,700 and found 15,700 people at them\./);
+  assert.doesNotMatch(text(), /4,400/, "the dropped contactable count is back (his call, 18 Dec)");
   assert.match(row("skill-exclusions"), /found 13 live leads, 5 already emailed, all removed; a daily n8n sync now keeps excluded companies out of new uploads\./);
   assert.doesNotMatch(row("skill-exclusions"), /BettrData|Bettr/i, "the client is named");
   // Round 5 (2 Nov): why the map cost 0 data credits (SOURCES.md row 11: "search quota only"; 3 of 4 round 4 readers asked).
@@ -572,8 +575,8 @@ test("what I've built: eleven systems, one plain sentence each with its number, 
   assert.doesNotMatch(row("skill-deliverability"), /\bbecause\b/, "the bounce drop said as because");
   const testRow = (id) => squash(plain(section("how-i-test").match(new RegExp(`<li id="${id}" class="skill">[\\s\\S]*?</li>`))?.[0] ?? ""));
   assert.match(testRow("skill-n8n"), /On 14 Oct I put error alerts on 40 live workflows; my public n8n repo runs 45 tests\./);
-  // Past tense, one sync (nothing has come in since 2 Oct).
-  assert.match(row("skill-crm"), /I built an n8n sync that wrote the last reply date, campaign and lead category from the sending tool into HubSpot contact properties\./);
+  // 18 Dec 2026 (his words, "on hubspot we sync every touch"): present tense again; the reply fields are where it started.
+  assert.match(row("skill-crm"), /I built an n8n sync that writes every outreach touch into a client's HubSpot; it started by writing the last reply date, campaign and lead category into contact properties\./);
   assert.match(testRow("skill-python"), /60 tests and a release gate in CI: champion-move-checker\./);
   // 9 Nov, late (his pick, "Drop them"): no "Not yet" line; a gap stays out unless they ask (his 5 Nov rule).
   const skills = section("skills");

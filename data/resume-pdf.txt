@@ -1,5 +1,5 @@
-sha256: 6a094fae996bc4c6665b5f34259e324bf6a5900028d20bb8861342d413b0a247
-created: D:20261201103241+00'00'
+sha256: 8beda66ca2a5d4003fb30383544f9316f54c5b32bbdea1d6d277be7e2a2749d4
+created: D:20261218140549+00'00'
 --- text
 Manveen Singh
 GTM Engineer · I build lead finding, scoring, routing and follow-up systems, with a check before anything spends or
@@ -9,8 +9,10 @@ Delhi, India (IST, UTC+5:30) · Can work US or European hours · Open to full-ti
 Experience
 Precise Leads · Nov. 2025 - Present
 GTM Automation Engineer (outbound agency), full-time · Delhi, India · Remote
-–  Built a lead finder for the agency and 2 clients: 31 Clay workflows fed n8n, and a daily Python job screened mail servers, ran a
-Claygent ICP check and an email waterfall. First 10 days: 2,205 people found, 1,000+ delivered with verified emails.
+–  Built and running our lead finder, daily for 4 clients: an AI judge checks fit; a signals lane puts companies with new leaders, open
+roles, recent news or running ads first. In 18 days: 46,000+ companies judged, 10,700 qualified, 15,700 people found.
+–  Running an account-based program for one client's whole TAM, tracking the buying signals they care about. At each account we
+map the buying committee to see how decisions get made, check each person still works there and follow their activity.
 –  Mapped a 34,044-company market through Clay for 0 data credits and cut 28% with a DNS mail-server (MX) check before
 paying for any AI scoring; then rewrote the shared Claygent qualification prompt from yes/no rules, which rejected good fits on
 wording, into a briefing tested on hand labels: it checked 24,506 companies.
@@ -20,10 +22,9 @@ when a new sample of 50 came back 47 in agreement.
 –  Built Claude Code follow-up agents that run daily (since Oct. 2026): they pick up each lead who replied with interest to the
 agency's own outbound and is due a follow-up, read where the conversation stands and draft the next message; a person
 reviews, edits and approves each draft before it sends.
-–  Built two HubSpot integrations through n8n: a reply-event sync that writes last reply date, campaign and lead category into
-contact properties, and a daily sync from a client's HubSpot that rebuilds 80 exclusions and 501 pipeline companies each
-morning and blocks new customers in the sending tool. First check: 13 leads at 6 excluded companies in live campaigns, 5
-already emailed; all 13 came out.
+–  Built two HubSpot integrations through n8n: a sync that writes every outreach touch into a client's HubSpot, and a daily sync
+from a client's HubSpot that rebuilds 80 exclusions and 501 pipeline companies each morning; it blocks new customers in the
+sending tool. First check: 13 leads at 6 excluded companies in live campaigns, 5 already emailed; all 13 came out.
 –  Built the agency's n8n failure alerts: an error workflow on 40 live workflows posts failures to Slack with the node, error and
 execution link. A daily health check compares replies and bounces with the webhook runs that received them; when I replayed
 13 Oct's data, a day our webhook had dropped a reply, it flagged the miss.
