@@ -1,5 +1,5 @@
-sha256: 26871090c76b49c58890761615a7b96c3afc9ba5c1375d90da89812f6aad9453
-created: D:20261218134824+00'00'
+sha256: 8beda66ca2a5d4003fb30383544f9316f54c5b32bbdea1d6d277be7e2a2749d4
+created: D:20261218140549+00'00'
 --- text
 Manveen Singh
 GTM Engineer · I build lead finding, scoring, routing and follow-up systems, with a check before anything spends or
@@ -9,8 +9,8 @@ Delhi, India (IST, UTC+5:30) · Can work US or European hours · Open to full-ti
 Experience
 Precise Leads · Nov. 2025 - Present
 GTM Automation Engineer (outbound agency), full-time · Delhi, India · Remote
-–  Built and run the agency's lead finder, daily for 4 clients: an AI judge checks company fit and a signals lane puts companies with
-buying signals first. First 18 days: 46,000+ companies judged, 10,700 qualified, 15,700 people found, 4,400+ cleared to contact.
+–  Built and running our lead finder, daily for 4 clients: an AI judge checks fit; a signals lane puts companies with new leaders, open
+roles, recent news or running ads first. In 18 days: 46,000+ companies judged, 10,700 qualified, 15,700 people found.
 –  Running an account-based program for one client's whole TAM, tracking the buying signals they care about. At each account we
 map the buying committee to see how decisions get made, check each person still works there and follow their activity.
 –  Mapped a 34,044-company market through Clay for 0 data credits and cut 28% with a DNS mail-server (MX) check before

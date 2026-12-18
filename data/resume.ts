@@ -63,8 +63,8 @@ export const RESUME = {
       bullets: [
         // Manveen, 18 Dec 2026 (his words, the job agent's candidate profile, "Update 18 Dec 2026"): the lead finder runs
         // daily for 4 clients with an AI fit judge and a signals lane; first 18 days 46,000+ judged, 10,700 qualified,
-        // 15,700 people, 4,400+ cleared. The ABM program is being built: present tense, no results, the client unnamed.
-        "Built and run the agency's lead finder, daily for 4 clients: an AI judge checks company fit and a signals lane puts companies with buying signals first. First 18 days: 46,000+ companies judged, 10,700 qualified, 15,700 people found, 4,400+ cleared to contact.",
+        // 15,700 people (the contactable count dropped, his call 18 Dec: "all are contactable"). The ABM program is being built: present tense, no results, the client unnamed.
+        "Built and running our lead finder, daily for 4 clients: an AI judge checks fit; a signals lane puts companies with new leaders, open roles, recent news or running ads first. In 18 days: 46,000+ companies judged, 10,700 qualified, 15,700 people found.",
         "Running an account-based program for one client's whole TAM, tracking the buying signals they care about. At each account we map the buying committee to see how decisions get made, check each person still works there and follow their activity.",
         "Mapped a 34,044-company market through Clay for 0 data credits and cut 28% with a DNS mail-server (MX) check before paying for any AI scoring; then rewrote the shared Claygent qualification prompt from yes/no rules, which rejected good fits on wording, into a briefing tested on hand labels: it checked 24,506 companies.",
         "Built an AI check that picks which companies fit a LinkedIn campaign; it agreed with a separate Claude review on only 43 of 50 sampled rows, under my 90% bar, so I held the list, added a second pass that rechecks each pick's evidence, and signed it off when a new sample of 50 came back 47 in agreement.",

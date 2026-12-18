@@ -407,10 +407,10 @@ export const SKILLS: Skill[] = [
   // Jury (9 Nov, late, hiring manager): "3 accounts" read as 3 target accounts, and "until 27 Oct" as broken; NERD.clay[0]
   // says why it stopped ("paused to save search quota").
   // 18 Dec 2026 (his words, 18 Dec 2026, the job agent's candidate profile "Update 18 Dec 2026"): it runs daily for 4 clients, and
-  // in its first 18 days judged 46,000+ companies, qualified 10,700, found 15,700 people at them, 4,400+ already cleared
-  // to contact. Not only Clay any more (the always-on source is another provider; Clay search is back for people), so the
+  // in its first 18 days judged 46,000+ companies, qualified 10,700, found 15,700 people at them. No contactable count:
+  // his call, 18 Dec: the cleared-to-contact count goes, "as all are contactable". Not only Clay any more (the always-on source is another provider; Clay search is back for people), so the
   // title drops "Clay". How it works, the signals lane and the history sit in NERD.clay.
-  { id: "skill-finder", title: "Lead finder", line: "My lead finder runs daily for 4 clients; in its first 18 days it judged 46,000+ companies, qualified 10,700 and found 15,700 people; 4,400+ are already cleared to contact." },
+  { id: "skill-finder", title: "Lead finder", line: "My lead finder runs daily for 4 clients; in its first 18 days it judged 46,000+ companies, qualified 10,700 and found 15,700 people at them." },
   // Jury (9 Nov, late, hiring manager): Checking AI output first, the line that proves the h1; the n8n alerts and the
   // public Python repo moved to How I test (TESTING), ids kept so DM links still work.
   // 9 Nov: back the same evening, his call: "i think they add value". Its sentence is HELD.line.
@@ -512,7 +512,7 @@ export const NERD = {
     "It started as 31 Clay workflows across 3 accounts, finding new people on a schedule. The searches paused on 27 Oct to save search quota; the lead finder came back on 8 Dec and now runs daily for 4 clients. Each Clay workflow served one account, wrote its people to Clay Audiences (Clay's saved lists) so nobody was found twice, and posted them to n8n by webhook.",
     // 18 Dec 2026 (his words, 18 Dec 2026, the job agent's candidate profile "Update 18 Dec 2026"), his lead finder text
     // nearly word for word. Never name a client.
-    "Now, for each client, it finds companies in their target market, an AI judge checks fit from each company's website, and it finds the right buyers and verifies their emails within set spend limits. A signals lane scans qualified companies for buying signals (new leaders, open roles, recent news, running ads) and moves those companies to the front of the line. In its first 18 days it judged 46,000+ companies, qualified 10,700 and found 15,700 people at them. 4,400+ are already cleared to contact by email or LinkedIn; the rest are held until they pass checks: employment confirmed, email verified, mail server allowed.",
+    "Now, for each client, it finds companies in their target market, an AI judge checks fit from each company's website, and it finds the right buyers and verifies their emails within set spend limits. A signals lane scans qualified companies for buying signals (new leaders, open roles, recent news, running ads) and moves those companies to the front of the line. In its first 18 days it judged 46,000+ companies, qualified 10,700 and found 15,700 people at them.",
     // 18 Dec 2026 (his words: "account based program for thier whole tam and getting those specific signals for them";
     // "we are building a buying commite that lets us get insight of how desicion would be made and we are also checking
     // continuously that they still work there and all of their activity inside the company and industry"). His approved
