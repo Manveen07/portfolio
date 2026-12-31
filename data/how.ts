@@ -406,11 +406,11 @@ export const SKILLS: Skill[] = [
   // NERD.clay[0] (SOURCES.md row 9: 31 loops across 3 accounts), past tense: the searches paused on 27 Oct.
   // Jury (9 Nov, late, hiring manager): "3 accounts" read as 3 target accounts, and "until 27 Oct" as broken; NERD.clay[0]
   // says why it stopped ("paused to save search quota").
-  // 18 Dec 2026 (his words, 18 Dec 2026, the job agent's candidate profile "Update 18 Dec 2026"): it runs daily for 4 clients, and
-  // in its first 18 days judged 46,000+ companies, qualified 10,700, found 15,700 people at them. No contactable count:
-  // his call, 18 Dec: the cleared-to-contact count goes, "as all are contactable". Not only Clay any more (the always-on source is another provider; Clay search is back for people), so the
-  // title drops "Clay". How it works, the signals lane and the history sit in NERD.clay.
-  { id: "skill-finder", title: "Lead finder", line: "My lead finder runs daily for 4 clients; in its first 18 days it judged 46,000+ companies, qualified 10,700 and found 15,700 people at them." },
+  // 31 Dec 2026: his line, word for word (resume and NERD.clay say the same). 1-29 Dec: 41,204 found, 11,037 qualified,
+  // 1,014 verified emails; a company counts once per client and imported old lists are left out (his private sourcing
+  // answers, section 1). The 18 Dec totals came from a report that wasn't deduplicated: see the corrections log. No
+  // "daily": it runs on his PC and missed days. How it works, the signals lane and the history sit in NERD.clay.
+  { id: "skill-finder", title: "Lead finder", line: "My lead finder searches for companies that fit each of my agency's clients. From 1 to 29 December it found 41,000+ companies, qualified 11,000 and turned up 1,000+ verified work emails." },
   // Jury (9 Nov, late, hiring manager): Checking AI output first, the line that proves the h1; the n8n alerts and the
   // public Python repo moved to How I test (TESTING), ids kept so DM links still work.
   // 9 Nov: back the same evening, his call: "i think they add value". Its sentence is HELD.line.
@@ -509,10 +509,10 @@ export const NERD = {
   clay: [
     // SOURCES.md row 9 (31 loops enabled across 3 accounts); the lead finder in the past tense, paused 27 Oct. 2 Nov: no
     // "every day" (the builder check: two runs were killed and one task paused, so a day was missed).
-    "It started as 31 Clay workflows across 3 accounts, finding new people on a schedule. The searches paused on 27 Oct to save search quota; the lead finder came back on 8 Dec and now runs daily for 4 clients. Each Clay workflow served one account, wrote its people to Clay Audiences (Clay's saved lists) so nobody was found twice, and posted them to n8n by webhook.",
-    // 18 Dec 2026 (his words, 18 Dec 2026, the job agent's candidate profile "Update 18 Dec 2026"), his lead finder text
-    // nearly word for word. Never name a client.
-    "Now, for each client, it finds companies in their target market, an AI judge checks fit from each company's website, and it finds the right buyers and verifies their emails within set spend limits. A signals lane scans qualified companies for buying signals (new leaders, open roles, recent news, running ads) and moves those companies to the front of the line. In its first 18 days it judged 46,000+ companies, qualified 10,700 and found 15,700 people at them.",
+    "It started as 31 Clay workflows across 3 accounts, finding new people on a schedule. The searches paused on 27 Oct to save search quota; the lead finder came back in December. Each Clay workflow served one account, wrote its people to Clay Audiences (Clay's saved lists) so nobody was found twice, and posted them to n8n by webhook.",
+    // 18 Dec 2026, his words on how it works; 31 Dec 2026, his line around them (the skill-finder row's two sentences).
+    // Never name a client.
+    "My lead finder searches for companies that fit each of my agency's clients. An AI judge checks fit from each company's website, then it finds the right buyers and verifies their emails within set spend limits. A signals lane scans qualified companies for buying signals (new leaders, open roles, recent news, running ads) and moves those companies to the front of the line. From 1 to 29 December it found 41,000+ companies, qualified 11,000 and turned up 1,000+ verified work emails.",
     // 18 Dec 2026 (his words: "account based program for thier whole tam and getting those specific signals for them";
     // "we are building a buying commite that lets us get insight of how desicion would be made and we are also checking
     // continuously that they still work there and all of their activity inside the company and industry"). His approved
@@ -766,6 +766,12 @@ export const LIVE: { items: LiveItem[]; privacy: string; log: LogEntry[] } = {
   // link: that commit's diff shows old comments with internal folder names (decision 4).
   log: [
     {
+      // 31 Dec 2026 (his words: both "came from one day's Slack report that wasn't deduplicated, so remove both").
+      id: "log-2026-12-31-lead-finder",
+      date: "2026-12-31",
+      text: "Took two wrong numbers off my lead finder: 46,000+ companies judged and 15,700 people found. Both came from one day's Slack report that wasn't deduplicated, so some were counted more than once. The line now covers 1 to 29 December and counts each company once per client.",
+    },
+    {
       // 18 Dec 2026 (his words, 18 Dec 2026, the job agent's candidate profile "Update 18 Dec 2026"; "on hubspot we sync every touch").
       id: "log-2026-12-18-lead-finder",
       date: "2026-12-18",
@@ -989,7 +995,7 @@ export const FIGS: Record<string, string> = {
   "skill-checking": "Held a list under my 90% bar",
   "skill-agents": "A person's yes on every send",
   "skill-inbox": "Inboxes scored 0 to 100",
-  "skill-finder": "46,000+ companies judged in 18 days",
+  "skill-finder": "11,000 companies qualified",
   "skill-clay": "34,044 companies, 0 data credits",
   "skill-emails": "78% of 15,514 found",
   "skill-deliverability": "Bounces 2.7% to 0.7%",

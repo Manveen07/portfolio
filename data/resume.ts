@@ -38,7 +38,7 @@ export const PDF_OVERRIDES: { pdf: string; data: string; source: string }[] = []
 export const RESUME = {
   pdf: "/resume.pdf",
   /** The PDF's own creation date (its metadata), so a reader knows how fresh it is. */
-  updated: "2026-12-18",
+  updated: "2026-12-31",
   name: "Manveen Singh",
   /** The line under the name, as printed: "GTM Engineer · I build lead finding, ...". */
   role: "GTM Engineer",
@@ -61,10 +61,9 @@ export const RESUME = {
       title: "GTM Automation Engineer (outbound agency), full-time",
       location: "Delhi, India · Remote",
       bullets: [
-        // Manveen, 18 Dec 2026 (his words, the job agent's candidate profile, "Update 18 Dec 2026"): the lead finder runs
-        // daily for 4 clients with an AI fit judge and a signals lane; first 18 days 46,000+ judged, 10,700 qualified,
-        // 15,700 people (the contactable count dropped, his call 18 Dec: "all are contactable"). The ABM program is being built: present tense, no results, the client unnamed.
-        "Built and running our lead finder, daily for 4 clients: an AI judge checks fit; a signals lane puts companies with new leaders, open roles, recent news or running ads first. In 18 days: 46,000+ companies judged, 10,700 qualified, 15,700 people found.",
+        // Manveen, 31 Dec 2026: his line, word for word, as on the site (data/how.ts skill-finder has the source).
+        // The ABM program (18 Dec) is being built: present tense, no results, the client unnamed.
+        "My lead finder searches for companies that fit each of my agency's clients. From 1 to 29 December it found 41,000+ companies, qualified 11,000 and turned up 1,000+ verified work emails.",
         "Running an account-based program for one client's whole TAM, tracking the buying signals they care about. At each account we map the buying committee to see how decisions get made, check each person still works there and follow their activity.",
         "Mapped a 34,044-company market through Clay for 0 data credits and cut 28% with a DNS mail-server (MX) check before paying for any AI scoring; then rewrote the shared Claygent qualification prompt from yes/no rules, which rejected good fits on wording, into a briefing tested on hand labels: it checked 24,506 companies.",
         "Built an AI check that picks which companies fit a LinkedIn campaign; it agreed with a separate Claude review on only 43 of 50 sampled rows, under my 90% bar, so I held the list, added a second pass that rechecks each pick's evidence, and signed it off when a new sample of 50 came back 47 in agreement.",
