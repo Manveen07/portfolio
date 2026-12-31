@@ -59,6 +59,12 @@ const PINNED = {
     numbers: ["9", "11", "31", "61", "72"],
     circles: ["9 of 11 caught"],
   },
+  // 31 Dec 2026: 18 then 19 of 20 are the post's (checked below), 206 the public repo's own test run.
+  "crm-second-opinion": {
+    title: "An AI reviewer checked my lead routing and found a real gap",
+    numbers: ["8", "18", "19", "20", "206"], // the 8 is n8n's
+    circles: ["19 of 20"],
+  },
   "labelled-drawings": {
     title: "I labelled 23 drawings, then marked the AI's work",
     numbers: ["1", "7", "23", "89", "93", "194", "419"],
@@ -66,7 +72,7 @@ const PINNED = {
   },
 };
 
-test("the site has exactly the three checked cards, each with its pinned title, numbers and circles", () => {
+test("the site has exactly the four checked cards, each with its pinned title, numbers and circles", () => {
   // cheap-check-first and quiet-failures stay off the site (DESIGN-PLAN.md and its review, 1 Nov).
   assert.deepEqual(Object.keys(PROOF).sort(), Object.keys(PINNED).sort());
   for (const [slug, pin] of Object.entries(PINNED)) {
@@ -97,6 +103,7 @@ test("the site has exactly the three checked cards, each with its pinned title, 
     [
       ["my bar: 90% agreement", undefined],
       ["the score I published", "72 posts: 11 fake AI jobs, 61 real · the two it missed sit right on the line"],
+      ["my rules and the reviewer pick the same team", undefined],
       ["scored against my own labels", "a cited source proves the text is on the drawing, not that it went in the right box"],
     ],
   );
@@ -104,11 +111,11 @@ test("the site has exactly the three checked cards, each with its pinned title, 
   // Round 4: "so it's two AIs agreeing" is out (the steps say a second Claude session agrees); every caveat stays.
   assert.deepEqual(
     Object.values(PROOF).map((c) => c.limit),
-    ["That session also wrote the rubric. Neither sample included companies the agents dropped, and fifty is a small sample.", undefined, undefined],
+    ["That session also wrote the rubric. Neither sample included companies the agents dropped, and fifty is a small sample.", undefined, "The reviewer is an AI, so I treat this as a second opinion.", undefined],
   );
   // Round 3 (2 Nov): his own projects' cards carry one plain line for the home page, 30 words or fewer, its numbers the
   // card's own (the numbers pin above holds them, since cardText reads the line).
-  assert.deepEqual(Object.values(PROOF).map((c) => c.line === undefined), [true, false, false]);
+  assert.deepEqual(Object.values(PROOF).map((c) => c.line === undefined), [true, false, false, false]);
   for (const c of Object.values(PROOF).filter((x) => x.line)) assert.ok(c.line.split(" ").length <= 30, `${c.slug}: the line is over 30 words`);
 });
 
@@ -175,7 +182,7 @@ test("home: his own projects' cards are a line each, the full card behind a clos
   assert.doesNotMatch(own, /<details[^>]* open/, "a click starts open");
   const items = [
     ...own.matchAll(
-      /<div class="own-check"><p class="body own-line">([\s\S]*?)<\/p><details class="more"><summary><span class="more-line more-label">([^<]*)<\/span><span class="more-hint" aria-hidden="true"><\/span><\/summary>(<article class="pc pc-full" id="([^"]+)">[\s\S]*?<\/article>)<\/details><\/div>/g,
+      /<div class="own-check"><p class="body own-line">([\s\S]*?)<\/p>(?:<p class="links own-links">[\s\S]*?<\/p>)?<details class="more"><summary><span class="more-line more-label">([^<]*)<\/span><span class="more-hint" aria-hidden="true"><\/span><\/summary>(<article class="pc pc-full" id="([^"]+)">[\s\S]*?<\/article>)<\/details><\/div>/g,
     ),
   ];
   assert.deepEqual(items.map((m) => m[4]), HOME_OWN_CARDS);
@@ -196,6 +203,22 @@ test("home: his own projects' cards are a line each, the full card behind a clos
   }
 });
 
+test("home: the CRM build's code link is in view, outside the click, and its numbers are the post's (31 Dec)", () => {
+  const own = home().match(new RegExp(`<section id="${HOME_OWN_BAND.id}" class="wrap sec">[\\s\\S]*?</section>`))?.[0] ?? "";
+  const before = own.slice(0, own.indexOf("<details"));
+  assert.ok(before.includes('href="https://github.com/Manveen07/hubspot-n8n-inbound-crm"'), "the code link is behind the click");
+  assert.match(PROOF["crm-second-opinion"].line, /made-up leads only/, "the line lost its made-up data");
+  const post = squash(plain(page("writing/an-inbound-crm-on-hubspot-and-n8n.html")));
+  assert.match(post, /sorted 20 test leads and agreed on 18\. .*?19 of 20/);
+  assert.ok(post.includes("206 automated tests pass") && !post.includes("178"), "the post and the card disagree on the test count");
+  for (const s of ["My boss asked me to find out more", "My rules sent her to emails only"]) assert.ok(post.includes(s), `the post lost the card's story: ${s}`);
+  assert.ok(squash(app("llms.txt.body")).includes(`two jobs, ${HOME_OWN_BAND.kicker[0].toLowerCase()}${HOME_OWN_BAND.kicker.slice(1)}`), "llms.txt names the band differently");
+  // leadlens left the home page; its story and its re-run caveat stay in its post and in the corrections log.
+  assert.match(plain(how()), /two more leaks in my leadlens test/);
+  assert.doesNotMatch(plain(home()), /leadlens/);
+  assert.match(plain(page("writing/schema-as-eval-spec.html")), /needs a re-run too/);
+});
+
 test("home: held-list sits right under the hero, the other two cards after Work", () => {
   const html = home();
   // Tender Radar (#proof) followed the second band until round 6 (2 Nov), when it left the home page.
@@ -208,7 +231,7 @@ test("home: held-list sits right under the hero, the other two cards after Work"
   assert.deepEqual([...band.matchAll(/<article class="pc pc-compact" id="([^"]+)">/g)].map((m) => m[1]), HOME_CARDS);
   assert.deepEqual([...own.matchAll(/<article class="pc pc-full" id="([^"]+)">/g)].map((m) => m[1]), HOME_OWN_CARDS);
   assert.deepEqual(HOME_CARDS, ["held-list"]);
-  assert.deepEqual(HOME_OWN_CARDS, ["caught-my-own-test", "labelled-drawings"]);
+  assert.deepEqual(HOME_OWN_CARDS, ["crm-second-opinion", "labelled-drawings"]);
   // The compact card: held-list only since round 3 (the other two are full cards behind clicks, tested above).
   for (const slug of HOME_CARDS) {
     const c = PROOF[slug];

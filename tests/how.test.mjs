@@ -294,9 +294,9 @@ test("every click names what it opens, and no two on a page share a label (round
     assert.ok(!list.includes("How it actually went"), `${name}: a click with the old shared label`);
   }
   // 3 Nov: "on-its-own", the click under the agents lines (option 5 of the animation mockups).
-  assert.deepEqual(Object.keys(VISUAL.clicks).sort(), ["bounces", "caught-my-own-test", "claygent", "held-list", "how-i-test", "identity", "labelled-drawings", "on-its-own"]);
+  assert.deepEqual(Object.keys(VISUAL.clicks).sort(), ["bounces", "caught-my-own-test", "claygent", "crm-second-opinion", "held-list", "how-i-test", "identity", "labelled-drawings", "on-its-own"]);
   for (const k of ["held-list", "identity", "claygent", "bounces", "on-its-own", "how-i-test"]) assert.ok(how.includes(VISUAL.clicks[k]), `/how-i-build: no click "${VISUAL.clicks[k]}"`);
-  for (const k of ["caught-my-own-test", "labelled-drawings"]) assert.ok(home.includes(VISUAL.clicks[k]), `home: no click "${VISUAL.clicks[k]}"`);
+  for (const k of ["crm-second-opinion", "labelled-drawings"]) assert.ok(home.includes(VISUAL.clicks[k]), `home: no click "${VISUAL.clicks[k]}"`);
   assert.ok(!("readStory" in VISUAL), "the shared label is back in the data");
 });
 

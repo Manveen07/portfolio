@@ -51,6 +51,8 @@ export type ProofCard = {
   compact: { check: number; result: number; note?: string };
   /** Home only (round 3, 2 Nov): one plain line, 30 words or fewer, shown with the full card behind a click. */
   line?: string;
+  /** Home only (31 Dec 2026): links to other sites that stay in view, outside the click. */
+  open?: { href: string; label: string }[];
 };
 
 export const PROOF = {
@@ -126,6 +128,32 @@ export const PROOF = {
     // published score with its re-run caveat. 29 words.
     line: "I caught my own AI test cheating, and published the lower score: leadlens spotted 9 of 11 fake AI job posts. Two more leaks since: it needs a re-run.",
   },
+  // His own project (31 Dec 2026, his go): the public HubSpot and n8n build, in the slot leadlens held. Every fact is in
+  // the post an-inbound-crm-on-hubspot-and-n8n (data/portfolio.ts INBOUND): the 20 leads, 18 then 19, Chloe's message and
+  // the rule that changed; 206 is the repo's own test run (31 Dec, 206 of 206, and its CI). Never "clients" or "real
+  // leads": it has handled none, and the line says so.
+  "crm-second-opinion": {
+    slug: "crm-second-opinion",
+    eyebrow: "inbound CRM · my own project · HubSpot and n8n, made-up leads",
+    title: "An AI reviewer checked my lead routing and found a real gap",
+    before: {
+      label: "the lead my rules got wrong",
+      lines: ['an office manager wrote "My boss asked me to find out more"', "my rules put her down for marketing emails only"],
+      note: "a person should check her first",
+    },
+    steps: [
+      { name: "20 made-up leads", sub: "sorted by my rules" },
+      { name: "AI reviewer", sub: "wasn't shown my rules; it agreed on 18" },
+      { name: "One rule changed", sub: "she now goes to a person who checks first" },
+      { name: "19 of 20 agree", sub: "same leads, same reviewer answers, counted again", circle: "19 of 20", note: "this test led to the rule change, so 19 is not a fresh score" },
+    ],
+    circledLabel: "my rules and the reviewer pick the same team",
+    limit: "The reviewer is an AI, so I treat this as a second opinion.",
+    links: [{ href: "/writing/an-inbound-crm-on-hubspot-and-n8n", label: "How the whole thing works →" }],
+    compact: { check: 1, result: 3 },
+    line: "I built an inbound CRM on HubSpot and n8n: each enquiry gets one team and a written reason. Tested on made-up leads only; 206 automated tests pass.",
+    open: [{ href: "https://github.com/Manveen07/hubspot-n8n-inbound-crm", label: "The code on GitHub ↗" }],
+  },
   // His own project (drawing-proof), labels his (confirmed 1 Nov). Source: its EVAL.md lines 3, 14 to 19 and 91 to
   // 106. Never "never guesses" (4 of the 93 unstated values were filled in), no process names.
   // Compact check is step 1, not the source check (review fix 5, 1 Nov): the source check passed both wrong boxes; his
@@ -168,12 +196,13 @@ export const HOME_BAND = {
   link: { label: "How I check my AI\u00a0↓", href: "#proof-cards" },
 } as const;
 export const HOME_CARDS: ProofSlug[] = ["held-list"];
-/** The second band, after Work (and before Tender Radar until round 6): his own projects' cards. Kept (three readers named "published
-    the lower score" as what sets him apart, and that card is on the home page only). Since round 3 (2 Nov) each card is
+/** The second band, after Work (and before Tender Radar until round 6): his own projects' cards. Since round 3 (2 Nov) each card is
     its `line`, with the full card behind a click (components/OwnCheck.tsx; its label names the card since round 6): founder, agency and
     recruiter stopped reading home at this band in round 2, and two of its card lines read as AI-written. */
-export const HOME_OWN_BAND = { id: "own-checks", kicker: "AI checks on my own projects" } as const;
-export const HOME_OWN_CARDS: ProofSlug[] = ["caught-my-own-test", "labelled-drawings"];
+export const HOME_OWN_BAND = { id: "own-checks", kicker: "My own projects" } as const;
+// 31 Dec 2026 (his go): the CRM build takes leadlens's place. leadlens has said "it needs a re-run" since 31 Oct; its story
+// stays in its post and in /how-i-build's corrections log, and its card stays above, ready for a re-run.
+export const HOME_OWN_CARDS: ProofSlug[] = ["crm-second-opinion", "labelled-drawings"];
 // /how-i-build shows only the held-list card, in full, behind the first story's click under What broke, and what I
 // changed (9 Nov, his pick "Proof first"; after What I can do from round 4, 2 Nov, until then).
 

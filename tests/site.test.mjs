@@ -286,7 +286,7 @@ test("Caprae dates and title follow the signed letter; Precise Leads is a job en
 });
 
 // ── Task 6: three projects, no stale, agency or demo-data cards ────────
-test("work shows lead research and resume screening; leadlens is its own line; PresentAI and the Caprae tiles are off", () => {
+test("work shows lead research and resume screening; PresentAI, leadlens and the Caprae tiles are off", () => {
   const html = markup("index.html");
   const work = html.match(/<section[^>]*id="work"[\s\S]*?<\/section>/)?.[0] ?? "";
   assert.equal(count(work, "<article"), 2);
@@ -294,7 +294,7 @@ test("work shows lead research and resume screening; leadlens is its own line; P
   // Round 4 (2 Nov): Built on my own (PresentAI) left the home page.
   assert.ok(!html.includes('id="built"'), "Built on my own is back");
   const t = text("index.html");
-  for (const s of ["Outbound pipeline", "Resume screening, automated", "leadlens"]) {
+  for (const s of ["Outbound pipeline", "Resume screening, automated"]) {
     assert.ok(t.includes(s), `missing "${s}"`);
   }
   // Round 4: the Caprae tiles had no source beside them (claims row 29: needs Manveen; SOURCES.md cites this site).
@@ -304,7 +304,8 @@ test("work shows lead research and resume screening; leadlens is its own line; P
   assert.doesNotMatch(plain(work), /9 of 11/);
   // 1 Nov: the scorecard and its caption left the leadlens entry; the caught-my-own-test card says what was measured.
   assert.doesNotMatch(t, /Out of 72 postings I checked by hand:/);
-  assert.match(t, /72 posts: 11 fake AI jobs, 61 real/);
+  // 31 Dec: the leadlens card left the home page (the CRM build's card is in its place, tests/proof.test.mjs).
+  assert.doesNotMatch(t, /leadlens|72 posts/);
   assert.doesNotMatch(t, /72 real postings/);
   assert.doesNotMatch(t, /82%/);
   // Round 5 (2 Nov): one first-person line of what he built; "about ten hours a week" had the tiles' unsettled source.
@@ -313,11 +314,6 @@ test("work shows lead research and resume screening; leadlens is its own line; P
   for (const s of ["Lead enrichment on autopilot", "Research-grounded writing", "deploying sep 2026", "BAY-0", "watch one", "operator-demo"]) {
     assert.ok(!t.toLowerCase().includes(s.toLowerCase()) && !html.includes(s), `still has "${s}"`);
   }
-});
-
-test("the leadlens card links to a post that was built", () => {
-  assert.ok(markup("index.html").includes('href="/writing/schema-as-eval-spec"'));
-  assert.ok(built(".next/server/app/writing/schema-as-eval-spec.html"));
 });
 
 // ── Show the machine, Task 0, revised 2 Nov (verify loop round 2): Work holds the jobs and the quote (a one-line
@@ -692,14 +688,14 @@ test("five things I do: at the end of the hero, every step and its example in th
     assert.match(html, /^<span class="loop-node" aria-hidden="true"><\/span>/, `step ${i + 1}: the dot`);
     for (const k of s.keys ?? []) assert.ok(s.lines.some((l) => l.includes(k)), `step ${i + 1}: "${k}" is in none of its lines`);
   });
-  // The HELD stamp: the strip's one red mark, at step 2, right after "86%, under the bar:".
+  // The HELD stamp: the strip's one red mark, at step 2, right after "so the list was" (31 Dec).
   assert.equal(count(fig, 'class="loop-stamp"'), 1);
-  assert.match(steps[1], /<b>86%<\/b>, under the bar:(?:<!-- -->)? <span class="loop-stamp" style="--at:[\d.]+s">held<\/span>/);
+  assert.match(steps[1], /<b>missed my 90%.bar<\/b>, so the list was(?:<!-- -->)? <span class="loop-stamp" style="--at:[\d.]+s">held<\/span>/);
   // The caption keeps step 2's caveats (the held-list card's) and step 3's (the email match card's); its separators stay
   // with the word before them (no-break spaces), so a phone never starts a line with "·".
   const cap = fig.match(/<figcaption class="loop-cap">([\s\S]*?)<\/figcaption>/)?.[1] ?? "";
   assert.deepEqual([...cap.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)].map((m) => plain(m[1]).trim()), H.notes);
-  assert.ok(cap.includes("rubric\u00a0· neither") && !/ ·/.test(cap), "a caption separator can start a line");
+  assert.ok(!/ ·/.test(cap), "a caption separator can start a line");
   // Short blocks: none over 30 words.
   for (const b of [H.head, ...H.steps.flatMap((s) => [s.name, ...s.lines]), ...H.notes]) assert.ok(b.split(" ").length <= 30, `over 30 words: ${b}`);
   // It plays in reading order and lasts about 3.5 seconds: every delay, in page order, is at or after the one before,
@@ -724,7 +720,6 @@ test("five habits: every example is already on the site, in its words, with its 
   // 2. The Checking AI output row and the held-list card: the picks, 43 of 50 (86%) against a 90% bar, held until a fix
   // passed 47 of 50 new ones. Never "a second pass and a new 50" (it reads as resampling until it passed).
   assert.match(skill("skill-checking"), /a second Claude session on 43 of 50, under my 90% bar; I held the list until a fix passed 47 of 50 new ones\.$/);
-  assert.ok(skill("skill-checking").includes(sample.lines[2]));
   const card = PROOF["held-list"];
   assert.equal(card.steps[0].name, "Claude agents pick");
   assert.equal(card.steps[1].sub, "a second Claude session agrees on 43 (86%)");
@@ -732,11 +727,9 @@ test("five habits: every example is already on the site, in its words, with its 
   assert.match(card.limit, /fifty is a small sample\.$/);
   // Review (3 Nov, truth): "a review agrees on 43 of 50 picks" read as an independent review; the line now names whose
   // picks and who reviewed, in the row's own words and tense.
-  assert.deepEqual(sample.lines, ["my agents' company picks matched a second Claude session on 43 of 50; my bar is 90%", "86%, under the bar:", "until a fix passed 47 of 50 new ones"]);
-  assert.ok(skill("skill-checking").startsWith(`M${sample.lines[0].split(";")[0].slice(1)}, under my 90% bar;`), "step 2 is not the row's words");
-  // All three of the card's caveats travel with it, the way master pins them (that session wrote the rubric, the dropped
-  // companies were never sampled, fifty is a small sample).
-  assert.equal(FIVE_HABITS.notes[0], "step 2: the second Claude session also wrote the rubric · neither sample included companies the agents dropped · fifty is a small sample");
+  // 31 Dec (his go): the strip says the outcome only; the counts and all three caveats print once, in the card below.
+  assert.deepEqual(sample.lines, ["my agents' company picks missed my 90% bar, so the list was", "until a fix passed on a new sample"]);
+  assert.equal(count(text("index.html"), /43.of.50/g), 0, "43 of 50 is outside the card again");
   assert.equal(card.limit, "That session also wrote the rubric. Neither sample included companies the agents dropped, and fifty is a small sample.");
   // 3. The email match story, in its fuller words (home has no card to say what was replayed), and its caveat in the
   // caption, in the habit card's words.
@@ -744,7 +737,7 @@ test("five habits: every example is already on the site, in its words, with its 
   assert.equal(replay.lines[0], "I ran old and new match rules on all 2,376 past provider emails: 77 more passed and no old pass was lost");
   assert.ok(email.some((l) => l.includes("I ran old and new rules on all 2,376 past emails: 77 more passed and no old pass was lost")), "the habit card lost its line");
   assert.ok(EMAILS.tested.includes("On all 2,376 past provider emails, a wider set, I ran old and new side by side: the new one accepted 77 more and didn't lose a single old pass."), "the match story lost its line");
-  assert.ok(email.some((l) => l.includes(FIVE_HABITS.notes[1].replace(/^step 3: /, ""))), "step 3's caveat is not the card's");
+  assert.ok(email.some((l) => l.includes(FIVE_HABITS.notes[0].replace(/^step 3: /, ""))), "step 3's caveat is not the card's");
   // 4. The n8n row (the row is n8n's, so the strip says "n8n workflows").
   assert.ok(skill("skill-n8n").startsWith(`${ship.lines[0].replace(/^on/, "On").replace(" n8n workflows", " workflows")};`), "step 4 is not the n8n row's words");
   // 5. The Precise Leads points (home's Work section), the merge that put emails on the wrong people; its second half in
@@ -831,10 +824,10 @@ test("the people and incident sections are gone, with their copy", () => {
   for (const s of ["What people say", "What broke", "Where I've done this", "When something I built breaks", "Here are four of them", "The last 40 runs now show on this page", "An investment firm"]) {
     assert.ok(!t.includes(s), `still says "${s}"`);
   }
-  // The failure story that stays: leadlens. (Tender Radar's outage line left with its section in round 6, 2 Nov; the
+  // The failure story that stays is the held list (31 Dec; leadlens until then). (Tender Radar's outage line left with its section in round 6, 2 Nov; the
   // three-week crash is told in the post "Four AI mistakes I caught".)
   // (Told once, in the caught-my-own-test card since 1 Nov; the leadlens margin note that told it left the Work section.)
-  assert.match(t, /my notes to myself were in the test data/);
+  assert.match(t, /My agents' picks missed my 90% bar, so I held the list/);
 });
 
 // ── Task 8: the whole home page follows the copy rules ─────────────────
@@ -969,7 +962,7 @@ test("home page headings: one h1, an h2 per section, h3 for cards and job histor
     "What I've built",
     "How I check my AI",
     "Work",
-    "AI checks on my own projects",
+    "My own projects",
     // "Running right now · Tender Radar" until round 6 (2 Nov).
     "Writing",
     "Say hi",
@@ -1180,33 +1173,13 @@ test("sketch red marks hide only under pen-js and never under reduced motion", (
 });
 
 // ── Show the machine, Task 3: real artifacts on the work cards ────────
-test("leadlens's real score is on its proof card, the score circled, with what was measured beside it", () => {
-  // 1 Nov (proof cards, review fix 3): the scorecard left the Work entry, so 9 of 11 and no false alarms show once,
-  // on the caught-my-own-test card. TP 9, FN 2, FP 0, TN 61 (claims rows 43 and 44). Round 3 (2 Nov): the home page shows
-  // the card's one line, and the full card behind its click.
+test("home: the lead finder leads What I've built, and no number is told in a tile and again in Work (31 Dec)", () => {
   const html = markup("index.html");
-  assert.ok(!html.includes('class="scorecard"'), "the scorecard is back: the card shows the same numbers");
-  const card = html.match(/<details class="more"><summary>[\s\S]*?<\/summary><article class="pc pc-full" id="caught-my-own-test">[\s\S]*?<\/article><\/details>/)?.[0] ?? "";
-  assert.ok(card, "no caught-my-own-test card behind a click");
-  // The card keeps each "N of M" on one line with no-break spaces (review 2): read them as spaces.
-  const t = plain(card.replace(/<svg[\s\S]*?<\/svg>/g, "")).replace(/\u00a0/g, " ").replace(/\s+/g, " ");
-  for (const s of ["9 of 11 caught no false alarms", "72 posts: 11 fake AI jobs, 61 real", "11 of 11 caught: a perfect score", "circled: the score I published"]) {
-    assert.ok(t.includes(s), `missing "${s}"`);
-  }
-  assert.equal(count(card, "pen-circle"), 1, "only the published score is circled");
-  assert.match(card, /<span class="pen pen-circle tight">9\u00a0of\u00a011 caught<svg/);
-  assert.doesNotMatch(text("index.html"), /my own notes leaked the answers/);
-  // leadlens is told once on the page: its line here, its card's eyebrow behind the click, and (round 6, 2 Nov) the
-  // click's own label, which names what it opens.
-  assert.equal(count(text("index.html"), /leadlens/g), 3, "leadlens is on the home page more or less than its line, its click and its card's eyebrow");
-});
-
-test("leadlens has no work entry since round 3: its line and card tell it, and link its post", () => {
-  // 1 Nov (proof cards, review fix 3): the scorecard and the margin note left the entry. Round 3 (2 Nov): all 4 round 2
-  // readers saw leadlens twice, so the entry left too.
-  assert.doesNotMatch(text("index.html"), /Reads a job posting|It scored a perfect 100%, which was the problem|I hand-checked 72 postings|dressed-up AI roles caught/);
-  const own = markup("index.html").match(/<section[^>]*id="own-checks"[\s\S]*?<\/section>/)?.[0] ?? "";
-  assert.match(own, /<a href="\/writing\/schema-as-eval-spec">How I caught it →<\/a>/);
+  const tiles = html.match(/<section[^>]*id="systems"[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.deepEqual([...tiles.matchAll(/<li id="([^"]+)" class="skill">/g)].map((m) => m[1]), ["skill-finder", "skill-event", "skill-crm", "skill-exclusions"]);
+  const t = text("index.html");
+  for (const n of ["34,044", "24,506", "12,030", "15,514", "0.73%"]) assert.equal(count(t, n), 1, `${n} is on the home page more or less than once`);
+  assert.doesNotMatch(plain(tiles), /2\.7%|78%/);
 });
 
 // "Work has no margin notes" held the quote's red note off until round 6 (2 Nov); putting it back is his call.

@@ -91,8 +91,8 @@ export const HERO = {
 //    address on two people." Its second half is NERD.testing's plainer telling ("blocks a list where one address sits on
 //    two people"), with "email": 3 of 4 readers found "one address on two people" cryptic (3 Nov). 3 Nov evening, his yes: the
 //    JOBS point says "one email address" too.
-// Step 2's caveats travel with it in the caption, all three of the held-list card's limit (that session wrote the
-// rubric, the dropped companies were never sampled, fifty is a small sample): master pins them together. Never "Every
+// 31 Dec 2026: step 2 says the outcome only; its counts (43, 47, 86%) and all three caveats print once, in the held-list
+// card below the strip (data/proof.ts). Never "Every
 // change runs the same loop": these are four different changes, and two Claygent segments ran past a failed gate.
 // 3 Nov, the four blind readers: the heading "Five habits, each with a real example", the eyebrow's "as an engineer" and
 // the step name "a mistake becomes a check" (a habit told as a rule, wording the site retired on 2 Nov) read as
@@ -123,9 +123,10 @@ export const FIVE_HABITS: { id: string; eyebrow: string; head: string; steps: Ha
     },
     {
       name: "check a sample against my bar",
-      lines: ["my agents' company picks matched a second Claude session on 43 of 50; my bar is 90%", "86%, under the bar:", "until a fix passed 47 of 50 new ones"],
-      keys: ["43 of 50", "90%", "86%", "47 of 50"],
-      stamp: { line: 1, word: "held" },
+      // 31 Dec 2026: the counts (43, then 47 of 50) and their caveats print once, in the held-list card below the strip.
+      lines: ["my agents' company picks missed my 90% bar, so the list was", "until a fix passed on a new sample"],
+      keys: ["missed my 90% bar"],
+      stamp: { line: 0, word: "held" },
     },
     {
       name: "replay old data before switching",
@@ -144,7 +145,6 @@ export const FIVE_HABITS: { id: string; eyebrow: string; head: string; steps: Ha
     },
   ],
   notes: [
-    "step 2: the second Claude session also wrote the rubric · neither sample included companies the agents dropped · fifty is a small sample",
     "step 3: no one has checked yet whether the 77 are the right people",
   ],
   replay: "replay",
@@ -1292,7 +1292,7 @@ export const INBOUND: {
     {
       parts: [
         { t: "h2", s: "How I checked it, and the code" },
-        { t: "p", s: "I built it one part at a time and tested each part in the HubSpot test account before starting the next. 178 automated tests pass, every live check passed, and all 300 test leads went to the team the rules predicted." },
+        { t: "p", s: "I built it one part at a time and tested each part in the HubSpot test account before starting the next. 206 automated tests pass, 28 of them for a later part this post doesn't cover. All 300 test leads went to the team the rules predicted. Every live check passed, except one on a later re-run: HubSpot's rate limit made 3 of the 300 leads need a second try, and my check allows 2." },
         { t: "p", s: "The automations, the rules in plain words, every test result and the tests are public: [github.com/Manveen07/hubspot-n8n-inbound-crm](https://github.com/Manveen07/hubspot-n8n-inbound-crm)." },
       ],
       more: [
@@ -1303,7 +1303,7 @@ export const INBOUND: {
               t: "table",
               head: ["What was checked", "Result"],
               rows: [
-                ["The rules on their own, automated tests", "178 pass"],
+                ["The rules on their own, automated tests", "206 pass"],
                 ["Sorting, company records and where a lead came from", "14 of 14 live checks"],
                 ["Late flag", "13 of 13"],
                 ["A rep's yes or no", "16 of 16"],

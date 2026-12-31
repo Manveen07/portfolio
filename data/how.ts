@@ -946,6 +946,7 @@ export const VISUAL = {
     claygent: "How the Claygent rewrite went",
     bounces: "How the mail-server split went",
     "caught-my-own-test": "How the leadlens test actually went",
+    "crm-second-opinion": "How the lead routing test went",
     "labelled-drawings": "How the drawing test actually went",
     // 3 Nov: the click under the agents lines (SPLIT above).
     "on-its-own": "What runs on its own, and what waits for a person",
@@ -1011,8 +1012,12 @@ export const moreLabel = (rest: { title: string }[]) => `${rest.length} more: ${
 // ── 10 Nov (his ask: "any impovement you want to make on landing page"; the blind readers' top gap on /how-i-build was
 // no result on the first screens, and home had none either): home shows the first rows of What I've built right under
 // the hero, the same rows and sentences as /how-i-build, with one link to the rest. ──
+// 31 Dec 2026 (his go): picked by id, no longer the first four. The lead finder leads (his newest result), and the two
+// HubSpot builds are in; bounces, emails found and the Clay market are out of the tiles because the Work section right
+// below prints the same numbers with their caveats (data/portfolio.ts JOBS, FREE_CHECK). /how-i-build keeps all ten.
+const HOME_ROWS = ["skill-finder", "skill-event", "skill-crm", "skill-exclusions"];
 export const HOME_BUILT = {
   id: "systems",
-  count: 4,
+  rows: HOME_ROWS.map((id) => SKILLS.find((s) => s.id === id)!),
   link: { label: `All ${SKILLS.length}, and how I test them \u2192`, href: "/how-i-build#skills" },
 } as const;

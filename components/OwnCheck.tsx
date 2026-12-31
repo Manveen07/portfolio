@@ -10,6 +10,16 @@ export default function OwnCheck({ c }: { c: Card }) {
   return (
     <div className="own-check">
       <p className="body own-line">{keep(c.line ?? "")}</p>
+      {/* 31 Dec: links that must not sit behind the click (the CRM build's code). */}
+      {c.open && (
+        <p className="links own-links">
+          {c.open.map((l) => (
+            <a key={l.href} href={l.href} target="_blank" rel="noopener">
+              {l.label}
+            </a>
+          ))}
+        </p>
+      )}
       <details className="more">
         <summary>
           <span className="more-line more-label">{VISUAL.clicks[c.slug]}</span>

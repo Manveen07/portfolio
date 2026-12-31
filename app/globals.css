@@ -622,6 +622,7 @@ h1 { font-size: clamp(34px, 5.2vw, 62px); line-height: 1.05; font-weight: 800; m
 .own-check { margin: 0 0 26px; }
 .own-check:last-child { margin-bottom: 0; }
 .own-line { margin: 0 0 2px; }
+.own-links { margin: 4px 0 2px; }
 .own-check .pc-full { margin: 4px 0 16px; }
 .held-click .pc-full { margin: 4px 0 16px; }  /* /how-i-build's held-list card behind its click (round 5, 2 Nov) */
 
