@@ -540,7 +540,8 @@ test("what I've built: eleven systems, one plain sentence each with its number, 
     assert.doesNotMatch(s.title, /,/, `${s.id}: the title is a tool list`);
     assert.match(s.line, /\d/, `${s.id}: no number`);
     // One sentence (a semicolon may join two halves), readable on its own: a link only at its end, never arrow-only.
-    assert.equal((s.line.replace(/\]\([^)]*\)/g, "]").match(/[.!?](?=\s|$)/g) ?? []).length, 1, `${s.id}: not one sentence`);
+    // The lead finder row is two (31 Dec 2026, his wording).
+    assert.equal((s.line.replace(/\]\([^)]*\)/g, "]").match(/[.!?](?=\s|$)/g) ?? []).length, s.id === "skill-finder" ? 2 : 1, `${s.id}: not one sentence`);
     assert.doesNotMatch(s.line, /[↑↓→↗]/, `${s.id}: an arrow`);
     for (const m of s.line.matchAll(/\[[^\]]*\]\([^)]*\)/g)) assert.ok(s.line.endsWith(`${m[0]}.`), `${s.id}: a link inside the sentence`);
   }
@@ -563,8 +564,12 @@ test("what I've built: eleven systems, one plain sentence each with its number, 
   // Jury (9 Nov, late, truth): never "scores about 350" (on 2 Nov it scored one client's 72); the credit and the person's call stay.
   assert.match(row("skill-inbox"), /I built most of our inbox bot \(a teammate built its renewal tracker\): it scores our sending inboxes 0 to 100, and a person decides what we buy\./);
   assert.doesNotMatch(row("skill-inbox"), /scores about 350/, "the tracked count is said as scored");
-  // 18 Dec 2026 (his words): the first 18 days, for 4 clients.
-  assert.match(row("skill-finder"), /My lead finder runs daily for 4 clients; in its first 18 days it judged 46,000\+ companies, qualified 10,700 and found 15,700 people at them\./);
+  // 31 Dec 2026: his line, word for word, in the row and in Clay in depth. The 18 Dec totals live only in the corrections log.
+  const FOUND = "From 1 to 29 December it found 41,000+ companies, qualified 11,000 and turned up 1,000+ verified work emails.";
+  assert.equal(row("skill-finder"), `Lead finder My lead finder searches for companies that fit each of my agency's clients. ${FOUND}`);
+  assert.ok(NERD.clay.some((l) => l.startsWith("My lead finder searches for companies that fit each of my agency's clients.") && l.endsWith(FOUND)));
+  const outsideLog = squash(plain(page().replace(/<details class="more" id="corrections">[\s\S]*?<\/details>/, "")));
+  assert.doesNotMatch(outsideLog, /46,000|15,700|10,700|lead finder[^.]*\bdaily\b/, "an old lead finder number, or \"daily\", is back");
   assert.doesNotMatch(text(), /4,400/, "the dropped contactable count is back (his call, 18 Dec)");
   assert.match(row("skill-exclusions"), /found 13 live leads, 5 already emailed, all removed; a daily n8n sync now keeps excluded companies out of new uploads\./);
   assert.doesNotMatch(row("skill-exclusions"), /BettrData|Bettr/i, "the client is named");
