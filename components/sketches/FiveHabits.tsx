@@ -26,13 +26,13 @@ const H = FIVE_HABITS;
 const DOT = [0.1, 0.5, 1.7, 2.1, 2.5];
 /** The line to a dot draws in the 0.4 s before it fills (loop-draw in app/globals.css runs 400ms). */
 const DRAW = 0.4;
-/** When each line of each step fades in: a beat after its dot. Step 2 holds on "under the bar:" for the stamp, then the
+/** When each line of each step fades in: a beat after its dot. Step 2 holds on its first line for the stamp, then the
     fix; step 5's second line follows its first. */
-const LINE = [[0.2], [0.6, 0.85, 1.45], [1.8], [2.2], [2.6, 2.8]];
-/** The stamp comes down a quarter second after "86%, under the bar:". */
+const LINE = [[0.2], [0.6, 1.45], [1.8], [2.2], [2.6, 2.8]];
+/** The stamp comes down half a second after its line. */
 const STAMP = 1.1;
 /** The caption's caveats, after every step they point at. */
-const NOTE = [3.0, 3.15];
+const NOTE = [3.0];
 
 const at = (i: number, k: number) => LINE[i]?.[k] ?? DOT[i] + 0.1 + 0.25 * k;
 

@@ -13,7 +13,7 @@ import { postMarkdown } from "@/lib/md/posts";
 import { howMarkdown } from "@/lib/md/how";
 import { workingMarkdown } from "@/lib/md/working";
 import { TESTS_SHOWN, moreLabel, TESTING, HOW, HELD, LIVE, CONTACT, VISUAL, SPLIT, NERD, INBOX, FREE_CHECK, logSummary, shortDate } from "@/data/how";
-import { PROOF } from "@/data/proof";
+import { HOME_OWN_BAND, PROOF } from "@/data/proof";
 
 const lc = (s: string) => `${s.charAt(0).toLowerCase()}${s.slice(1)}`;
 /** A link label without its drawn arrow. */
@@ -139,7 +139,7 @@ export function llmsTxt(): string {
     ]),
     "## Pages",
     list([
-      `${link("Home page", home)}: the whole home page as markdown, in page order: what I build and what I measured, ${lc(FIVE_HABITS.head)}, how I check my AI (a proof card: what broke, the check, the measured result), two jobs, AI checks on my own projects, the three newest posts, contact`,
+      `${link("Home page", home)}: the whole home page as markdown, in page order: what I build and what I measured, ${lc(FIVE_HABITS.head)}, how I check my AI (a proof card: what broke, the check, the measured result), two jobs, ${lc(HOME_OWN_BAND.kicker)}, the three newest posts, contact`,
       // Second since 3 Nov: the page written for hiring managers.
       `${link(HOW.title, mdHref("/how-i-build"))}: ${howLine()}`,
       `${link("Writing", mdHref("/writing"))}: every post, newest first`,

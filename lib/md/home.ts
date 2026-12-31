@@ -5,7 +5,7 @@
 
 import { NEWEST_FIRST } from "@/data/posts";
 import { ME, HERO, HERO_KICKER, SAY_HI, PHOTO, REFERENCE, NOW_LINE, JOBS, OFF_CLOCK, FREELANCE, FIVE_HABITS, type WorkItem } from "@/data/portfolio";
-import { CONTACT, SKILLS, HOME_BUILT, VISUAL } from "@/data/how";
+import { CONTACT, HOME_BUILT, VISUAL } from "@/data/how";
 import { abs, mdHref, SITE } from "@/lib/site";
 import { para, list, link, image, pen } from "@/lib/md/format";
 import { PROOF, HOME_CARDS, HOME_BAND, HOME_OWN_BAND, HOME_OWN_CARDS, type ProofCard } from "@/data/proof";
@@ -57,6 +57,9 @@ function latestWriting(): string[] {
   ];
 }
 
+/** The links that stay in view beside a project's line (components/OwnCheck.tsx). */
+const openLinks = (c: ProofCard) => (c.open ? [list(c.open.map((l) => link(l.label, mdHref(l.href))))] : []);
+
 export function homeMarkdown(): string {
   return [
     `# ${ME.name} | ${ME.role}`,
@@ -77,7 +80,7 @@ export function homeMarkdown(): string {
 
     // 10 Nov: the first rows of What I've built, as on the page.
     `## ${VISUAL.kickers.skills}`,
-    list(SKILLS.slice(0, HOME_BUILT.count).map((s) => `**${s.title}**: ${s.line}`)),
+    list(HOME_BUILT.rows.map((s) => `**${s.title}**: ${s.line}`)),
     para(link(HOME_BUILT.link.label, mdHref(HOME_BUILT.link.href))),
 
     `## ${HOME_BAND.kicker}`,
@@ -89,7 +92,7 @@ export function homeMarkdown(): string {
 
     // Round 3 (2 Nov): each of his own projects is its line, then the full card that its click opens.
     `## ${HOME_OWN_BAND.kicker}`,
-    ...HOME_OWN_CARDS.flatMap((slug) => [para((PROOF[slug] as ProofCard).line ?? ""), proofMarkdown(PROOF[slug], "full", { level: 3, links: true, href: mdHref })]),
+    ...HOME_OWN_CARDS.flatMap((slug) => [para((PROOF[slug] as ProofCard).line ?? ""), ...openLinks(PROOF[slug]), proofMarkdown(PROOF[slug], "full", { level: 3, links: true, href: mdHref })]),
 
     ...latestWriting(),
 
