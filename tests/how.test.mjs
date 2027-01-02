@@ -638,7 +638,12 @@ test("what I've built: twenty tools in five groups, each a figure and a short li
   const testRow = (id) => squash(plain(section("how-i-test").match(new RegExp(`<li id="${id}" class="skill">[\\s\\S]*?</li>`))?.[0] ?? ""));
   assert.match(testRow("skill-n8n"), /Error alerts cover 72 of our 91 live workflows, as of 2 January; my public n8n repo runs 45 tests\./);
   // 2 Jan 2027: what the fields in the client's HubSpot show, no more.
-  assert.match(row("skill-crm"), /12,000\+ contacts carry their campaign: 12,172 of the 13,212 people emailed since August\. The two reply fields were broken until I fixed them on 2 January/);
+  // 2 Jan, his yes: campaign and mailbox only. The two reply fields were fixed that day and no real reply has come through
+  // them yet, so no surface claims them.
+  assert.match(row("skill-crm"), /My n8n sync writes the campaign and sending mailbox on a client's contacts\..*12,000\+ contacts carry their campaign: 12,172 of the 13,212 people emailed since August\.$/);
+  for (const [name, s] of [["page", text()], ["copy", md()], ["r\u00e9sum\u00e9", read("data/resume.ts")], ["r\u00e9sum\u00e9 PDF text", read("data/resume-pdf.txt")], ["llms-full.txt", app("llms-full.txt.body")], ["llms.txt", app("llms.txt.body")]]) {
+    assert.doesNotMatch(squash(s), /reply categor|last reply date|reply fields|lead category/i, `${name}: claims a HubSpot reply field`);
+  }
   assert.match(testRow("skill-python"), /60 tests and a release gate in CI: champion-move-checker\./);
   // 9 Nov, late (his pick, "Drop them"): no "Not yet" line; a gap stays out unless they ask (his 5 Nov rule).
   const skills = section("skills");

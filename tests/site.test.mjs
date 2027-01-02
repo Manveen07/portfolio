@@ -505,7 +505,7 @@ test("the Caprae card has the company line, then the role line, and no card gets
   // round 3 cto); the detail follows the title, and no tiles (they had no source beside them).
   const caprae = work.match(/<article class="entry"><p class="small">At Caprae Capital Partners<\/p>[\s\S]*?<\/article>/)?.[0] ?? "";
   // Round 5 (2 Nov): the detail is one first-person line; "about ten hours a week" is cut (self-reported, never settled).
-  assert.match(caprae, /<h3 class="h3">Resume screening, automated<\/h3><p class="body">I built a screener that ranks each incoming resume against the role and books calls with the shortlist\.<\/p>/);
+  assert.match(caprae, /<h3 class="h3">Resume screening, automated<\/h3><p class="body">I built a screener that ranks each incoming resume against the role and books calls with the shortlist\.<\/p><p class="body">I led a team of 3, and it cut resume screening from 10 to 3 hours a week\.<\/p>/);
   assert.doesNotMatch(caprae, /Reads incoming resumes|class="metrics"/);
   assert.match(caprae, /<p class="stack">built with (?:<!-- -->)?python, embeddings, slack<\/p><\/article>$/);
 });

@@ -469,8 +469,9 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { id: "skill-sorter", title: "Reply sorter", line: "It sorts and routes replies. I labelled 75 real ones by hand to find sorting mistakes.", fine: "Switched on for the agency and 4 clients. On the first 50 the sorter matched my label on 27. Of the 23 differences I was right on 14 and the sorter on 4; 3 were judgement calls and we were both wrong on 2. The other 25 mostly checked the sending tool's own labels. The fixes went in the same day." },
       // The blind set is from 3 Nov; 260 and 1,333 of 6,000, rerun 2 Jan 2027.
       { id: "skill-assistant", title: "Campaign assistant", line: "In a blind set of 214 people another AI labelled. Between equal versions it picks a false winner 4% of the time; a plain test, 22%.", fine: "It found all 55 yeses and marked none wrongly. The 4% and 22% come from 6,000 made-up campaigns with no real difference between versions. Nothing on record yet shows that one of its suggestions was used." },
-      // 2 Jan 2027: the lead category and last reply date write again since that day's fix. Not a log of touches.
-      { id: "skill-crm", title: "HubSpot outreach sync", line: "My n8n sync writes campaign, mailbox, reply category and last reply date on a client's contacts.", fine: "12,000+ contacts carry their campaign: 12,172 of the 13,212 people emailed since August. The two reply fields were broken until I fixed them on 2 January and refilled 108 contacts; older replies outside those have no date." },
+      // 2 Jan 2027, his yes: campaign and mailbox only, until a real reply has passed through the two fields fixed that
+      // day. Not a log of touches.
+      { id: "skill-crm", title: "HubSpot outreach sync", line: "My n8n sync writes the campaign and sending mailbox on a client's contacts.", fine: "12,000+ contacts carry their campaign: 12,172 of the 13,212 people emailed since August." },
       // The n8n API (91 active, 72 with an error workflow) and the second bot's own log (666 triaged), 2 Jan 2027.
       { id: "skill-alerts", title: "Failure alerts", line: "72 of our 91 live n8n workflows post their own failures to Slack, and a second bot sorts them.", fine: "As of 2 January the bot had sorted 381 of 666 alerts: 206 needed no fix, 9 it fixed and 166 matched a known problem. The other 285 came to me." },
     ],
@@ -590,8 +591,8 @@ export const NERD = {
     // workflow"; the line before already says Clay posted people to n8n.
     "I built a Clay workflow that takes a company from n8n by webhook and posts its lookalikes back: 395 companies kept for 77 seed companies, 15 October to 23 December.",
     // SOURCES.md's HubSpot section (2 Nov). "No Salesforce" (his profile). 18 Dec 2026 (his words: "on hubspot we sync
-    // every touch"): every outreach touch now, so the reply fields are said as where it started.
-    "Through n8n, the campaign and sending mailbox are written on a client's HubSpot contacts, 12,000+ so far, with the reply category and date when someone answers.",
+    // every touch"): the 2 Jan 2027 count corrected that to the campaign and mailbox.
+    "Through n8n, the campaign and sending mailbox are written on a client's HubSpot contacts, 12,000+ so far.",
   ],
 };
 

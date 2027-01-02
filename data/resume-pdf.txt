@@ -1,5 +1,5 @@
-sha256: 36bea2d3db510abe23f23389c89a835061b0e9d4066741b568e8c26746363402
-created: D:20270102115503+00'00'
+sha256: 9d742c32991776c08c45d19095e6e59e4d1f80c11f8c6786b9d7cff6c4598575
+created: D:20270102121708+00'00'
 --- text
 Manveen Singh
 GTM Engineer · I build lead finding, scoring, routing and follow-up systems, with a check before anything spends or sends
@@ -22,9 +22,9 @@ collect dated public events about each company.
 free mail-server check cut 28% before I spent a credit, then Claygent checked 24,506 with a prompt tested on hand labels.
 –  Held an AI-picked LinkedIn list when a separate Claude review agreed on only 43 of 50 sampled rows, under my 90% bar; after a
 second pass on each pick's evidence, a new sample of 50 came back 47 in agreement.
-–  Built two HubSpot integrations through n8n: one writes the campaign, mailbox, reply category and last reply date on a client's
-contacts (12,000+ carry their campaign); the other rebuilds about 80 exclusions and 540 pipeline companies each morning and
-blocks new customers in the sending tool. My first check found 13 leads in live campaigns, 5 already emailed; all 13 came out.
+–  Built two HubSpot integrations through n8n: one writes the campaign and sending mailbox on a client's contacts (12,000+ carry
+their campaign); the other rebuilds about 80 exclusions and 540 pipeline companies each morning and blocks new customers in
+the sending tool. My first check found 13 leads in live campaigns, 5 already emailed; all 13 came out.
 –  Built most of the agency's inbox bot (650 of its 671 commits; a teammate built its renewal tracker). It has read 17,461 test
 emails, judged 414 sending inboxes and posted 571 problems; 307 have since been checked as cleared.
 –  Built the agency's n8n alerts: 72 of 91 live workflows post their own failures to Slack, and a second bot sorted 381 of 666

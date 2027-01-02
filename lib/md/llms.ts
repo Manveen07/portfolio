@@ -51,7 +51,7 @@ function workLine(w: WorkItem): string {
   // reference line under the card: an agent working from this file alone saw only the counts.
   const points = w.points?.length ? ` ${w.points.join(" ")}` : "";
   const reference = w.reference ? ` ${REFERENCE}` : "";
-  return `${link(w.title, home)}: ${where}. ${w.lead ?? w.detail ?? ""}${points}${numbers ? ` Numbers: ${numbers}` : ""}${reference}`;
+  return `${link(w.title, home)}: ${where}. ${[w.lead, w.detail].filter(Boolean).join(" ")}${points}${numbers ? ` Numbers: ${numbers}` : ""}${reference}`;
 }
 
 /** /how-i-build's line: the h1, then its sections in page order, read off its markdown copy so a new section shows up
