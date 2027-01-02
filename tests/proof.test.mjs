@@ -286,7 +286,8 @@ test("/how-i-build: the full held-list card sits behind a closed click in the fi
   const failures = how().match(/<section id="failures"[\s\S]*?<\/section>/)?.[0] ?? "";
   const held = failures.match(/<details class="more held-click" id="held-click">[\s\S]*?<\/details>/)?.[0] ?? "";
   assert.ok(held, "the card's click is not in the first story");
-  assert.ok(failures.indexOf('id="held-click"') < failures.indexOf('<article id="claygent"'), "the click is not in the first story");
+  // 2 Jan 2027: the held list is the second of the five ways he works, after Claygent.
+  assert.ok(failures.indexOf('<article id="claygent"') < failures.indexOf('id="held-click"') && failures.indexOf('id="held-click"') < failures.indexOf('id="habit-replay"'), "the click is not in the held list's story");
   assert.match(held, /^<details class="more held-click" id="held-click"><summary><span class="more-line more-label">How the held list actually went<\/span>/);
   assert.ok(!how().includes('<section id="held"'), "the card has its own section again");
   const card = cardHtml(held, "held-list");
@@ -294,7 +295,7 @@ test("/how-i-build: the full held-list card sits behind a closed click in the fi
   // 9 Nov: the story it sits in has the title as its own h3 (jury: the click opened on the same heading again), so the
   // card inside the click shows no title.
   assert.ok(!/<h[34] class="h3">/.test(card), "the card repeats its title inside the click");
-  assert.ok(decode(failures).includes(`<h3 class="h3">${PROOF["held-list"].title}</h3>`), "the story's heading is not the card's title");
+  assert.ok(decode(failures).includes(`<h4 class="h3">${PROOF["held-list"].title}</h4>`), "the story's heading is not the card's title");
   const flow = card.match(/<ol class="pc-flow">[\s\S]*?<\/ol>/)?.[0] ?? "";
   const steps = [...flow.matchAll(/<li class="pc-step">([\s\S]*?)<\/li>/g)].map((m) => m[1]);
   assert.equal(steps.length, 5);

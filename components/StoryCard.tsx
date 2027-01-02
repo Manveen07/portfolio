@@ -27,7 +27,7 @@ export default function StoryCard({
 }) {
   return (
     <article id={id} className="storycard">
-      <h3 className="h3">{keep(head)}</h3>
+      <h4 className="h3">{keep(head)}</h4>
       {picture}
       {caption && <p className="cap">{caption}</p>}
       {lines.map((l) => (

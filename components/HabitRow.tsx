@@ -1,4 +1,4 @@
-import { Circle, Strike } from "@/components/Pen";
+import { Strike, Underline } from "@/components/Pen";
 import A from "@/components/A";
 import { StoryText } from "@/components/StoryParts";
 import { keep } from "@/lib/text";
@@ -28,7 +28,7 @@ export function PenExhibit({ x }: { x: Habit["exhibit"] }) {
       )}
       {/* The circle and the words after it stay on one line, so the circled number is never read alone. */}
       <span className="pc-nb">
-        <Circle>{keep(x.circled)}</Circle>
+        <Underline>{keep(x.now)}</Underline>
         {kept && keep(kept)}
       </span>
       {tail && keep(tail)}
@@ -39,7 +39,7 @@ export function PenExhibit({ x }: { x: Habit["exhibit"] }) {
 export default function HabitRow({ h }: { h: Habit }) {
   return (
     <article className="habit" id={h.id}>
-      <h3 className="h3">{keep(h.head)}</h3>
+      <h4 className="h3">{keep(h.head)}</h4>
       <PenExhibit x={h.exhibit} />
       {h.lines.map((l) => (
         <p key={l} className="habit-cap">
@@ -55,7 +55,7 @@ export default function HabitRow({ h }: { h: Habit }) {
           </>
         )}
       </p>
-      {h.story && <StoryText s={h.story} id={h.story.id} />}
+      {h.story && <StoryText s={h.story} id={h.story.id} lead={h.limit} />}
     </article>
   );
 }

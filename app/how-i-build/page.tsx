@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { TESTS_SHOWN, HOW, AGENTS, SPLIT, HABITS, HELD, TESTING, FAILURES, PIPELINE_STEPS, NERD, INBOX, LIVE, CONTACT, VISUAL, stageHead } from "@/data/how";
+import { HOW, AGENTS, SPLIT, HABITS, HELD, TESTING, FAILURES, PIPELINE_STEPS, NERD, INBOX, LIVE, CONTACT, VISUAL, CAMPAIGNS, moreLabel, stageHead } from "@/data/how";
+import { WORKFLOWS, ALSO_BUILT, WATCH, methodHead } from "@/data/workflows";
 import { ME, PHOTO } from "@/data/portfolio";
 import { PROOF } from "@/data/proof";
 import { Inline } from "@/components/Prose";
@@ -10,9 +11,11 @@ import A from "@/components/A";
 import ProofCard from "@/components/ProofCard";
 import HabitRow, { PenExhibit } from "@/components/HabitRow";
 import StoryCard from "@/components/StoryCard";
-import SkillRows, { SkillGroups } from "@/components/SkillRows";
+import SkillRows from "@/components/SkillRows";
+import Flow, { FlowKey } from "@/components/Flow";
 import FixLog from "@/components/FixLog";
 import OpenOnHash from "@/components/OpenOnHash";
+import LoopSketch from "@/components/sketches/LoopSketch";
 import AgentLanes from "@/components/sketches/AgentLanes";
 import PipelineSketch from "@/components/sketches/PipelineSketch";
 import InboxFleet from "@/components/sketches/InboxFleet";
@@ -40,6 +43,10 @@ import { pageJsonLd, ldJson } from "@/lib/md/person";
 // Claygent and the mail servers, each with what it was checked against and its limit), What I can do, Before I change a
 // rule, Me and my agents, The inbox fleet, Check it yourself, Say hi (the call offer before the hours line). Four readers had found the measured miss three
 // screens down, behind a click, under an agents drawing every AI builder has.
+// 2 Jan 2027 (his ask: "how i build should be focuse on gtm workflows and how i work"): the order is now two campaigns, the
+// five GTM workflows he runs as flows (components/Flow.tsx, words in data/workflows.ts), the five ways he works, each with the
+// story that shows it (the stories, the habit and the tests from before), Also built, Check it yourself, Say hi. The agents'
+// and the inbox bot's drawings sit in the clicks of their own workflows. Every id from before still opens something.
 
 const DESCRIPTION = `${HOW.headline} ${HOW.sub.join(" ")}`;
 
@@ -54,6 +61,70 @@ export const metadata: Metadata = {
 const CHARTS: Record<string, () => React.ReactElement> = {
   claygent: ClaygentUnits,
   bounces: BounceBars,
+};
+
+/** One day-job story: its chart, what it was checked against, its click. */
+function story(id: string) {
+  const s = FAILURES.stories.find((x) => x.id === id)!;
+  const v = VISUAL.stories[id as keyof typeof VISUAL.stories];
+  const Chart = CHARTS[id];
+  const inClick = "limitInClick" in v && v.limitInClick;
+  return (
+    <StoryCard
+      id={s.id}
+      head={v.head}
+      picture={<Chart />}
+      caption={v.caption}
+      lines={v.lines}
+      checked={v.checked}
+      limit={inClick ? undefined : v.limit}
+      click={<StoryText s={s} lead={inClick ? v.limit : undefined} />}
+    />
+  );
+}
+
+/** What sits under a workflow's last step: the inbox bot stage by stage, and how the reply agents and a person share the work. */
+const CLICKS: Record<string, () => React.ReactElement> = {
+  "inbox-fleet": () => (
+    <>
+      <p className="flow-credit">{INBOX.creditShort}</p>
+      <details className="more" id="inbox-bot">
+        <summary>
+          <span className="more-line more-label">{INBOX.summary}</span>
+          <span className="more-hint" aria-hidden="true" />
+        </summary>
+        <p className="body">{INBOX.lead}</p>
+        <p className="body">{INBOX.credit}</p>
+        <figure className="pipe">
+          <InboxFleet />
+          <figcaption className="cap">{INBOX.caption}</figcaption>
+        </figure>
+        <ol className="steps-full">
+          {INBOX.stages.map((s) => (
+            <li key={s.name}>
+              <b>{stageHead(s)}</b> {s.detail}
+            </li>
+          ))}
+        </ol>
+        <p className="body">{INBOX.never}</p>
+      </details>
+    </>
+  ),
+  "built-replies": () => (
+    <details className="more" id={SPLIT.id}>
+      <summary>
+        <span className="more-line more-label">{VISUAL.clicks[SPLIT.id]}</span>
+        <span className="more-hint" aria-hidden="true" />
+      </summary>
+      <AgentLanes />
+      {AGENTS.lines.map((line) => (
+        <p key={line} className="body">
+          {line}
+        </p>
+      ))}
+      <OnItsOwn />
+    </details>
+  ),
 };
 
 export default function HowIBuild() {
@@ -96,9 +167,18 @@ export default function HowIBuild() {
       </section>
 
       <section id="skills" className="wrap sec">
-        <h2 className="kicker">{K.skills}</h2>
-        {/* 2 Jan 2027: the tiles grouped by the job they do (data/how.ts SKILL_GROUPS). */}
-        <SkillGroups />
+        <h2 className="kicker">{K.workflows}</h2>
+        <div className="skill-group" id={CAMPAIGNS.id}>
+          <h3 className="skill-group-head">{CAMPAIGNS.head}</h3>
+          <SkillRows rows={CAMPAIGNS.rows} level={4} />
+        </div>
+        <LoopSketch />
+        <FlowKey />
+        {WORKFLOWS.map((w, i) => (
+          <Flow key={w.id} w={w} n={i + 1}>
+            {CLICKS[w.id]?.()}
+          </Flow>
+        ))}
         <details className="more" id="nerd">
           <summary>
             <span className="more-line more-label">{NERD.summary}</span>
@@ -128,18 +208,19 @@ export default function HowIBuild() {
         </details>
       </section>
 
-      {/* 9 Nov (his pick, "Proof first"): the stories, the held list first, each in one shape (components/StoryCard.tsx);
-          since 9 Nov late (his pick, "What I've built") they follow the systems he built. The held-list card in full sits behind the first story's click; its id,
-          held-list, still opens it from home's "The whole flow →" (components/OpenOnHash.tsx). */}
+      {/* 2 Jan 2027: how he works, in the five steps home's strip names, each with the story that shows it. The stories keep
+          their shape and ids (components/StoryCard.tsx, HabitRow.tsx). */}
       <section id="failures" className="wrap sec">
         <h2 className="kicker">{K.failures}</h2>
+        <h3 className="method-head">{methodHead("code")}</h3>
+        {story("claygent")}
+        <h3 className="method-head">{methodHead("sample")}</h3>
         <StoryCard
           id="held"
           head={HELD.head}
           picture={<PenExhibit x={HELD.exhibit} />}
           lines={[HELD.caught]}
           checked={HELD.checked}
-          limit={HELD.limit}
           click={
             <details className="more held-click" id="held-click">
               <summary>
@@ -150,99 +231,45 @@ export default function HowIBuild() {
             </details>
           }
         />
-        {FAILURES.stories.map((s) => {
-          const v = VISUAL.stories[s.id as keyof typeof VISUAL.stories];
-          const Chart = CHARTS[s.id];
-          const inClick = "limitInClick" in v && v.limitInClick;
-          return (
-            <StoryCard
-              key={s.id}
-              id={s.id}
-              head={v.head}
-              picture={<Chart />}
-              caption={v.caption}
-              lines={v.lines}
-              checked={v.checked}
-              limit={inClick ? undefined : v.limit}
-              click={<StoryText s={s} lead={inClick ? v.limit : undefined} />}
-            />
-          );
-        })}
-      </section>
-
-      {/* 9 Nov, late (his ask: "tested like software", and to "know if anything breaks or goes live"): how he tests, in the
-          rows' shape, after what he caught (jury, editor: pictures come sooner). Words in data/how.ts (TESTING). */}
-      <section id="how-i-test" className="wrap sec">
-        <h2 className="kicker">{K.testing}</h2>
-        <SkillRows rows={TESTING} ledger first={TESTS_SHOWN} moreId="more-tests" />
-        {/* 9 Nov, late (jury): the testing list that sat in the pipeline click, under its own click here. */}
-        <details className="more" id="how-each-test">
-          <summary>
-            <span className="more-line more-label">{VISUAL.clicks["how-i-test"]}</span>
-            <span className="more-hint" aria-hidden="true" />
-          </summary>
-          <ul className="nerd-list">
-            {NERD.testing.map((t) => (
-              <li key={t}>
-                <Inline s={t} linkClass="link" />
-              </li>
-            ))}
-          </ul>
-        </details>
-      </section>
-
-      <section id="habits" className="wrap sec">
-        <h2 className="kicker">{K.habits}</h2>
-        {HABITS.map((h) => (
-          <HabitRow key={h.id} h={h} />
-        ))}
-      </section>
-
-      <section id="agents" className="wrap sec">
-        <h2 className="kicker">{K.agents}</h2>
-        <AgentLanes />
-        {/* 3 Nov (option 5 of the animation mockups): what runs on its own and what waits for a person, behind its own
-            click so the first screen and its word count stay as they were. Words in data/how.ts (SPLIT). */}
-        <details className="more" id={SPLIT.id}>
-          <summary>
-            <span className="more-line more-label">{VISUAL.clicks[SPLIT.id]}</span>
-            <span className="more-hint" aria-hidden="true" />
-          </summary>
-          {/* 9 Nov: the two lines that sat under the drawing moved in here (move, never remove): two readers found them
-              repeating step 5 and the AI agents row on the first screen. */}
-          {AGENTS.lines.map((line) => (
-            <p key={line} className="body">
-              {line}
-            </p>
+        <div id="habits">
+          <h3 className="method-head">{methodHead("replay")}</h3>
+          {HABITS.map((h) => (
+            <HabitRow key={h.id} h={h} />
           ))}
-          <OnItsOwn />
-        </details>
+        </div>
+        <h3 className="method-head">{methodHead("watch")}</h3>
+        <div id={WATCH.id} className="storycard">
+          <PenExhibit x={WATCH.exhibit} />
+          <p className="habit-cap">{WATCH.line}</p>
+          <details className="more" id="how-i-test">
+            <summary>
+              <span className="more-line more-label">{VISUAL.clicks["how-i-test"]}</span>
+              <span className="more-hint" aria-hidden="true" />
+            </summary>
+            <div id="more-tests">
+              <SkillRows rows={TESTING} ledger level={4} />
+            </div>
+            <ul className="nerd-list" id="how-each-test">
+              {NERD.testing.map((t) => (
+                <li key={t}>
+                  <Inline s={t} linkClass="link" />
+                </li>
+              ))}
+            </ul>
+          </details>
+        </div>
+        <h3 className="method-head">{methodHead("mistake")}</h3>
+        {story("bounces")}
       </section>
 
-      {/* 3 Nov (his ask): the agency's inbox bot, stage by stage, and where a person decides, after the skills and their
-          clicks. The lead line, the drawing, one caption and the credit show; each stage's detail sits behind one click.
-          Words in data/how.ts (INBOX). */}
-      <section id="inbox-fleet" className="wrap sec">
-        <h2 className="kicker">{K.fleet}</h2>
-        <p className="body">{INBOX.lead}</p>
-        <figure className="pipe">
-          <InboxFleet />
-          <figcaption className="cap">{INBOX.caption}</figcaption>
-        </figure>
-        <p className="body">{INBOX.credit}</p>
-        <details className="more" id="inbox-bot">
+      <section id="built-also" className="wrap sec">
+        <h2 className="kicker">{K.also}</h2>
+        <details className="more more-rows">
           <summary>
-            <span className="more-line more-label">{INBOX.summary}</span>
+            <span className="more-line more-label">{moreLabel(ALSO_BUILT)}</span>
             <span className="more-hint" aria-hidden="true" />
           </summary>
-          <ol className="steps-full">
-            {INBOX.stages.map((s) => (
-              <li key={s.name}>
-                <b>{stageHead(s)}</b> {s.detail}
-              </li>
-            ))}
-          </ol>
-          <p className="body">{INBOX.never}</p>
+          <SkillRows rows={ALSO_BUILT} open />
         </details>
       </section>
 

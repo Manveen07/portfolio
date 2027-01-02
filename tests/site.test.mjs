@@ -740,7 +740,7 @@ test("five habits: every example is already on the site, in its words, with its 
   assert.equal(replay.lines[0], "I ran old and new match rules on all 2,376 past provider emails: 77 more passed and no old pass was lost");
   assert.ok(email.some((l) => l.includes("I ran old and new rules on all 2,376 past emails: 77 more passed and no old pass was lost")), "the habit card lost its line");
   assert.ok(EMAILS.tested.includes("On all 2,376 past provider emails, a wider set, I ran old and new side by side: the new one accepted 77 more and didn't lose a single old pass."), "the match story lost its line");
-  assert.ok(email.some((l) => l.includes(FIVE_HABITS.notes[0].replace(/^step 3: /, ""))), "step 3's caveat is not the card's");
+  assert.ok(HABITS.some((h) => h.limit.includes(FIVE_HABITS.notes[0].replace(/^step 3: /, ""))), "step 3's caveat is not the card's");
   // 4. The alerts row's words; its count (72 of 91) is in the tile, so home says it once (2 Jan 2027).
   assert.ok(skill("skill-alerts").startsWith(`${ship.lines[0].replace(/^most of/, "72 of").replace("our live", "our 91 live")}, `), "step 4 is not the alerts row's words");
   // 5. The Precise Leads points (home's Work section), the merge that put emails on the wrong people; its second half in
@@ -1189,7 +1189,7 @@ test("home: six builds, the campaign first, and no number is told in a tile and 
   const links = [...also.matchAll(/<a href="\/how-i-build#([^"]+)">([^<]*)<\/a>/g)];
   assert.equal(links.length, 6);
   for (const [, id, label] of links) {
-    const tile = plain(how.match(new RegExp(`<li id="${id}" class="skill">[\\s\\S]*?</li>`))?.[0] ?? "");
+    const tile = plain(how.match(new RegExp(`<li id="${id}" class="step[^"]*">[\\s\\S]*?</li>`))?.[0] ?? "");
     assert.ok(tile, `no tile ${id}`);
     for (const n of label.match(/\d+/g)) assert.ok(new RegExp(`\\b${n}\\b`).test(tile), `${id}: ${n} is not in its tile`);
   }
@@ -1297,7 +1297,8 @@ test("sections are divided by a hand-drawn pencil line, not a straight border", 
   // The pencil line is defined once, as the --divider custom property, and used by .sec and .foot.
   assert.match(rule, /background-image:var\(--divider\)/);
   assert.match(css().match(/:root\{[^}]*\}/)?.[0] ?? "", /--divider:\s?url\("?data:image\/svg\+xml/, "--divider is not defined on :root");
-  assert.equal(count(css(), "data:image/svg+xml"), 1, "the divider's data URI is pasted more than once");
+  // 2 Jan 2027: the workflows' own line is the other one.
+  assert.equal(count(css(), "data:image/svg+xml"), 2, "the divider's or the workflow line's data URI is pasted more than once");
   assert.doesNotMatch(rule, /border-top:1px solid/);
   // .hero is a .sec too, so it must switch the pencil line off.
   assert.match(css().match(/\.hero\{[^}]*\}/)?.[0] ?? "", /background-image:none/);

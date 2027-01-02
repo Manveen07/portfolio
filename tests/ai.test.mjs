@@ -570,13 +570,14 @@ test("llms.txt's /how-i-build line names its sections in page order, read off th
   assert.deepEqual(order, h2s);
   // 9 Nov (his pick, "Proof first"): What broke, and what I changed opens the page.
   // 9 Nov, late (his pick, "What I've built"): built, then how he tests, then the stories.
-  assert.deepEqual(h2s.slice(0, 3), [VISUAL.kickers.skills, VISUAL.kickers.failures, VISUAL.kickers.testing]);
+  // 2 Jan 2027 (his ask, "gtm workflows and how i work"): the workflows, then how he works, then what else he built.
+  assert.deepEqual(h2s.slice(0, 3), [VISUAL.kickers.workflows, VISUAL.kickers.failures, VISUAL.kickers.also]);
   // Every click on the page is named (the verifier, 3 Nov: the habit's and both failure stories' were missing); the
   // corrections log is named by its own summary.
   const summaries = [...app("how-i-build.html").matchAll(/<summary[^>]*>([\s\S]*?)<\/summary>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").replace(/&#x27;/g, "'").trim());
   assert.ok(summaries.length >= 8, `only ${summaries.length} clicks found`);
   // 2 Jan 2027: the tiles' own clicks are named once, together ("details on each tile").
-  assert.ok(line.toLowerCase().includes("details on each tile"), "the line misses the tiles' clicks");
+  assert.ok(line.toLowerCase().includes("details on each step"), "the line misses the steps' clicks");
   for (const s of summaries.filter((s) => !/^Details: /.test(s))) assert.ok(line.toLowerCase().includes(s.toLowerCase()), `the llms.txt line misses the click "${s}"`);
   for (const click of ["on-its-own", "held-list", "identity", "claygent", "bounces"].map((k) => VISUAL.clicks[k])) assert.ok(line.toLowerCase().includes(click.toLowerCase()), `the line misses the click ${click}`);
   // Second in the list, after the home page: it is the page for hiring managers.
