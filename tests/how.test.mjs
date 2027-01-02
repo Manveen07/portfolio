@@ -581,7 +581,7 @@ test("what I've built: twenty tools in five groups, each a figure and a short li
   }
   assert.ok(row("skill-roundtable").endsWith("with a different list and topic."), "the campaign lost its limit");
   // Review (2 Nov, truth): the approval is a gate on sending, never "a person approves each one"; its exception shows.
-  assert.match(shown("skill-agents"), /an AI draft goes to Slack: 77 of 85 since 24 November, more than half of those within two minutes\. 526 drafts for 127 people since 16 October\. A person approves them, except when confirming a call time we offered and they accepted\.$/);
+  assert.match(shown("skill-agents"), /an AI draft goes to Slack: 77 of 85 since 24 November, more than half of those within two minutes\. 526 drafts for 127 people since 16 October\. A person approves them, usually after a rewrite, except when confirming a call time we offered and they accepted\.$/);
   assert.doesNotMatch(row("skill-agents"), /approves each/, "the agents row claims every draft was approved");
   // The held list (SOURCES.md row 34): agreement with a Claude review, never hand labels; under the bar, then a fix and
   // 47 on new rows. Review (2 Nov): the card's terms, never "fit check" (the Claygent step's name on this page). Round 4:
@@ -598,14 +598,15 @@ test("what I've built: twenty tools in five groups, each a figure and a short li
   // 9 Nov, late: three systems from his claims table, each with its must-say.
   // Jury (9 Nov, late, truth): never "scores about 350" (on 2 Nov it scored one client's 72); the credit and the person's call stay.
   // 2 Jan 2027: 414 judged, never the 436 tested; the credit and what "cleared" can't show stay in the tile.
-  assert.match(row("skill-inbox"), /17,461 test emails and posted 571 problems; 307 have since been checked as cleared\..*It judged 414 inboxes\. 650 of its 671 commits are mine; a teammate built its renewal tracker, and a person decides what we buy and retire\. Cleared doesn't prove the bot fixed it\./);
+  assert.match(row("skill-inbox"), /17,461 test emails, judged 414 inboxes and posted 571 problems; 307 were later checked as cleared\..*the 414 cover 5 November to 26 December; the problems run from 15 October\. 650 of its 671 commits are mine; a teammate built its renewal tracker, and a person decides what we buy and retire\. Cleared doesn't prove the bot fixed it\./);
   assert.doesNotMatch(row("skill-inbox"), /\b436\b|scores about 350/, "the tested count is said as judged");
   // 31 Dec 2026: his line, word for word, in the row and in Clay in depth. The 18 Dec totals live only in the corrections log.
   const FOUND = "From 1 to 29 December it found 41,000+ companies, qualified 11,000 and turned up 1,000+ verified work emails.";
   assert.ok(row("skill-finder").startsWith(`Lead finder My lead finder searches for companies that fit each of my agency's clients. ${FOUND}`));
-  // 2 Jan 2027: what it passed shows; what it missed is in the click, never cut.
-  assert.ok(shown("skill-finder").endsWith("On a 617-row test for one client, a separate AI called none of the 121 companies it passed wrong."));
-  assert.match(row("skill-finder"), /agreed with 114 of the 121 and was unsure about 7\. In that test my finder missed about half the good ones\. No person has marked a sample yet\.$/);
+  // 2 Jan 2027: what it missed and what it passed show together (three blind readers of three: the clean half alone
+  // overclaims), and the tile ends on what it got right.
+  assert.ok(shown("skill-finder").endsWith("In one client's 617-row test it missed about half the good ones, but a separate AI called none of the 121 it passed wrong."));
+  assert.match(row("skill-finder"), /agreed with 114 of the 121 and was unsure about 7\. No person has marked a sample yet\.$/);
   // The campaign: one campaign, its comparison scoped and its list and topic said to differ; the client never hinted at.
   assert.match(row("skill-roundtable"), /41 positive replies from 1,820 emails; 13 people came, 12 from companies that had replied with interest\. That's more than seven times the rate per person of our other roundtable invites over the same six weeks, with a different list and topic\.$/);
   assert.match(row("skill-alerts"), /72 of our 91 live n8n workflows post their own failures to Slack, .*381 of 666 alerts: 206 needed no fix, 9 it fixed and 166 matched a known problem\. The other 285 came to me\.$/);
@@ -617,7 +618,8 @@ test("what I've built: twenty tools in five groups, each a figure and a short li
   assert.match(row("skill-launch"), /refused 2,195 of 7,819 versions at least once\. This covers campaigns I upload myself, and some of those versions were never sent\./);
   assert.doesNotMatch(text(), /before they went out|6,023/, "a launch claim the record can't back");
   assert.doesNotMatch(row("skill-sorter"), /64 of (?:the )?75/, "his own score is told as the sorter's");
-  assert.match(row("skill-sorter"), /matched my label on 41 of the 75\./);
+  assert.doesNotMatch(row("skill-sorter"), /41 of/, "22 of the 75 were compared with the sending tool, not the sorter");
+  assert.match(row("skill-sorter"), /On the first 50 the sorter matched my label on 27\./);
   // The meetup: registrations and who came; the reply count is only in the corrections log.
   assert.match(row("skill-event"), /90 people registered and 45 came\..*46 of the 90 trace back to our outreach/);
   assert.doesNotMatch(row("skill-event"), /67/);
@@ -629,9 +631,9 @@ test("what I've built: twenty tools in five groups, each a figure and a short li
   assert.match(row("skill-exclusions"), /A daily n8n sync now keeps excluded companies out\..*All 13 leads came out of live campaigns; 5 had already been emailed\./);
   assert.doesNotMatch(row("skill-exclusions"), /BettrData|Bettr/i, "the client is named");
   // Round 5 (2 Nov): why the map cost 0 data credits (SOURCES.md row 11: "search quota only"; 3 of 4 round 4 readers asked).
-  assert.match(row("skill-clay"), /34,044 companies became 12,030 verified emails\. Mapping cost 0 data credits, because Clay's search spends search quota; then Claygent checked 24,506 of them at about 0\.18 credits each\./);
+  assert.match(row("skill-clay"), /34,044 companies became 12,030 verified emails\. The list came from Clay's search and trade-show directories for 0 data credits; then Claygent checked 24,506 of them at about 0\.18 credits each\./);
   assert.match(row("skill-emails"), /verified emails for 17,000\+ people: 76% of those looked up\..*A free mail-server check had already taken some people out before the 76% was counted\.$/);
-  assert.match(row("skill-deliverability"), /^Deliverability Before and after I screened out high-bounce mail servers\..*Bounces on my lists went from 2\.7% to 0\.7%; a teammate's lists fell a little too\..*\(47 of 5,374 leads, to 11 December\)/);
+  assert.match(row("skill-deliverability"), /^Deliverability Before and after I screened out high-bounce mail servers\..*loaded before 16 September bounced 2\.7%, and those loaded in the month after, 0\.7%; a teammate's lists fell a little too\..*\(47 of 5,374 leads, 16 October to 11 December\)/);
   assert.doesNotMatch(row("skill-deliverability"), /\bbecause\b/, "the bounce drop said as because");
   const testRow = (id) => squash(plain(section("how-i-test").match(new RegExp(`<li id="${id}" class="skill">[\\s\\S]*?</li>`))?.[0] ?? ""));
   assert.match(testRow("skill-n8n"), /Error alerts cover 72 of our 91 live workflows, as of 2 January; my public n8n repo runs 45 tests\./);
@@ -908,7 +910,7 @@ test("the free check (3 Nov): under Clay in depth, every bar to scale of the mar
   // went to Claygent (its own count, not what the cut left), so the figure prints no 72%. Never "qualified".
   assert.ok(!NERD.clay.includes(CLAY_LINE) && NERD.clay.every((l) => !l.startsWith("I mapped a 34,044")), "the cut Clay line is back");
   for (const r of F.rows) assert.ok(CLAY_LINE.includes(r.value), `${r.value} is not in the Clay line`);
-  assert.deepEqual(F.rows.map((r) => r.sub).filter((s) => /credit/.test(s)), ["mapped with Clay's search, 0 data credits", "before a single credit was spent", "about 0.18 credits each"]);
+  assert.deepEqual(F.rows.map((r) => r.sub).filter((s) => /credit/.test(s)), ["from Clay's search and trade-show directories, 0 data credits", "before a single credit was spent", "about 0.18 credits each"]);
   const [claygent, bounces] = FAILURES.stories;
   assert.ok(bounces.tested.includes(`On the 34,044-company market it cut 28% ${F.rows[1].sub}`), "the cut's line is not the bounces story's");
   assert.ok(claygent.changed.includes(`${F.rows[3].sub}: it checked 24,506 companies, and 16,728 passed.`), "what passed is not the Claygent story's");

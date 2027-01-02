@@ -63,15 +63,19 @@ export const RESUME = {
       bullets: [
         // 2 Jan 2027 (his yes to the recount): the roundtable, the reply numbers and the inbox bot are in; the HubSpot, ABM and
         // approval lines say only what the records show. The lead finder line is his (31 Dec 2026), word for word.
-        "My lead finder searches for companies that fit each of my agency's clients. From 1 to 29 December it found 41,000+ companies, qualified 11,000 and turned up 1,000+ verified work emails.",
+        // 2 Jan 2027, later (his ask: no tool undersold): the inbox bot, HubSpot, market and alert lines lead with their best count;
+        // the phone finder, the lookalikes, stop on reply and the campaign assistant are new.
         "Built the list from company websites and ran the email campaign for one B2B roundtable: 41 positive replies from 1,820 emails, more than seven times the rate per person of the agency's other roundtable invites over the same six weeks. 13 people came, 12 of them from companies that had replied with interest.",
-        "Built AI drafters that write follow-ups for the agency and a client: when a lead replies with interest, a draft goes to Slack (77 of 85 since 24 Nov, more than half of those within two minutes); 526 drafts for 127 people since 16 Oct. A person approves the drafts, with one exception: when a lead accepts a call time we offered, the system books it and sends the confirmation itself.",
+        "My lead finder searches for companies that fit each of my agency's clients. From 1 to 29 December it found 41,000+ companies, qualified 11,000 and turned up 1,000+ verified work emails.",
+        "Built AI drafters for the agency and a client: 77 of 85 interested replies since 24 Nov got a draft in Slack, more than half of those within two minutes; 526 drafts for 127 people since 16 Oct. A person approves them, usually after a rewrite, except confirmations of a call time we offered and they accepted.",
         "For one client's list of target accounts, I map the likely buying committee, check in batches that people still work there, and collect dated public events about each company.",
-        "Mapped a 34,044-company market through Clay for 0 data credits and cut 28% with a DNS mail-server (MX) check before paying for any AI scoring; then rewrote the Claygent qualification prompt from yes/no rules into a briefing tested on hand labels: it checked 24,506 companies.",
-        "Built an AI check that picks which companies fit a LinkedIn campaign; it agreed with a separate Claude review on only 43 of 50 sampled rows, under my 90% bar, so I held the list until a second pass, which rechecks each pick's evidence, got 47 in agreement on a new sample of 50.",
-        "Built two HubSpot integrations through n8n: a sync that stamps the campaign and sending mailbox on a client's contacts (12,000+ so far), and a daily sync that rebuilds about 80 exclusions and 540 pipeline companies each morning and blocks new customers in the sending tool. First check: 13 leads at 6 excluded companies in live campaigns, 5 already emailed; all 13 came out.",
-        "Built most of the agency's inbox bot (650 of its 671 commits; a teammate built its renewal tracker). It tracks every inbox whose warm-up score falls below 90: of 85 since mid November, 50 are back above 90 and cleared to send.",
-        "Built the agency's n8n failure alerts: 72 of 91 live workflows post failures to Slack with the node, error and execution link. A daily health check compares replies and bounces with the webhook runs that received them; when I replayed 13 Oct's data, a day our webhook had dropped a reply, it flagged the miss.",
+        "Took one market from 34,044 companies (Clay search and trade-show directories, 0 data credits) to 12,030 verified emails: a free mail-server check cut 28% before I spent a credit, then Claygent checked 24,506 with a prompt tested on hand labels.",
+        "Held an AI-picked LinkedIn list when a separate Claude review agreed on only 43 of 50 sampled rows, under my 90% bar; after a second pass on each pick's evidence, a new sample of 50 came back 47 in agreement.",
+        "Built two HubSpot integrations through n8n: one writes the campaign, mailbox, reply category and last reply date on a client's contacts (12,000+ carry their campaign); the other rebuilds about 80 exclusions and 540 pipeline companies each morning and blocks new customers in the sending tool. My first check found 13 leads in live campaigns, 5 already emailed; all 13 came out.",
+        "Built most of the agency's inbox bot (650 of its 671 commits; a teammate built its renewal tracker). It has read 17,461 test emails, judged 414 sending inboxes and posted 571 problems; 307 have since been checked as cleared.",
+        "Built the agency's n8n alerts: 72 of 91 live workflows post their own failures to Slack, and a second bot sorted 381 of 666 without me. My daily health check, replayed on 13 Oct's data, flagged a reply our webhook had dropped.",
+        "Also built a phone finder (a ticked box in the sales sheet brought back numbers for 96 of 98 people) and a lookalike engine (a good reply starts a search for similar companies: 431 companies and 216 verified emails so far). I run and extended the sync that pauses email or LinkedIn when a lead answers on the other, across 4 accounts.",
+        "Built a campaign assistant that found all 55 yeses in a blind, AI-labelled set of 214 people. On made-up campaigns it calls a false winner 4% of the time, against 22% for a plain test.",
       ],
     },
     {
@@ -94,8 +98,8 @@ export const RESUME = {
       links: [{ label: "manveen.me/writing/an-inbound-crm-on-hubspot-and-n8n", href: "https://manveen.me/writing/an-inbound-crm-on-hubspot-and-n8n" }],
       date: "2026",
       bullets: [
-        "A form webhook scores each lead on fit and intent, routes it to one of 7 queues and writes HubSpot: the contact, one company per domain, a deal for sales-ready leads and a first-touch task due by SLA. The first live run caught HubSpot's own company auto-create making a second company for every domain; after writing the company first, a replay of 20 leads, sent twice, passed 8 of 8 checks.",
-        "Added rep accept and reject with a reason, an SLA watchdog, nightly data hygiene and a weekly funnel report. Tested with 300 made-up leads: all 300 landed where my rules said they should.",
+        "A form webhook scores each lead on fit and intent, routes it to one of 7 queues and writes HubSpot: the contact, one company per domain, a deal if sales-ready and a first-touch task due by SLA. Cold-email replies land there too. A live run caught HubSpot's own company auto-create making a second company for every domain; once fixed, 20 leads sent twice passed 8 of 8 checks.",
+        "Added rep accept and reject with a reason, an SLA watchdog, nightly data hygiene and a weekly funnel report. Tested with 300 made-up leads: all 300 landed where my rules said they should. 206 automated tests pass.",
       ],
     },
   ] as ResumeProject[],
