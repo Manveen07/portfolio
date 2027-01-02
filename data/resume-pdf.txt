@@ -1,5 +1,5 @@
-sha256: 9d742c32991776c08c45d19095e6e59e4d1f80c11f8c6786b9d7cff6c4598575
-created: D:20270102121708+00'00'
+sha256: 5a6594c6831606384bc6169714b64d33ee20de8e9c06b4dd6eaf23d149f93e35
+created: D:20270102172920+00'00'
 --- text
 Manveen Singh
 GTM Engineer · I build lead finding, scoring, routing and follow-up systems, with a check before anything spends or sends
@@ -16,8 +16,8 @@ qualified 11,000 and turned up 1,000+ verified work emails.
 –  Built AI drafters for the agency and a client: 77 of 85 interested replies since 24 Nov got a draft in Slack, more than half of those
 within two minutes; 526 drafts for 127 people since 16 Oct. A person approves them, usually after a rewrite, except
 confirmations of a call time we offered and they accepted.
-–  For one client's list of target accounts, I map the likely buying committee, check in batches that people still work there, and
-collect dated public events about each company.
+–  For one client's 800 or so target accounts, I checked 22,000+ CRM contacts, found 9,500+ more people the CRM was missing, and
+map the likely buying committee. Accounts with 10 or more relevant people went from 107 to 148.
 –  Took one market from 34,044 companies (Clay search and trade-show directories, 0 data credits) to 12,030 verified emails: a
 free mail-server check cut 28% before I spent a credit, then Claygent checked 24,506 with a prompt tested on hand labels.
 –  Held an AI-picked LinkedIn list when a separate Claude review agreed on only 43 of 50 sampled rows, under my 90% bar; after a

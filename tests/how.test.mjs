@@ -162,7 +162,8 @@ test("the first screen: the photo, the kicker, the h1, the role line, no proof c
 // 2 Jan 2027, evening (his ask: "how i build should be focuse on gtm workflows and how i work"): the tools are steps of five
 // drawn workflows, and a limit that gives a number its meaning stays in view. The cap counts the drawn figures too now (see visibleWords); by this count the tiles page had 1295.
 // 2 Jan 2027, night (his yes): the roundtable's comparison is back in view; it is his strongest result.
-const VISIBLE_CAP = 1385;
+// 2 Jan 2027, last (his yes to the card): the account research card, 49 words with its figure.
+const VISIBLE_CAP = 1434;
 
 test("visible words stay at the count measured at the build", (t) => {
   // 2 Nov, v2: 844 measured with the design's full copy; the session's call was to apply its cut order (section 15,
@@ -593,7 +594,7 @@ test("every tool keeps its best number on the page (his ask, 2 Jan 2027: at the 
     "skill-deliverability": "2.7% to 0.7%", "skill-phone": "96 of 98", "skill-lookalike": "431 lookalike companies", "test-signals": "98 signal tests, 25 passed", "step-reads": "2,195 of 7,819",
     "skill-launch": "34 campaigns", "skill-listcheck": "426 people stopped", "skill-inbox": "571 inbox problems", "step-bounces": "141 of the last 143", "skill-exclusions": "13 live leads removed",
     "result-send": "7,738 emails", "skill-agents": "77 of 85", "result-replies": "526 drafts for 127 people", "skill-sorter": "the agency and 4 clients", "skill-stop": "0 of 243", "skill-assistant": "55 of 55",
-    "skill-crm": "12,000+ HubSpot contacts", "skill-alerts": "381 of 666", "test-alerts": "flagged the miss", "skill-event": "45 came", "also-scan": "230 posts", "skill-warmup": "7,000 sends",
+    "skill-crm": "12,000+ HubSpot contacts", "skill-alerts": "381 of 666", "test-alerts": "flagged the miss", "skill-event": "45 came", "skill-research": "9,500+ more people at the same target accounts", "also-scan": "230 posts", "skill-warmup": "7,000 sends",
     "skill-inbound": "206 of 206 tests", "skill-python": "60 tests", "also-drawings": "7 of its 419", "test-code": "149 tests",
   };
   for (const [id, words] of Object.entries(best)) assert.ok(row(id).includes(words), `${id} lost "${words}"`);
@@ -636,6 +637,8 @@ test("the words each number must carry with it, and the ones it must never have 
   assert.doesNotMatch(text(), /4,400/, "the dropped contactable count is back (his call, 18 Dec)");
   // The campaign: its comparison scoped, its list and topic said to differ; the client never hinted at.
   assert.match(row("skill-roundtable"), /13 people came, 12 of them from companies that had replied with interest\..*more than seven times the rate per person of our other roundtable invites over the same six weeks, with a different list and topic\.$/);
+  // The research job: nothing written without a person, and no sales result claimed.
+  assert.match(row("skill-research"), /left as a list for a person to approve\..*There's no sales result on record yet\.$/);
   // The alerts: what the 666 were; what was left went to a person.
   assert.match(row("skill-alerts"), /381 of 666 alerts sorted without me 72 of our 91 live workflows report their own failures\..*206 needed no fix, 9 it fixed and 166 matched a known problem\.$/);
   assert.match(row("step-rest"), /285 alerts\..*As of 2 January, an AI review had closed 265 of them with proof; 20 are still open\.$/);

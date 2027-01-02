@@ -43,7 +43,7 @@ import { pageJsonLd, ldJson } from "@/lib/md/person";
 // Claygent and the mail servers, each with what it was checked against and its limit), What I can do, Before I change a
 // rule, Me and my agents, The inbox fleet, Check it yourself, Say hi (the call offer before the hours line). Four readers had found the measured miss three
 // screens down, behind a click, under an agents drawing every AI builder has.
-// 2 Jan 2027 (his ask: "how i build should be focuse on gtm workflows and how i work"): the order is now two campaigns, the
+// 2 Jan 2027 (his ask: "how i build should be focuse on gtm workflows and how i work"): the order is now two campaigns (and, later that day, one research job), the
 // five GTM workflows he runs as flows (components/Flow.tsx, words in data/workflows.ts), the five ways he works, each with the
 // story that shows it (the stories, the habit and the tests from before), Also built, Check it yourself, Say hi. The agents'
 // and the inbox bot's drawings sit in the clicks of their own workflows. Every id from before still opens something.
