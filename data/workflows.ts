@@ -348,7 +348,7 @@ export const WORKFLOWS: Workflow[] = [
         by: "from that bot",
         kind: "person",
         line: "285 alerts.",
-        fine: "As of 2 January, all 285 are still marked open.",
+        fine: "As of 2 January, an AI review had closed 265 of them with proof; 20 are still open.",
       },
     ],
   },
