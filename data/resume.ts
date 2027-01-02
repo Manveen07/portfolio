@@ -1,4 +1,4 @@
-// The resume, as data: public/resume.pdf (made 18 Dec 2026), line for line. Nothing is added and nothing is
+// The resume, as data: public/resume.pdf (made 2 Jan 2027), line for line. Nothing is added and nothing is
 // left out: tests/ai.test.mjs checks every line and link of data/resume-pdf.txt (the PDF's text, written by
 // scripts/resume-text.py) against this file, and every string here against the PDF. A new PDF fails the tests
 // until its text is re-extracted and this file matches it. Where the page knowingly says something newer than the
@@ -38,7 +38,7 @@ export const PDF_OVERRIDES: { pdf: string; data: string; source: string }[] = []
 export const RESUME = {
   pdf: "/resume.pdf",
   /** The PDF's own creation date (its metadata), so a reader knows how fresh it is. */
-  updated: "2026-12-31",
+  updated: "2027-01-02",
   name: "Manveen Singh",
   /** The line under the name, as printed: "GTM Engineer · I build lead finding, ...". */
   role: "GTM Engineer",
@@ -61,15 +61,17 @@ export const RESUME = {
       title: "GTM Automation Engineer (outbound agency), full-time",
       location: "Delhi, India · Remote",
       bullets: [
-        // Manveen, 31 Dec 2026: his line, word for word, as on the site (data/how.ts skill-finder has the source).
-        // The ABM program (18 Dec) is being built: present tense, no results, the client unnamed.
+        // 2 Jan 2027 (his yes to the recount): the roundtable, the reply numbers and the inbox bot are in; the HubSpot, ABM and
+        // approval lines say only what the records show. The lead finder line is his (31 Dec 2026), word for word.
         "My lead finder searches for companies that fit each of my agency's clients. From 1 to 29 December it found 41,000+ companies, qualified 11,000 and turned up 1,000+ verified work emails.",
-        "Running an account-based program for one client's whole TAM, tracking the buying signals they care about. At each account we map the buying committee to see how decisions get made, check each person still works there and follow their activity.",
-        "Mapped a 34,044-company market through Clay for 0 data credits and cut 28% with a DNS mail-server (MX) check before paying for any AI scoring; then rewrote the shared Claygent qualification prompt from yes/no rules, which rejected good fits on wording, into a briefing tested on hand labels: it checked 24,506 companies.",
-        "Built an AI check that picks which companies fit a LinkedIn campaign; it agreed with a separate Claude review on only 43 of 50 sampled rows, under my 90% bar, so I held the list, added a second pass that rechecks each pick's evidence, and signed it off when a new sample of 50 came back 47 in agreement.",
-        "Built Claude Code follow-up agents that run daily (since Oct. 2026): they pick up each lead who replied with interest to the agency's own outbound and is due a follow-up, read where the conversation stands and draft the next message; a person reviews, edits and approves each draft before it sends.",
-        "Built two HubSpot integrations through n8n: a sync that writes every outreach touch into a client's HubSpot, and a daily sync from a client's HubSpot that rebuilds 80 exclusions and 501 pipeline companies each morning; it blocks new customers in the sending tool. First check: 13 leads at 6 excluded companies in live campaigns, 5 already emailed; all 13 came out.",
-        "Built the agency's n8n failure alerts: an error workflow on 40 live workflows posts failures to Slack with the node, error and execution link. A daily health check compares replies and bounces with the webhook runs that received them; when I replayed 13 Oct's data, a day our webhook had dropped a reply, it flagged the miss.",
+        "Built the list from company websites and ran the email campaign for one B2B roundtable: 41 positive replies from 1,820 emails, more than seven times the rate per person of the agency's other roundtable invites over the same six weeks. 13 people came, 12 of them from companies that had replied with interest.",
+        "Built AI drafters that write follow-ups for the agency and a client: when a lead replies with interest, a draft goes to Slack (77 of 85 since 24 Nov, more than half of those within two minutes); 526 drafts for 127 people since 16 Oct. A person approves the drafts, with one exception: when a lead accepts a call time we offered, the system books it and sends the confirmation itself.",
+        "For one client's list of target accounts, I map the likely buying committee, check in batches that people still work there, and collect dated public events about each company.",
+        "Mapped a 34,044-company market through Clay for 0 data credits and cut 28% with a DNS mail-server (MX) check before paying for any AI scoring; then rewrote the Claygent qualification prompt from yes/no rules into a briefing tested on hand labels: it checked 24,506 companies.",
+        "Built an AI check that picks which companies fit a LinkedIn campaign; it agreed with a separate Claude review on only 43 of 50 sampled rows, under my 90% bar, so I held the list until a second pass, which rechecks each pick's evidence, got 47 in agreement on a new sample of 50.",
+        "Built two HubSpot integrations through n8n: a sync that stamps the campaign and sending mailbox on a client's contacts (12,000+ so far), and a daily sync that rebuilds about 80 exclusions and 540 pipeline companies each morning and blocks new customers in the sending tool. First check: 13 leads at 6 excluded companies in live campaigns, 5 already emailed; all 13 came out.",
+        "Built most of the agency's inbox bot (650 of its 671 commits; a teammate built its renewal tracker). It tracks every inbox whose warm-up score falls below 90: of 85 since mid November, 50 are back above 90 and cleared to send.",
+        "Built the agency's n8n failure alerts: 72 of 91 live workflows post failures to Slack with the node, error and execution link. A daily health check compares replies and bounces with the webhook runs that received them; when I replayed 13 Oct's data, a day our webhook had dropped a reply, it flagged the miss.",
       ],
     },
     {

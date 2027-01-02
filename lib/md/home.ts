@@ -80,7 +80,7 @@ export function homeMarkdown(): string {
 
     // 10 Nov: the first rows of What I've built, as on the page.
     `## ${VISUAL.kickers.skills}`,
-    list(HOME_BUILT.rows.map((s) => `**${s.title}**: ${s.line}`)),
+    list(HOME_BUILT.rows.map((s) => `**${s.title}**: ${s.line}${s.note ? ` ${s.note}` : ""}`)),
     para(link(HOME_BUILT.link.label, mdHref(HOME_BUILT.link.href))),
 
     `## ${HOME_BAND.kicker}`,
