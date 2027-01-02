@@ -445,8 +445,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
       // an inbox back. The teammate credit also stays in view in The inbox fleet. "are mine": 650 of 671 counts his merges.
       { id: "skill-inbox", title: "Inbox bot", line: "Our bot read 17,461 test emails, judged 414 inboxes and posted 571 problems; 307 were later checked as cleared.", fine: "The test emails and the 414 cover 5 November to 26 December; the problems run from 15 October. 650 of its 671 commits are mine; a teammate built its renewal tracker, and a person decides what we buy and retire. Cleared doesn't prove the bot fixed it. Of 85 inboxes whose warm-up score fell below 90 since mid November, 50 are back above; most had slipped a few points." },
       // Never "before they went out": some of those versions were never sent. The read-back: 90 uploads, 34 campaigns,
-      // 28 Oct to 11 Dec; no lead count, because one upload of 1,341 hit the sending tool's lead limit and none landed.
-      { id: "skill-launch", title: "Copy and launch checks", line: "Fresh AI readers check my sequences, and a script reads each loaded campaign back: 34 so far.", fine: "The readers refused 2,195 of 7,819 versions at least once. This covers campaigns I upload myself, and some of those versions were never sent. A separate AI copy reviewer matched a person's choice, or their stated rule, on 22 of 41 pairs, so a named person can overrule it. One read-back showed that none of 1,341 leads had landed: the sending tool's lead limit was used up." },
+      // 28 Oct to 11 Dec; no lead count, because one upload of 1,341 hit the sending tool's lead limit: 942 landed, 399 were cut off.
+      { id: "skill-launch", title: "Copy and launch checks", line: "Fresh AI readers check my sequences, and a script reads each loaded campaign back: 34 so far.", fine: "The readers refused 2,195 of 7,819 versions at least once. This covers campaigns I upload myself, and some of those versions were never sent. A separate AI copy reviewer matched a person's choice, or their stated rule, on 22 of 41 pairs, so a named person can overrule it. One read-back showed 942 of an upload's 1,341 leads in: the sending tool's lead limit had cut off the other 399." },
       // 121 saved runs, 2 Oct to 9 Dec: 295 of the 426 on do-not-contact lists.
       { id: "skill-listcheck", title: "List check", line: "Anyone on a do-not-contact list, contacted recently, or already in another campaign.", fine: "426 people stopped in 121 saved runs, 2 October to 9 December. 295 of them were on do-not-contact lists." },
       // SOURCES.md row 31: 2.74% then 0.73%, said to one decimal, "after", never "because". The logger: 141 of 143 since
@@ -829,6 +829,12 @@ export const LIVE: { items: LiveItem[]; privacy: string; log: LogEntry[] } = {
   // records; tests/how.test.mjs warns when the newest is more than 21 days old. The two 1 Nov entries carry no commit
   // link: that commit's diff shows old comments with internal folder names (decision 4).
   log: [
+    {
+      // 2 Jan 2027: the upload script had counted 0 in, too early; the campaign's own read-back says 942.
+      id: "log-2027-01-02-launch",
+      date: "2027-01-02",
+      text: "Corrected my launch example. It said none of an upload's 1,341 leads had landed; 942 had, and the sending tool's lead limit cut off the other 399.",
+    },
     {
       // 2 Jan 2027: the tracker's 67 rows held 3 copied-in colleagues and 4 people who registered without replying.
       id: "log-2027-01-02-meetup",
