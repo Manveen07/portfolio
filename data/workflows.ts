@@ -345,9 +345,10 @@ export const WORKFLOWS: Workflow[] = [
       {
         id: "step-rest",
         name: "Pass me the rest",
-        by: "the second bot, to me",
+        by: "from that bot",
         kind: "person",
         line: "285 alerts.",
+        fine: "As of 2 January, all 285 are still marked open.",
       },
     ],
   },

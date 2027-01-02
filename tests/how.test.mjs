@@ -637,7 +637,7 @@ test("the words each number must carry with it, and the ones it must never have 
   assert.match(row("skill-roundtable"), /13 people came, 12 of them from companies that had replied with interest\..*more than seven times the rate per person of our other roundtable invites over the same six weeks, with a different list and topic\.$/);
   // The alerts: what the 666 were; what was left went to a person.
   assert.match(row("skill-alerts"), /381 of 666 alerts sorted without me 72 of our 91 live workflows report their own failures\..*206 needed no fix, 9 it fixed and 166 matched a known problem\.$/);
-  assert.match(row("step-rest"), /285 alerts\.$/);
+  assert.match(row("step-rest"), /285 alerts\..*As of 2 January, all 285 are still marked open\.$/);
   // Stop on reply: two facts, never one causing the other; email only, and "extended", never "built".
   assert.match(shown("skill-stop"), /4 accounts 0 of 243 got another campaign email in 30 days Before, 19 of 431 did\. I can't say the pause alone did it\.$/);
   assert.match(row("skill-stop"), /The 30 days after a reply, before and since mid October, campaign emails only\. I run this sync and extended it from a version that covered one client\./);
