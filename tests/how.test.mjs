@@ -617,6 +617,9 @@ test("what I've built: twenty tools in five groups, each a figure and a short li
   // Some versions were never sent, and one upload never landed, so no "before they went out" and no total of leads.
   assert.match(row("skill-launch"), /refused 2,195 of 7,819 versions at least once\. This covers campaigns I upload myself, and some of those versions were never sent\./);
   assert.doesNotMatch(text(), /before they went out|6,023/, "a launch claim the record can't back");
+  // 2 Jan 2027: 942 of the 1,341 landed (the campaign's own read-back); the script's 0 was counted too early.
+  assert.match(row("skill-launch"), /942 of an upload's 1,341 leads in/);
+  assert.doesNotMatch(row("skill-launch"), /none of (?:its )?1,341/);
   assert.doesNotMatch(row("skill-sorter"), /64 of (?:the )?75/, "his own score is told as the sorter's");
   assert.doesNotMatch(row("skill-sorter"), /41 of/, "22 of the 75 were compared with the sending tool, not the sorter");
   assert.match(row("skill-sorter"), /On the first 50 the sorter matched my label on 27\./);
