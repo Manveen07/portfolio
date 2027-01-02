@@ -428,7 +428,7 @@ export const CAMPAIGNS: SkillGroup = {
   id: "built-campaigns",
   head: "Two campaigns",
   rows: [
-    { id: "skill-roundtable", title: "B2B roundtable", line: "I built the list and ran the email campaign. 13 people came, 12 of them from companies that had replied with interest.", fine: "41 positive replies from 1,820 emails is more than seven times the rate per person of our other roundtable invites over the same six weeks, with a different list and topic." },
+    { id: "skill-roundtable", title: "B2B roundtable", line: "I built the list and ran the email campaign: 41 positive replies from 1,820 emails; 13 people came, 12 of them from companies that had replied with interest.", note: "That's more than seven times the rate per person of our other roundtable invites over the same six weeks, with a different list and topic." },
     { id: "skill-event", title: "Meetup invites", line: "The agency's own. I built the invites and the reply tracker.", fine: "90 people registered and 45 came. The invites went out by email and LinkedIn, with an n8n tracker for the replies. 46 of the 90 trace back to our outreach, and 17 of those are colleagues of people we invited. The 45 is my own count." },
   ],
 };

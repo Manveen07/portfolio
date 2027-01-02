@@ -161,7 +161,8 @@ test("the first screen: the photo, the kicker, the h1, the role line, no proof c
 // own click, and the last group folds.
 // 2 Jan 2027, evening (his ask: "how i build should be focuse on gtm workflows and how i work"): the tools are steps of five
 // drawn workflows, and a limit that gives a number its meaning stays in view. The cap counts the drawn figures too now (see visibleWords); by this count the tiles page had 1295.
-const VISIBLE_CAP = 1356;
+// 2 Jan 2027, night (his yes): the roundtable's comparison is back in view; it is his strongest result.
+const VISIBLE_CAP = 1385;
 
 test("visible words stay at the count measured at the build", (t) => {
   // 2 Nov, v2: 844 measured with the design's full copy; the session's call was to apply its cut order (section 15,
