@@ -1055,3 +1055,58 @@ body:has(.hero.how) .foot-freelance { display: none; }
 /* The funnel is a .fc: its play, replay and waiting states are the rules above. Its last bar (16 of 300) stays visible. */
 .crm-funnel { margin: 22px 0 28px; }
 .crm-funnel .fc-bar { min-width: 6px; }
+
+/* ── The GTM workflows on /how-i-build (2 Jan 2027; components/Flow.tsx). His ask: "how i build should be focuse on gtm
+   workflows and how i work". Each is one hand-drawn line with its steps on it: a dot runs by itself, a red bar across the line
+   is a check, a name circled in red is a person's call. The red is the pen's, as in every drawing on the site. ── */
+.sketch .lane.back { stroke: #b9b2a2; }
+.flow-key { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; list-style: none; margin: 26px 0 0; padding: 0; font-size: 15px; line-height: 1.4; }
+.flow-key li { position: relative; padding-left: 20px; }
+.flow-key .key-auto::before { content: ""; position: absolute; left: 0; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: var(--ink); }
+.flow-key .key-check { padding-left: 36px; }
+.flow-key .key-check .flow-bar { left: 0; top: 50%; margin-top: -6px; }
+.flow-key .key-person { padding-left: 32px; }
+.flow-key .key-person::before { content: ""; position: absolute; left: 0; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; box-shadow: inset 0 0 0 2.4px var(--red); }
+.flow { margin: 56px 0 0; }
+.flow-head { font-size: 24px; font-weight: 800; line-height: 1.2; text-wrap: balance; }
+.flow-start { margin: 4px 0 0; font-size: 16px; line-height: 1.5; color: var(--dim); }
+.flow-steps { list-style: none; margin: 20px 0 0; padding: 0; }
+.step { position: relative; padding: 0 0 20px 38px; scroll-margin-top: 16px; }
+/* The line runs from the middle of one step's mark to the next; the last reaches what came out. */
+.step::before { content: ""; position: absolute; left: 8px; top: 12px; bottom: -12px; width: 10px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 120' preserveAspectRatio='none'%3E%3Cpath d='M5 0 C3.4 20 6.8 40 5 60 S3.2 100 5 120' fill='none' stroke='%231d1d1d' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 10px 120px repeat-y; }
+.flow-steps:last-child .step:last-child::before, .flow-steps.ends .step:last-child::before { display: none; }
+.step::after { content: ""; position: absolute; left: 8px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); }
+.step-check::after { display: none; }
+.step-person::after { width: 12px; height: 12px; left: 7px; top: 6px; background: var(--paper); box-shadow: inset 0 0 0 2.4px var(--red); }
+.flow-bar { position: absolute; left: -1px; top: 6px; width: 28px; height: 12px; overflow: visible; }
+.flow-bar path { fill: none; stroke: var(--red); stroke-width: 3.4; stroke-linecap: round; }
+.step-name { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.4; letter-spacing: -0.01em; }
+.step-name .pen-circle { margin-left: -8px; line-height: 1.25; }
+.step-name .pen-circle svg, .flow-key .pen-circle svg { left: -6%; top: -9px; width: 112%; height: calc(100% + 18px); }
+.step-by { margin: 2px 0 0; font-size: 14px; line-height: 1.45; color: var(--dim); text-wrap: pretty; }
+.step-person .step-by { margin-top: 7px; }
+.step-kind { color: var(--ink); font-weight: 600; }
+.step-proof { margin-top: 6px; }
+.step-fig { margin: 0; font-size: 20px; font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
+.step-line { margin: 4px 0 0; font-size: 16px; line-height: 1.5; text-wrap: pretty; }
+.step-proof > .step-line:first-child { margin-top: 0; }
+/* The click keeps its 44px tap; its padding stands in for the gap to the next step. */
+.step .tile-more { margin: -2px 0 -14px; }
+.step .tile-more[open] { margin-bottom: 0; }
+.step .tile-more .skill-line, .flow-result .tile-more .skill-line { color: var(--ink); }
+.flow-result { padding: 16px 20px 14px; background: var(--wash); }
+.flow-result .step-fig { font-size: 23px; }
+.flow-result .tile-more { margin-bottom: -8px; }
+.flow-credit { margin: 14px 0 0; font-size: 15px; line-height: 1.5; color: var(--dim); }
+.flow > .more { margin-top: 6px; }
+#nerd { margin-top: 48px; border-top: 1px dashed var(--rule); }
+@media (min-width: 640px) {
+  .step { display: grid; grid-template-columns: 210px minmax(0, 1fr); column-gap: 28px; }
+  .step-proof { margin-top: 0; }
+  .flow-result { margin-left: 0; padding: 18px 24px 16px 38px; }
+}
+/* How I work: the step's name, then the story that shows it. */
+.method-head { margin: 52px 0 12px; font-size: 24px; font-weight: 800; line-height: 1.2; }
+.kicker + .method-head { margin-top: 0; }
+#failures .h3 { font-size: 18px; line-height: 1.35; }
+#failures .storycard, #failures .habit { margin-bottom: 0; }

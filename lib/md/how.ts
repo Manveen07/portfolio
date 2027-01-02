@@ -3,7 +3,8 @@
 // is written out (what is struck, what is circled), so nothing is only a picture. tests/how.test.mjs checks every block
 // and number against the built page.
 
-import { HOW, AGENTS, SPLIT, HABITS, HELD, FAILURES, PIPELINE_STEPS, SKILL_GROUPS, TESTING, NERD, FREE_CHECK, INBOX, LIVE, CONTACT, VISUAL, logSummary, shortDate, stageHead, FIGS, FINE, type Skill, type Story } from "@/data/how";
+import { HOW, AGENTS, SPLIT, HABITS, HELD, FAILURES, PIPELINE_STEPS, CAMPAIGNS, TESTING, NERD, FREE_CHECK, INBOX, LIVE, CONTACT, VISUAL, logSummary, shortDate, stageHead, FIGS, FINE, type Skill, type Story } from "@/data/how";
+import { WORKFLOWS, LOOP, FLOW_KEY, KIND_WORD, ALSO_BUILT, WATCH, methodHead, type FlowStep, type Workflow } from "@/data/workflows";
 import { ME, PHOTO } from "@/data/portfolio";
 import { PROOF } from "@/data/proof";
 import { abs, mdHref } from "@/lib/site";
@@ -20,6 +21,32 @@ const CHART: Record<string, () => string> = { claygent: claygentLabel, bounces: 
 /** One tile: its name, its words, then what its click opens. lib/md/home.ts prints the same. */
 export const tileMarkdown = (s: Skill) => `**${s.title}**${FIGS[s.id] ? ` (${FIGS[s.id]})` : ""}: ${s.line}${s.note ? ` ${s.note}` : ""}${s.fine ? ` ${FINE}: ${s.fine}` : ""}`;
 
+/** One step of a workflow: its name, who or what does it, its number, its line, then what its click opens. */
+const stepMarkdown = (s: FlowStep) =>
+  [`**${s.name}.** ${KIND_WORD[s.kind] ? `${KIND_WORD[s.kind]}: ` : ""}${s.by}.`, s.fig && `**${s.fig}.**`, s.line, s.note, s.fine && `${FINE}: ${s.fine}`].filter(Boolean).join(" ");
+
+/** One workflow (components/Flow.tsx): what starts it, its steps in order, what came out. */
+const flow = (w: Workflow, i: number) => [
+  `### ${i + 1}. ${w.head}`,
+  para(w.starts),
+  w.steps.map((s, k) => `${k + 1}. ${stepMarkdown(s)}`).join("\n"),
+  ...(w.result ? [para(`**${w.result.fig}.** ${w.result.line}${w.result.fine ? ` ${FINE}: ${w.result.fine}` : ""}`)] : []),
+  ...(w.id === "inbox-fleet" ? fleet() : w.id === "built-replies" ? onItsOwn() : []),
+];
+
+/** Under workflow 3: the credit, then the inbox bot stage by stage, its drawing as its reading. */
+const fleet = () => [
+  para(INBOX.creditShort),
+  `#### ${INBOX.summary}`,
+  para(INBOX.lead),
+  para(INBOX.credit),
+  para(`Drawing: ${INBOX.label}`),
+  para(pen(INBOX.note)),
+  para(INBOX.caption),
+  INBOX.stages.map((s, i) => `${i + 1}. **${stageHead(s)}** ${s.detail}`).join("\n"),
+  para(INBOX.never),
+];
+
 /** A story's four parts, as its click opens them. */
 const parts = (s: Story) => [
   para(`**What broke:** ${md(s.broke)}`),
@@ -33,11 +60,13 @@ const parts = (s: Story) => [
     caption. */
 function onItsOwn(): string[] {
   return [
-    `### ${VISUAL.clicks[SPLIT.id]}`,
+    `#### ${VISUAL.clicks[SPLIT.id]}`,
+    para(`Drawing: ${AGENTS.label}`),
+    para(pen(AGENTS.note)),
     ...AGENTS.lines.map(para),
-    `#### ${SPLIT.heads.bots}`,
+    `##### ${SPLIT.heads.bots}`,
     list(SPLIT.bots),
-    `#### ${SPLIT.heads.person}`,
+    `##### ${SPLIT.heads.person}`,
     para(`*The "${SPLIT.heads.person}" head is in red on the page.*`),
     list(SPLIT.person.map((c) => `**${c.call}**${c.why ? `: ${c.why}` : ""}`)),
     para(SPLIT.note),
@@ -77,21 +106,20 @@ const story = (s: Story, level: number) => {
 };
 
 /** A red-pen line written out: what shows, then what is struck and what is circled. */
-const penLine = (x: { struck?: string; circled: string; rest?: string }) => {
-  const shown = `${x.struck ? `${x.struck} → ` : ""}${x.circled}${x.rest ?? ""}`;
-  const marks = `${x.struck ? ` Struck through in red: ${x.struck}.` : ""} Circled in red: ${x.circled}.`;
+const penLine = (x: { struck?: string; now: string; rest?: string }) => {
+  const shown = `${x.struck ? `${x.struck} → ` : ""}${x.now}${x.rest ?? ""}`;
+  const marks = `${x.struck ? ` Struck through in red: ${x.struck}.` : ""} Underlined in red: ${x.now}.`;
   return para(`${shown}.${marks}`);
 };
 
 /** 9 Nov: the held list, the first story, in the shape the page draws it; the card in full under its click. */
 const held = () => [
-  `### ${HELD.head}`,
+  `#### ${HELD.head}`,
   penLine(HELD.exhibit),
   para(HELD.caught),
   para(HELD.checked),
-  para(HELD.limit),
-  `#### ${VISUAL.clicks["held-list"]}`,
-  proofMarkdown(PROOF["held-list"], "full", { level: 5, links: false, href }),
+  `##### ${VISUAL.clicks["held-list"]}`,
+  proofMarkdown(PROOF["held-list"], "full", { level: 6, links: false, href }),
 ];
 
 export function howMarkdown(): string {
@@ -108,8 +136,12 @@ export function howMarkdown(): string {
     para(CONTACT.where),
     ...(VISUAL.heroLinks.length ? [list(VISUAL.heroLinks.map((l) => link(bare(l.label), href(l.href))))] : []),
 
-    `## ${K.skills}`,
-    ...SKILL_GROUPS.flatMap((g) => [`### ${g.head}`, list(g.rows.map((s) => md(tileMarkdown(s))))]),
+    `## ${K.workflows}`,
+    `### ${CAMPAIGNS.head}`,
+    list(CAMPAIGNS.rows.map((s) => md(tileMarkdown(s)))),
+    para(`Drawing: ${LOOP.label} Under the way back: ${LOOP.back}.`),
+    para(`On each workflow, a dot: ${FLOW_KEY.auto}. A red bar across the line: ${FLOW_KEY.check}. Circled in red: ${FLOW_KEY.person}.`),
+    ...WORKFLOWS.flatMap(flow),
     `### ${NERD.summary}`,
     para(`Drawing: ${PIPELINE_STEPS.label}`),
     para(pen(PIPELINE_STEPS.note)),
@@ -120,44 +152,33 @@ export function howMarkdown(): string {
     ...freeCheck(),
     list(NERD.clay.map(md)),
 
+    // 2 Jan 2027: how he works, five steps, each with the story that shows it.
     `## ${K.failures}`,
-    // 9 Nov (his pick, "Proof first"): the first section, the held list first.
+    `### ${methodHead("code")}`,
+    ...story(FAILURES.stories.find((s) => s.id === "claygent")!, 4),
+    `### ${methodHead("sample")}`,
     ...held(),
-    ...FAILURES.stories.flatMap((s) => story(s, 3)),
-
-    // 9 Nov, late: how he tests, after what he caught (9 Nov, late), as on the page.
-    `## ${K.testing}`,
-    list(TESTING.map((s) => `**${s.title}**: ${md(s.line)}`)),
-    `### ${VISUAL.clicks["how-i-test"]}`,
-    list(NERD.testing.map(md)),
-
-    `## ${K.habits}`,
+    `### ${methodHead("replay")}`,
     ...HABITS.flatMap((h) => {
       return [
-        `### ${h.head}`,
+        `#### ${h.head}`,
         penLine(h.exhibit),
         ...h.lines.map(para),
         para(h.link ? `${h.checked} · ${link(h.link.label, href(h.link.href))}` : h.checked),
-        ...(h.story ? [`#### ${VISUAL.clicks[h.story.id]}`, ...parts(h.story)] : []),
+        ...(h.story ? [`##### ${VISUAL.clicks[h.story.id]}`, para(h.limit), ...parts(h.story)] : []),
       ];
     }),
+    `### ${methodHead("watch")}`,
+    penLine(WATCH.exhibit),
+    para(WATCH.line),
+    `#### ${VISUAL.clicks["how-i-test"]}`,
+    list(TESTING.map((s) => `**${s.title}**${FIGS[s.id] ? ` (${FIGS[s.id]})` : ""}: ${md(s.line)}`)),
+    list(NERD.testing.map(md)),
+    `### ${methodHead("mistake")}`,
+    ...story(FAILURES.stories.find((s) => s.id === "bounces")!, 4),
 
-    `## ${K.agents}`,
-    para(`Drawing: ${AGENTS.label}`),
-    para(pen(AGENTS.note)),
-    // 9 Nov: the two lines sit inside the click, before its columns, as on the page.
-    ...onItsOwn(),
-
-    // 3 Nov: the inbox fleet, after the skills and their clicks, as on the page; the drawing as its reading.
-    `## ${K.fleet}`,
-    para(INBOX.lead),
-    para(`Drawing: ${INBOX.label}`),
-    para(pen(INBOX.note)),
-    para(INBOX.caption),
-    para(INBOX.credit),
-    `### ${INBOX.summary}`,
-    INBOX.stages.map((s, i) => `${i + 1}. **${stageHead(s)}** ${s.detail}`).join("\n"),
-    para(INBOX.never),
+    `## ${K.also}`,
+    list(ALSO_BUILT.map((s) => md(tileMarkdown(s)))),
 
     `## ${K.live}`,
     list(

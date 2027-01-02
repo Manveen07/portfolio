@@ -20,7 +20,8 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { HOW, AGENTS, SPLIT, HABITS, HELD, FAILURES, EMAILS, PIPELINE_STEPS, SKILLS, TESTING, NERD, FREE_CHECK, INBOX, LIVE, VISUAL, FIGS, FINE, SKILL_GROUPS, moreLabel, logSummary, stageHead } from "../data/how.ts";
+import { HOW, AGENTS, SPLIT, HABITS, HELD, FAILURES, EMAILS, PIPELINE_STEPS, SKILLS, TESTING, NERD, FREE_CHECK, INBOX, LIVE, VISUAL, FIGS, FINE, CAMPAIGNS, moreLabel, logSummary, stageHead } from "../data/how.ts";
+import { WORKFLOWS, STEPS, LOOP, FLOW_KEY, ALSO_BUILT, METHOD, WATCH, methodHead } from "../data/workflows.ts";
 import { HERO, JOBS, FIVE_HABITS } from "../data/portfolio.ts";
 import { PROOF } from "../data/proof.ts";
 
@@ -47,10 +48,18 @@ const page = () => {
 const text = () => squash(plain(page()));
 const md = () => app("how-i-build.md.body");
 const section = (id) => page().match(new RegExp(`<section id="${id}" class="wrap sec[^"]*">[\\s\\S]*?</section>`))?.[0] ?? "";
+/** One workflow, from its heading to its last click (2 Jan 2027). */
+const flow = (id) => page().match(new RegExp(`<article id="${id}" class="flow">[\\s\\S]*?</article>`))?.[0] ?? "";
+/** One click by its id, whole. */
+const click = (id) => page().match(new RegExp(`<details class="more[^"]*" id="${id}">[\\s\\S]*?</details>`))?.[0] ?? "";
 /** Words a reader sees without opening anything: each <details> counts by its <summary>; drawings left out, and so is
     text hidden for screen readers and text tools (since 3 Nov each drawing's reading is one, components/Sketch.tsx). */
 const visibleWords = () => {
-  const shown = page()
+  // 2 Jan 2027: comments go first (React puts one inside each tile's hidden name, which hid those words from this rule), and
+  // the figures drawn from an attribute are counted, so a layout can't hide its words in either.
+  const figs = [...page().replace(/<details[\s\S]*?<\/details>/g, " ").matchAll(/data-fig="([^"]*)"/g)].map((m) => m[1]).join(" ");
+  const shown = (page() + ` ${figs}`)
+    .replace(/<!--[\s\S]*?-->/g, "")
     .replace(/<span class="sr-only">[^<]*<\/span>/g, " ")
     .replace(/<details[\s\S]*?<\/details>/g, (d) => d.match(/<summary[\s\S]*?<\/summary>/)?.[0] ?? " ");
   return words(plain(shown));
@@ -81,11 +90,11 @@ test("the page and its markdown copy are built, and the head names both", () => 
   assert.ok(app("llms.txt.body").includes(`](${SITE}/how-i-build.md)`), "llms.txt does not link the copy");
   // 3 Nov: the blurb names the sections in page order, read off this copy (tests/ai.test.mjs holds the order). 9 Nov:
   // the page opens on What broke, and what I changed (his pick, "Proof first"); since 9 Nov late on What I've built.
-  assert.ok(app("llms.txt.body").includes(`for hiring managers: ${HOW.headline} In page order: ${VISUAL.kickers.skills} (`), "llms.txt's blurb is the old one");
+  assert.ok(app("llms.txt.body").includes(`for hiring managers: ${HOW.headline} In page order: ${VISUAL.kickers.workflows} (`), "llms.txt's blurb is the old one");
   assert.ok(app("llms-full.txt.body").includes(md().trim()), "llms-full.txt does not hold the copy whole");
 });
 
-test("the first screen: the photo, the kicker, the h1, the role line, no proof card, then What I've built", () => {
+test("the first screen: the photo, the kicker, the h1, the role line, no proof card, then the workflows", () => {
   const hero = section("top");
   assert.equal((page().match(/<h1[\s>]/g) ?? []).length, 1);
   assert.equal(squash(plain(hero.match(/<h1>([\s\S]*?)<\/h1>/)[1])), HOW.headline);
@@ -103,7 +112,9 @@ test("the first screen: the photo, the kicker, the h1, the role line, no proof c
   // Review (2 Nov): the h1's limit sits on the same screen as the h1 (the eval inventory's count line), and no tool list.
   // Round 5 (2 Nov): it says where the 82 steps are (all 4 round 4 readers asked "steps of what?").
   // 3 Nov (his ask, "i just want us to not look weak"): the step count is the skills row "Testing AI steps" now.
-  assert.equal(HOW.sub.length, 1, "the sub is back to two lines");
+  // 2 Jan 2027: the second line says what the page holds, in the order it holds it.
+  assert.equal(HOW.sub.length, 2);
+  assert.equal(HOW.sub[1], `Below: ${["five"][WORKFLOWS.length - 5]} workflows I run there, then how I work.`);
   assert.doesNotMatch(HOW.sub.join(" "), /\b82\b|none yet/, "the step count is back in the first screen");
   // Round 6 (2 Nov): home's hero has his 15 Oct story back where this line stood; the 82-step line is on this page only.
   assert.ok(!HERO.how.some((l) => /\b82\b/.test(l)), "the step count is in home's hero");
@@ -148,7 +159,10 @@ test("the first screen: the photo, the kicker, the h1, the role line, no proof c
 // four tiles for the comparison or the limit that belongs to its number.
 // 2 Jan 2027, later: eight more tools inside the same cap. Each tile's figure says its result once, its limit sits behind its
 // own click, and the last group folds.
-const VISIBLE_CAP = 1246;
+// 2 Jan 2027, evening (his ask: "how i build should be focuse on gtm workflows and how i work"): the tools are steps of five
+// drawn workflows, and a limit that gives a number its meaning stays in view. The cap counts the drawn figures too now (see visibleWords); by this count the tiles page had 1295.
+// 2 Jan 2027, night (his yes): the roundtable's comparison is back in view; it is his strongest result.
+const VISIBLE_CAP = 1385;
 
 test("visible words stay at the count measured at the build", (t) => {
   // 2 Nov, v2: 844 measured with the design's full copy; the session's call was to apply its cut order (section 15,
@@ -187,85 +201,68 @@ test("short blocks: no visible paragraph over 30 words outside a card, and each 
   }
 });
 
-test("sections in order: what I've built, how I test, how I check the work (the held list first), the habit, agents, the inbox fleet, live, contact, each holding its own picture", () => {
+test("sections in order: the workflows, how I work, also built, live, contact, each holding its own picture", () => {
+  // Manveen, 2 Jan 2027: "how i build should be focuse on gtm workflows and how i work". Until then: what I've built (twenty
+  // tiles), the stories, the tests, the habit, the agents, the inbox fleet.
   const html = page();
-  const h2 = [...html.matchAll(/<h2 class="kicker">([^<]*)<\/h2>/g)].map((m) => decode(m[1]));
   const K = VISUAL.kickers;
-  // Verify loop round 3 (2 Nov): What I can do right after Me and my agents, no word changed (the round 2 recruiter gave
-  // up in Two times it broke before reaching it; three readers called it the most useful part for a hirer).
-  // 3 Nov: the inbox fleet after What I can do and its clicks, before the habit (his ask).
-  // 9 Nov (his pick of three judged outlines, "Proof first"): What broke, and what I changed opens the page, then the
-  // skills, the habit, the agents, the inbox fleet. Four readers found the measured miss three screens down.
-  // 9 Nov, late (his picks, "What I've built" and the narrative he asked for): built, test, check, change, decide, check
-  // it yourself, say hi.
-  // Jury (9 Nov, late, editor): the stories right after What I've built (pictures sooner), then How I test.
-  assert.deepEqual(h2, [K.skills, K.failures, K.testing, K.habits, K.agents, K.fleet, K.live, K.contact]);
-  // Round 5 (2 Nov): the held-list card, in full, sits behind a click right under the skills rows (its label since round 6:
-  // "How the held list actually went")
-  // (all 4 round 4 readers said its story repeats); round 4 gave it a section of its own after What I can do.
-  const at = ["skills", "failures", "how-i-test", "habits", "agents", "inbox-fleet", "live", "contact"].map((id) => html.indexOf(`<section id="${id}"`));
-  assert.ok(at.every((i) => i >= 0), `a section is missing: ${at}`);
-  assert.deepEqual([...at].sort((a, b) => a - b), at, "the sections are out of order");
-  assert.ok(!html.includes('<section id="held"'), "the held-list card has its own section again");
-  const mdAt = [`## ${K.skills}`, `### ${NERD.summary}`, `## ${K.failures}`, `### ${HELD.head}`, `#### ${VISUAL.clicks["held-list"]}`, `##### ${PROOF["held-list"].title}`, `## ${K.testing}`, `### ${VISUAL.clicks["how-i-test"]}`, `## ${K.habits}`, `## ${K.agents}`, `## ${K.fleet}`, `### ${INBOX.summary}`, `## ${K.live}`, `## ${K.contact}`].map((k) => md().indexOf(`${k}\n`));
+  const h2 = [...html.matchAll(/<h2 class="kicker">([^<]*)<\/h2>/g)].map((m) => decode(m[1]));
+  assert.deepEqual(h2, [K.workflows, K.failures, K.also, K.live, K.contact]);
+  assert.deepEqual([...html.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1]), ["top", "skills", "failures", "built-also", "live", "contact"]);
+  // The copy's sections and the clicks under them, in page order.
+  const mdAt = [`## ${K.workflows}`, `### ${CAMPAIGNS.head}`, ...WORKFLOWS.map((w, i) => `### ${i + 1}. ${w.head}`), `### ${NERD.summary}`, `## ${K.failures}`, `### ${methodHead("code")}`, `### ${methodHead("sample")}`, `#### ${HELD.head}`, `##### ${VISUAL.clicks["held-list"]}`, `###### ${PROOF["held-list"].title}`, `### ${methodHead("replay")}`, `### ${methodHead("watch")}`, `#### ${VISUAL.clicks["how-i-test"]}`, `### ${methodHead("mistake")}`, `## ${K.also}`, `## ${K.live}`, `## ${K.contact}`].map((k) => md().indexOf(`${k}\n`));
   assert.ok(mdAt.every((i) => i >= 0), `a section is missing from the copy: ${mdAt}`);
   assert.deepEqual([...mdAt].sort((a, b) => a - b), mdAt, "the copy is not in page order");
-  assert.ok(sketch(section("agents"), AGENTS.label), "#agents does not hold the agents drawing");
-  assert.deepEqual([...section("habits").matchAll(/<article class="habit" id="([^"]+)">/g)].map((m) => m[1]), HABITS.map((h) => h.id));
+  // The overview drawing opens the workflows, before the first of them, and the key says what the marks mean.
   const skills = section("skills");
-  assert.deepEqual([...skills.matchAll(/<li id="([^"]+)" class="skill">/g)].map((m) => m[1]), SKILLS.map((s) => s.id));
-  assert.match(skills, /<ul class="skills">/);
-  // One click since 9 Nov: the pipeline and the details (the held-list card's click moved to the first story). 2 Jan 2027:
-  // each tile's own click holds its limit, and the last group folds into one; none sits inside another.
-  const clicks = [...skills.matchAll(/<details class="([^"]*)"[\s\S]*?<\/details>/g)];
+  const loop = sketch(skills, LOOP.label);
+  assert.ok(loop && skills.indexOf(loop) < skills.indexOf('<article id="built-find"'), "the overview is not above the first workflow");
+  for (const cls of ["sketch-wide", "sketch-tall"]) {
+    const drawn = [...loop.match(new RegExp(`<svg class="${cls}"[\\s\\S]*?</svg>`))[0].matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => decode(m[1]));
+    assert.deepEqual(drawn, [...WORKFLOWS.map((w, i) => `${i + 1} ${w.short}`), LOOP.back], `${cls}: not the five workflows`);
+    for (const w of drawn) assert.ok(unmark(md()).includes(w), `${cls}: "${w}" is drawn but not in the copy`);
+  }
+  assert.deepEqual([...skills.match(/<ul class="flow-key"[\s\S]*?<\/ul>/)[0].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((m) => squash(plain(m[1]))), Object.values(FLOW_KEY));
+  const clicks = [...html.matchAll(/<details[\s\S]*?<\/details>/g)];
   for (const c of clicks) assert.equal((c[0].match(/<details/g) ?? []).length, 1, "a click inside a click");
-  const nerd = clicks.filter((c) => c[1] === "more");
-  assert.equal(nerd.length, 1, "#skills should hold one click beside its tiles'");
-  assert.equal(clicks.filter((c) => c[1] === "more tile-more").length, SKILL_GROUPS.filter((g) => !g.folded).flatMap((g) => g.rows).filter((s) => s.fine).length);
-  assert.equal(clicks.filter((c) => c[1] === "more more-rows").length, SKILL_GROUPS.filter((g) => g.folded).length);
-  assert.ok(!skills.includes('id="held-list"'), "the held-list card is back under the skills rows");
-  // 9 Nov: the held list is the first story: its heading, the red-pen line (43 of 50 struck, 47 of 50 circled), the
-  // skills row's sentence, what it was checked against, its limit, then the card in full behind its click.
-  const failures = section("failures");
-  const heldAt = failures.indexOf('<article id="held" class="storycard">');
-  assert.ok(heldAt >= 0 && heldAt < failures.indexOf('<article id="claygent"'), "the held list is not the first story");
-  const heldStory = failures.slice(heldAt, failures.indexOf('<article id="claygent"'));
-  assert.equal(squash(plain(heldStory.match(/<h3 class="h3">([\s\S]*?)<\/h3>/)[1])), HELD.head);
-  // keep() holds each number to its words with no-break spaces, so it never wraps alone.
+  assert.doesNotMatch(html, /<details[^>]* open/, "a detail starts open");
+  // How he works: the five steps home's strip names, in its order, each followed by the story that shows it.
+  assert.deepEqual(Object.values(METHOD).map((s) => s.toLowerCase()), FIVE_HABITS.steps.map((s) => s.name));
+  const work = section("failures");
+  assert.deepEqual([...work.matchAll(/<h3 class="method-head">([^<]*)<\/h3>/g)].map((m) => decode(m[1])), Object.keys(METHOD).map(methodHead));
+  const storyAt = ["code", '<article id="claygent"', "sample", '<article id="held"', "replay", '<article class="habit" id="habit-replay"', "watch", `id="${WATCH.id}"`, "mistake", '<article id="bounces"'].map((k) => work.indexOf(METHOD[k] ? `>${methodHead(k)}<` : k));
+  assert.ok(storyAt.every((x, i) => x >= 0 && (i === 0 || x > storyAt[i - 1])), `a story is not under its step: ${storyAt}`);
+  assert.ok(squash(plain(work)).includes(WATCH.line) && unmark(md()).includes(WATCH.line));
+  // The held list: the red-pen line (43 of 50 struck, 47 of 50 circled), what the sample caught, what it was checked against,
+  // then the card in full, its limit included, behind its click. keep() holds each number to its words with no-break spaces.
+  const heldStory = work.slice(work.indexOf('<article id="held" class="storycard">'), work.indexOf('<div id="habits">'));
+  assert.equal(squash(plain(heldStory.match(/<h4 class="h3">([\s\S]*?)<\/h4>/)[1])), HELD.head);
   assert.match(heldStory, /<p class="habit-exhibit"><span class="pen"><s class="pen-strike">43[ \u00a0]of[ \u00a0]50<\/s><\/span>/, "43 of 50 is not struck");
-  assert.match(heldStory, /<span class="pen pen-circle">47[ \u00a0]of[ \u00a0]50<svg/, "47 of 50 is not circled");
+  // 2 Jan 2027: underlined, no longer circled: on this page a circle means a person decides.
+  assert.match(heldStory.slice(0, heldStory.indexOf("<details")), /<span class="pen-under">47[ \u00a0]of[ \u00a0]50<\/span>/, "47 of 50 is not underlined");
+  assert.doesNotMatch(section("failures").replace(/<details[\s\S]*?<\/details>/g, ""), /pen-circle/, "a circle in How I work means something else than a person decides");
   for (const s of [HELD.caught, HELD.checked, HELD.limit]) assert.ok(squash(plain(heldStory)).includes(s), `the held story lost: ${s}`);
-  // 9 Nov, his yes: the story's line is what the sample caught, in the card's words; the row says the numbers.
   const before = PROOF["held-list"].before;
   assert.ok(HELD.caught.includes(before.lines[0].replace(/ \([^)]*\)$/, "")) && HELD.caught.includes(before.lines[1]), "the caught line is not the card's words");
   assert.match(before.note, /^7 misses in 50/);
   assert.ok(HELD.caught.startsWith("The sample caught 7 misses: "), "the caught line lost its count");
-  assert.ok(!squash(plain(heldStory)).includes(HELD.line), "the held story repeats the Checking AI output row");
-  // Jury (9 Nov, tests): pinned to their sources, so a cut caveat fails here and not only behind the click.
   assert.equal(HELD.limit, PROOF["held-list"].limit, "the story's limit is not the card's three caveats");
   assert.equal(HELD.checked, "checked against: a second Claude session");
   assert.equal(PROOF["held-list"].title, HELD.head, "the story's heading is not the card's title");
   assert.doesNotMatch(squash(plain(heldStory)), /fit check|\bhand[- ]?(?:labels?|labell?ed|read|checked)\b/i, "the held list is told as a fit check or hand labels");
-  assert.ok(heldStory.indexOf("story-tag") < heldStory.indexOf("story-limit") && heldStory.indexOf("story-limit") < heldStory.indexOf("<details"), "the held story's tag and limit are not before its click");
   assert.match(heldStory, /<details class="more held-click" id="held-click"><summary><span class="more-line more-label">How the held list actually went<\/span><span class="more-hint" aria-hidden="true"><\/span><\/summary><article class="pc pc-full" id="held-list">/);
-  assert.equal(squash(plain(nerd[0][0].match(/<summary>([\s\S]*?)<\/summary>/)[1])), NERD.summary);
-  assert.ok(sketch(nerd[0][0], PIPELINE_STEPS.label), "the pipeline drawing is not inside the skills click");
-  // v2.1 (2 Nov): the email story is told once, behind the habit card's own click (its id keeps #identity links
-  // working), and no longer in the skills click or among the failures.
+  const nerd = click("nerd");
+  assert.equal(squash(plain(nerd.match(/<summary>([\s\S]*?)<\/summary>/)[1])), NERD.summary);
+  assert.ok(sketch(nerd, PIPELINE_STEPS.label), "the pipeline drawing is not inside its click");
+  // v2.1 (2 Nov): the email story is told once, behind the habit card's own click (its id keeps #identity links working).
   assert.equal(EMAILS.id, "identity");
-  assert.ok(!nerd[0][0].includes('id="identity"'), "the email story is back in the skills click");
-  assert.ok(!html.includes('<article id="identity"'), "the email story is back as a story card");
-  const habit = section("habits").match(/<article class="habit" id="habit-replay">[\s\S]*?<\/article>/)?.[0] ?? "";
-  const click = habit.match(/<details class="more" id="identity">[\s\S]*?<\/details>/)?.[0] ?? "";
-  assert.ok(click, "the habit card has no click with the email story");
-  assert.match(click, /<summary><span class="more-line more-label">How the re-run actually went<\/span>/);
-  // 9 Nov: the click says the cost too (the card's line is back, his call).
-  assert.ok(squash(plain(click)).includes("every wrong rejection costs twice"), "the cost line is not in the habit's click");
-  const parts = click.match(/<dl class="story">[\s\S]*?<\/dl>/)?.[0] ?? "";
+  const identity = click("identity");
+  assert.ok(identity && work.includes(identity), "the habit card has no click with the email story");
+  assert.match(identity, /<summary><span class="more-line more-label">How the re-run actually went<\/span>/);
+  assert.ok(squash(plain(identity)).includes("every wrong rejection costs twice"), "the cost line is not in the habit's click");
+  const parts = identity.match(/<dl class="story">[\s\S]*?<\/dl>/)?.[0] ?? "";
   assert.deepEqual([...parts.matchAll(/<dt>([^<]*)<\/dt>/g)].map((m) => m[1]), ["What broke", "How I found it", "How I proved the fix", "What it changed"]);
   assert.equal((html.match(/2,376 past provider emails/g) ?? []).length, 1, "the side-by-side on 2,376 emails is told in more than one story");
-  assert.doesNotMatch(html, /<details[^>]* open/, "a detail starts open");
-  for (const id of ["proof", "pipeline", "testing", "clay"]) assert.ok(!html.includes(`<section id="${id}"`), `the old #${id} section is back`);
   for (const s of FAILURES.stories) {
     const card = html.match(new RegExp(`<article id="${s.id}" class="storycard">[\\s\\S]*?</article>`))?.[0] ?? "";
     assert.ok(card, `no card for ${s.id}`);
@@ -273,21 +270,24 @@ test("sections in order: what I've built, how I test, how I check the work (the 
     const caption = squash(plain(card.match(/<p class="cap">([\s\S]*?)<\/p>/)?.[1] ?? ""));
     assert.ok(caption && caption.split(" ").length <= 25, `${s.id}: caption is missing or long (${caption})`);
     assert.ok(card.includes(`<summary><span class="more-line more-label">${VISUAL.clicks[s.id]}</span>`), `${s.id}: the click is not labelled for its story`);
-    // 9 Nov: each story says what it was checked against, before its click.
+    // 9 Nov: each story says what it was checked against, before its click; a limit in the click opens it (10 Nov).
     const v = VISUAL.stories[s.id];
     assert.ok(card.includes(`<p class="habit-tag story-tag">${v.checked.replace(/'/g, "&#x27;")}</p>`), `${s.id}: no checked-against line`);
     assert.ok(v.checked.startsWith("checked against: "), `${s.id}: the tag does not say what it was checked against`);
-    // Jury (9 Nov, tests): the lines and the limit show before the click, the tag before the limit.
     const shown = squash(plain(card.slice(0, card.indexOf("<details"))));
-    // 10 Nov (three blind readers): a story marked limitInClick opens its click with the limit instead.
     for (const l of [...v.lines, v.limitInClick ? null : v.limit].filter(Boolean)) assert.ok(shown.includes(squash(l)), `${s.id}: not shown before the click: ${l}`);
     if (v.limitInClick) assert.ok(squash(plain(card.slice(card.indexOf("<details")))).includes(squash(v.limit)), `${s.id}: the limit left the page`);
     assert.ok(card.indexOf("story-tag") < card.indexOf("<details"), `${s.id}: the tag is not before the click`);
-    if (v.limit && !v.limitInClick) assert.ok(card.indexOf("story-tag") < card.indexOf("story-limit") && card.indexOf("story-limit") < card.indexOf("<details"), `${s.id}: the limit is not between the tag and the click`);
     const story = card.match(/<details[\s\S]*?<\/details>/)?.[0] ?? "";
-    const dts = [...story.matchAll(/<dt>([^<]*)<\/dt>/g)].map((m) => m[1]);
-    assert.deepEqual(dts, ["What broke", "How I found it", "How I proved the fix", "What it changed"], `${s.id}: parts`);
+    assert.deepEqual([...story.matchAll(/<dt>([^<]*)<\/dt>/g)].map((m) => m[1]), ["What broke", "How I found it", "How I proved the fix", "What it changed"], `${s.id}: parts`);
   }
+});
+
+test("every link to this page from before 2 Jan 2027's rebuild still lands on something", () => {
+  // Every id the live page had that day (home's and shared links point at them); the log's ids have their own test.
+  const ids = "agents bounces built-also built-campaigns built-find built-replies built-send claygent contact corrections failures free-check-first habit-replay habits held held-click held-list how-each-test how-i-test identity inbox-bot inbox-fleet live live-champion live-n8n live-profile more-tests nerd on-its-own skill-agents skill-alerts skill-assistant skill-clay skill-crm skill-deliverability skill-emails skill-event skill-exclusions skill-finder skill-inbound skill-inbox skill-launch skill-listcheck skill-lookalike skill-n8n skill-phone skill-python skill-roundtable skill-sorter skill-stop skill-warmup skills test-alerts test-code test-gates test-signals test-stop test-suite top".split(" ");
+  const html = page();
+  for (const id of ids) assert.equal((html.match(new RegExp(` id="${id}"`, "g")) ?? []).length, 1, `#${id} is missing or doubled`);
 });
 
 test("every click names what it opens, and no two on a page share a label (round 6, 2 Nov)", () => {
@@ -307,8 +307,8 @@ test("every click names what it opens, and no two on a page share a label (round
   // 3 Nov: "on-its-own", the click under the agents lines (option 5 of the animation mockups).
   assert.deepEqual(Object.keys(VISUAL.clicks).sort(), ["bounces", "caught-my-own-test", "claygent", "crm-second-opinion", "held-list", "how-i-test", "identity", "labelled-drawings", "on-its-own"]);
   for (const k of ["held-list", "identity", "claygent", "bounces", "on-its-own", "how-i-test"]) assert.ok(how.includes(VISUAL.clicks[k]), `/how-i-build: no click "${VISUAL.clicks[k]}"`);
-  for (const s of SKILL_GROUPS.filter((g) => !g.folded).flatMap((g) => g.rows).filter((s) => s.fine)) assert.ok(how.includes(`${FINE}: ${s.title}`), `${s.id}: its click does not name it`);
-  for (const g of SKILL_GROUPS.filter((g) => g.folded)) assert.ok(how.includes(moreLabel(g.rows)), `${g.id}: its click does not name its tiles`);
+  for (const s of [...STEPS.map((s) => ({ ...s, title: s.name })), ...CAMPAIGNS.rows].filter((s) => s.fine)) assert.ok(how.includes(`${FINE}: ${s.title}`), `${s.id}: its click does not name it`);
+  assert.ok(how.includes(moreLabel(ALSO_BUILT)), "Also built: its click does not name what it holds");
   for (const k of ["crm-second-opinion", "labelled-drawings"]) assert.ok(home.includes(VISUAL.clicks[k]), `home: no click "${VISUAL.clicks[k]}"`);
   assert.ok(!("readStory" in VISUAL), "the shared label is back in the data");
 });
@@ -352,10 +352,10 @@ test("retired claims stay off the page and its copy", () => {
     assert.doesNotMatch(s, /\bhand[- ]?(?:read|labell?ed|checked)\b.{0,80}\b4[37] of 50\b|\b4[37] of 50\b.{0,80}\bhand[- ]?(?:read|labell?ed|checked)\b/i);
     for (const [, after] of s.matchAll(/0\.73%(.{0,60})/g)) assert.doesNotMatch(after, /(?<!not )\bbecause\b/, "a because after the bounce drop");
   }
-  assert.doesNotMatch(squash(plain(section("agents"))), /\bevery morning\b/i);
+  assert.doesNotMatch(squash(plain(click("on-its-own"))), /\bevery morning\b/i);
   // 2 Nov (verify loop round 2): no "daily" for the agents (the 1 and 2 Nov runs failed: the sending tool's 401, "Plan
   // expired"), and no Tender Radar morning count here (the home page counts live; the README's 104 read as a clash).
-  assert.doesNotMatch(squash(plain(section("agents"))), /\bdaily\b/i);
+  assert.doesNotMatch(squash(plain(click("on-its-own"))), /\bdaily\b/i);
   assert.match(AGENTS.lines[0], /^Since 16 Oct AI drafters I built have written follow-ups for the agency and a client\.$/);
   for (const s of [text(), unmark(md())]) assert.doesNotMatch(s, /\b104 mornings\b|\bruns to 15 Oct\b/);
   // 2 Jan 2027, the recount: one confirmation sends without a person, so no line says every draft or send waits for one;
@@ -388,6 +388,8 @@ test("the source files name no private folder (the public repo's code comments t
     "components/HowCharts.tsx",
     "components/HabitRow.tsx",
     "components/SkillRows.tsx",
+    "components/Flow.tsx",
+    "data/workflows.ts",
     "components/FixLog.tsx",
     ...readdirSync(path.join(root, "components/sketches")).map((f) => `components/sketches/${f}`),
     ...readdirSync(path.join(root, "app/how-i-build")).filter((f) => f.endsWith(".tsx")).map((f) => `app/how-i-build/${f}`),
@@ -438,10 +440,10 @@ test("the drawings: every step in both layouts, the gates circled, every drawn w
   // how he works ("check first, then a guardrail so it doesn't happen twice"): cut in round 2 (2 Nov) on blind readers'
   // flags without his yes, back since round 6 (the round 5 jury). Each layout draws it whole (the tall one on two lines).
   // 3 Nov: reworded at his ask (step 5 is the gate); the tall layout splits it at its comma.
-  check(section("agents"), AGENTS.label, AGENTS.steps, AGENTS.note, 1);
+  check(click("on-its-own"), AGENTS.label, AGENTS.steps, AGENTS.note, 1);
   assert.equal(AGENTS.note, "if step 5 catches a mistake, I add a check for it");
   for (const cls of ["sketch-wide", "sketch-tall"]) {
-    const svg = sketch(section("agents"), AGENTS.label).match(new RegExp(`<svg class="${cls}"[\\s\\S]*?</svg>`))[0];
+    const svg = sketch(click("on-its-own"), AGENTS.label).match(new RegExp(`<svg class="${cls}"[\\s\\S]*?</svg>`))[0];
     const red = [...svg.matchAll(/<text[^>]*class="red"[^>]*>([^<]*)<\/text>/g)].map((m) => decode(m[1])).join(" ");
     assert.equal(red, AGENTS.note, `${cls}: the red note is not drawn whole`);
   }
@@ -451,7 +453,7 @@ test("the markdown copy has every block and every chart reading of the page, and
   const copy = unmark(md());
   const html = page().replace(/<svg[\s\S]*?<\/svg>/g, "");
   const blocks = [];
-  for (const tag of ["p", "h1", "h2", "h3", "li", "dt", "dd", "figcaption"]) {
+  for (const tag of ["p", "h1", "h2", "h3", "h4", "li", "dt", "dd", "figcaption"]) {
     for (const m of html.matchAll(new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)</${tag}>`, "g"))) {
       if (/<(?:p|h1|h2|h3|li|dt|dd|ul|ol|div|dl|figure)\b/.test(m[1])) continue;
       // A row of links only (Home, Writing) is checked by the links test; its words run together once tags go.
@@ -543,141 +545,151 @@ test("the review's retired wordings stay off the page and its copy (2 Nov)", () 
 });
 
 // ── 2 Nov: the new sections' data rules ─────────────────────────────────
-test("what I've built: twenty tools in five groups, each a figure and a short line, its limit in its own click (2 Jan 2027)", () => {
-  // Manveen, 2 Jan 2027: "make sure that ... for all the tools we are showcasing our capabilities at the fullest in our
-  // website, and we are not underselling ourselves"; earlier, "people don't have that much intrest to read wall of text".
-  // Until then: twelve tiles in one list, four of them ending on their own weakness.
-  assert.deepEqual(
-    SKILL_GROUPS.map((g) => [g.head, g.rows.map((s) => s.title)]),
-    [
-      ["Campaigns", ["B2B roundtable", "Meetup invites"]],
-      ["Find the right people", ["Lead finder", "Market mapping with Clay", "Email finder", "Phone finder", "Lookalikes and referrals"]],
-      ["Send safely", ["Inbox bot", "Copy and launch checks", "List check", "Deliverability", "HubSpot exclusions"]],
-      ["Handle replies, know when it breaks", ["Reply system", "Stop on reply", "Reply sorter", "Campaign assistant", "HubSpot outreach sync", "Failure alerts"]],
-      ["Also built", ["Inbound CRM demo", "Online store warm-up"]],
-    ],
-  );
-  assert.deepEqual(SKILLS, SKILL_GROUPS.flatMap((g) => g.rows));
-  assert.equal(new Set(SKILLS.map((s) => s.id)).size, SKILLS.length, "two rows share an id");
-  const row = (id) => squash(plain(section("skills").match(new RegExp(`<li id="${id}" class="skill">[\\s\\S]*?</li>`))?.[0] ?? ""));
-  const shown = (id) => squash(plain((section("skills").match(new RegExp(`<li id="${id}" class="skill">[\\s\\S]*?</li>`))?.[0] ?? "").replace(/<details[\s\S]*?<\/details>/g, "")));
+/** A step, a campaign tile or an Also built row, whole, and without its click. */
+const row = (id) => squash(plain(page().match(new RegExp(`<(li|div) id="${id}" class="(?:skill|step step-[a-z]+|flow-result)">[\\s\\S]*?</\\1>`))?.[0] ?? ""));
+const shown = (id) => squash(plain((page().match(new RegExp(`<(li|div) id="${id}" class="(?:skill|step step-[a-z]+|flow-result)">[\\s\\S]*?</\\1>`))?.[0] ?? "").replace(/<details[\s\S]*?<\/details>/g, "")));
+
+test("the workflows: five flows in campaign order, each with its start, its steps, its checks and where a person decides (2 Jan 2027)", () => {
+  // Manveen, 2 Jan 2027: "how i build should be focuse on gtm workflows and how i work"; earlier that day, "for all the tools we
+  // are showcasing our capabilities at the fullest"; before, "people don't have that much intrest to read wall of text".
+  assert.deepEqual(WORKFLOWS.map((w) => w.head), ["Find the right people", "Write and launch safely", "Keep the inboxes healthy", "Handle the replies", "Learn, and know when it breaks"]);
+  const ids = [...STEPS, ...CAMPAIGNS.rows, ...ALSO_BUILT, ...TESTING].map((s) => s.id);
+  assert.equal(new Set(ids).size, ids.length, "two rows share an id");
   const copy = unmark(md());
-  for (const g of SKILL_GROUPS) assert.ok(section("skills").includes(`<h3 class="skill-group-head">${g.head}</h3>`), `no heading: ${g.head}`);
-  for (const s of SKILLS) {
-    assert.deepEqual(Object.keys(s).filter((k) => !["note", "fine"].includes(k)).sort(), ["id", "line", "title"], `${s.id}: a receipt, gap, level or arrow link is back`);
-    for (const p of [s.line, s.note, s.fine].filter(Boolean)) assert.ok(row(s.id).includes(p) && copy.includes(p), `${s.id}: not on the page and in the copy: ${p.slice(0, 50)}`);
-    for (const p of [s.line, s.note].filter(Boolean)) assert.ok(words(p) <= 30 || p === SKILLS.find((x) => x.id === "skill-finder").line, `${s.id}: over 30 words`); // the lead finder's 31 are his own, word for word
-    assert.doesNotMatch(s.title, /,/, `${s.id}: the title is a tool list`);
-    assert.doesNotMatch(s.line, /[↑↓→↗]/, `${s.id}: an arrow`);
+  WORKFLOWS.forEach((w, i) => {
+    const html = flow(w.id);
+    assert.ok(html.startsWith(`<article id="${w.id}" class="flow"><h3 class="flow-head">${i + 1}<!-- -->. <!-- -->${w.head}</h3><p class="flow-start">${w.starts}</p><ol class="flow-steps" role="list">`), `${w.id}: not its heading, its start, then its steps`);
+    assert.deepEqual([...html.matchAll(/<li id="([^"]+)" class="step step-([a-z]+)">/g)].map((m) => [m[1], m[2]]), w.steps.map((s) => [s.id, s.kind]), `${w.id}: its steps`);
+    assert.ok(w.steps.some((s) => s.kind !== "auto"), `${w.id}: nothing can stop it and nobody decides`);
+    for (const s of w.steps) {
+      const li = html.match(new RegExp(`<li id="${s.id}" class="step[^"]*">[\\s\\S]*?</li>`))[0];
+      // Each mark is drawn and said: the bar and "check", the circle and "a person decides". Never colour alone.
+      assert.equal(/class="flow-bar"/.test(li), s.kind === "check", `${s.id}: the red bar`);
+      assert.equal(/class="pen pen-circle"/.test(li), s.kind === "person", `${s.id}: the red circle`);
+      assert.match(squash(plain(li)), { auto: /./, check: /\bcheck: /, person: /\ba person decides: / }[s.kind], `${s.id}: its mark is not in words`);
+      assert.ok(s.fig || s.line || s.fine, `${s.id}: says nothing`);
+      for (const t of [s.name, s.by, s.fig, s.line, s.note, s.fine].filter(Boolean)) assert.ok(row(s.id).includes(t) && copy.includes(t), `${s.id}: not on the page and in the copy: ${t.slice(0, 50)}`);
+      for (const t of [s.fig, s.line, s.note].filter(Boolean)) assert.ok(words(t) <= 30 && shown(s.id).includes(t), `${s.id}: over 30 words, or behind the click: ${t.slice(0, 50)}`);
+      if (s.fine) assert.ok(!shown(s.id).includes(s.fine), `${s.id}: its count is not behind its click`);
+    }
+    if (w.result) for (const t of [w.result.fig, w.result.line]) assert.ok(shown(w.result.id).includes(t) && copy.includes(t), `${w.id}: what came out`);
+  });
+  for (const s of [...CAMPAIGNS.rows, ...ALSO_BUILT]) {
+    for (const t of [s.line, s.fine].filter(Boolean)) assert.ok(row(s.id).includes(t.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")), `${s.id}: not on the page: ${t.slice(0, 50)}`);
     // The figure is drawn by CSS, so text tools never see it: every number in it must also be in the tile's words.
     for (const n of FIGS[s.id].match(/\d+(?:[.,]\d+)*/g) ?? []) assert.ok(row(s.id).includes(n), `${s.id}: ${n} is only in the drawn figure`);
     assert.ok(copy.includes(FIGS[s.id]), `${s.id}: its figure is not in the copy`);
   }
-  // Every tile but the roundtable, whose limits are in its own words, has its limit in its own click, or open under it
-  // when the whole group is folded.
-  for (const g of SKILL_GROUPS) for (const s of g.rows.filter((s) => s.id !== "skill-roundtable")) {
-    assert.ok(s.fine, `${s.id}: no limit`);
-    assert.equal(shown(s.id).includes(s.fine), g.folded === true, `${s.id}: its limit is not where it belongs`);
-  }
-  assert.ok(row("skill-roundtable").endsWith("with a different list and topic."), "the campaign lost its limit");
-  // Review (2 Nov, truth): the approval is a gate on sending, never "a person approves each one"; its exception shows.
-  assert.match(shown("skill-agents"), /an AI draft goes to Slack: 77 of 85 since 24 November, more than half of those within two minutes\. 526 drafts for 127 people since 16 October\. A person approves them, usually after a rewrite, except when confirming a call time we offered and they accepted\.$/);
-  assert.doesNotMatch(row("skill-agents"), /approves each/, "the agents row claims every draft was approved");
-  // The held list (SOURCES.md row 34): agreement with a Claude review, never hand labels; under the bar, then a fix and
-  // 47 on new rows. Review (2 Nov): the card's terms, never "fit check" (the Claygent step's name on this page). Round 4:
-  // "a second Claude session", as on the card.
-  // 9 Nov: the sentence is the first story's line now (HELD.line), word for word, and still never "fit check".
-  assert.equal(HELD.line, "My agents' company picks matched a second Claude session on 43 of 50, under my 90% bar; I held the list until a fix passed 47 of 50 new ones.");
-  assert.doesNotMatch(HELD.line, /fit check/, "the held list is called the fit check");
-  assert.ok(squash(plain(section("failures"))).includes(HELD.caught), "the held list's story line is not on the page");
-  // 2 Jan 2027: the Checking AI output tile is out; the story right under the tiles says it.
-  assert.ok(!SKILLS.some((s) => s.id === "skill-checking"), "the tile repeats the held list's story again");
-  // 9 Nov, late (his pick, "Drop them"; his 5 Nov rule: a gap stays out unless they ask): the 42-of-82 row is gone.
-  assert.ok(!SKILLS.some((s) => s.id === "skill-testing"), "the Testing AI steps row is back");
-  assert.doesNotMatch(text(), /42 of my 82 AI steps|11 of them are solid/, "the step count is back on the page");
-  // 9 Nov, late: three systems from his claims table, each with its must-say.
-  // Jury (9 Nov, late, truth): never "scores about 350" (on 2 Nov it scored one client's 72); the credit and the person's call stay.
-  // 2 Jan 2027: 414 judged, never the 436 tested; the credit and what "cleared" can't show stay in the tile.
-  assert.match(row("skill-inbox"), /17,461 test emails, judged 414 inboxes and posted 571 problems; 307 were later checked as cleared\..*the 414 cover 5 November to 26 December; the problems run from 15 October\. 650 of its 671 commits are mine; a teammate built its renewal tracker, and a person decides what we buy and retire\. Cleared doesn't prove the bot fixed it\./);
-  assert.doesNotMatch(row("skill-inbox"), /\b436\b|scores about 350/, "the tested count is said as judged");
-  // 31 Dec 2026: his line, word for word, in the row and in Clay in depth. The 18 Dec totals live only in the corrections log.
-  const FOUND = "From 1 to 29 December it found 41,000+ companies, qualified 11,000 and turned up 1,000+ verified work emails.";
-  assert.ok(row("skill-finder").startsWith(`Lead finder My lead finder searches for companies that fit each of my agency's clients. ${FOUND}`));
-  // 2 Jan 2027: what it missed and what it passed show together (three blind readers of three: the clean half alone
-  // overclaims), and the tile ends on what it got right.
-  assert.ok(shown("skill-finder").endsWith("In one client's 617-row test it missed about half the good ones, but a separate AI called none of the 121 it passed wrong."));
-  assert.match(row("skill-finder"), /agreed with 114 of the 121 and was unsure about 7\. No person has marked a sample yet\.$/);
-  // The campaign: one campaign, its comparison scoped and its list and topic said to differ; the client never hinted at.
-  assert.match(row("skill-roundtable"), /41 positive replies from 1,820 emails; 13 people came, 12 from companies that had replied with interest\. That's more than seven times the rate per person of our other roundtable invites over the same six weeks, with a different list and topic\.$/);
-  assert.match(row("skill-alerts"), /72 of our 91 live n8n workflows post their own failures to Slack, .*381 of 666 alerts: 206 needed no fix, 9 it fixed and 166 matched a known problem\. The other 285 came to me\.$/);
-  // Stop on reply: two facts, never one causing the other; the count is email only, and "extended", never "built".
-  assert.match(row("skill-stop"), /across 4 accounts\. Since mid October, 0 of 243 people who replied got another campaign email within 30 days; before, 19 of 431 did\./);
-  assert.match(row("skill-stop"), /I run this sync and extended it .* campaign emails only, and it doesn't show that the pause caused the drop\./);
-  assert.doesNotMatch(shown("skill-stop"), /\bbecause\b|\bbuilt\b|four clients|4 clients/);
-  // Some versions were never sent, and one upload never landed, so no "before they went out" and no total of leads.
-  assert.match(row("skill-launch"), /refused 2,195 of 7,819 versions at least once\. This covers campaigns I upload myself, and some of those versions were never sent\./);
-  assert.doesNotMatch(text(), /before they went out|6,023/, "a launch claim the record can't back");
-  // 2 Jan 2027: 942 of the 1,341 landed (the campaign's own read-back); the script's 0 was counted too early.
-  assert.match(row("skill-launch"), /942 of an upload's 1,341 leads in/);
-  assert.doesNotMatch(row("skill-launch"), /none of (?:its )?1,341/);
-  assert.doesNotMatch(row("skill-sorter"), /64 of (?:the )?75/, "his own score is told as the sorter's");
-  assert.doesNotMatch(row("skill-sorter"), /41 of/, "22 of the 75 were compared with the sending tool, not the sorter");
-  assert.match(row("skill-sorter"), /On the first 50 the sorter matched my label on 27\./);
-  // The meetup: registrations and who came; the reply count is only in the corrections log.
-  assert.match(row("skill-event"), /90 people registered and 45 came\..*46 of the 90 trace back to our outreach/);
-  assert.doesNotMatch(row("skill-event"), /67/);
-  assert.match(row("skill-inbound"), /Made-up leads only\./);
-  assert.ok(NERD.clay.some((l) => l.startsWith("My lead finder searches for companies that fit each of my agency's clients.") && l.endsWith(FOUND)));
-  const outsideLog = squash(plain(page().replace(/<details class="more" id="corrections">[\s\S]*?<\/details>/, "")));
-  assert.doesNotMatch(outsideLog, /46,000|15,700|10,700|lead finder[^.]*\bdaily\b/, "an old lead finder number, or \"daily\", is back");
-  assert.doesNotMatch(text(), /4,400/, "the dropped contactable count is back (his call, 18 Dec)");
-  assert.match(row("skill-exclusions"), /A daily n8n sync now keeps excluded companies out\..*All 13 leads came out of live campaigns; 5 had already been emailed\./);
-  assert.doesNotMatch(row("skill-exclusions"), /BettrData|Bettr/i, "the client is named");
-  // Round 5 (2 Nov): why the map cost 0 data credits (SOURCES.md row 11: "search quota only"; 3 of 4 round 4 readers asked).
-  assert.match(row("skill-clay"), /34,044 companies became 12,030 verified emails\. The list came from Clay's search and trade-show directories for 0 data credits; then Claygent checked 24,506 of them at about 0\.18 credits each\./);
-  assert.match(row("skill-emails"), /verified emails for 17,000\+ people: 76% of those looked up\..*A free mail-server check had already taken some people out before the 76% was counted\.$/);
-  assert.match(row("skill-deliverability"), /^Deliverability Before and after I screened out high-bounce mail servers\..*loaded before 16 September bounced 2\.7%, and those loaded in the month after, 0\.7%; a teammate's lists fell a little too\..*\(47 of 5,374 leads, 16 October to 11 December\)/);
-  assert.doesNotMatch(row("skill-deliverability"), /\bbecause\b/, "the bounce drop said as because");
-  const testRow = (id) => squash(plain(section("how-i-test").match(new RegExp(`<li id="${id}" class="skill">[\\s\\S]*?</li>`))?.[0] ?? ""));
-  assert.match(testRow("skill-n8n"), /Error alerts cover 72 of our 91 live workflows, as of 2 January; my public n8n repo runs 45 tests\./);
-  // 2 Jan 2027: what the fields in the client's HubSpot show, no more.
-  // 2 Jan, his yes: campaign and mailbox only. The two reply fields were fixed that day and no real reply has come through
-  // them yet, so no surface claims them.
-  assert.match(row("skill-crm"), /My n8n sync writes the campaign and sending mailbox on a client's contacts\..*12,000\+ contacts carry their campaign: 12,172 of the 13,212 people emailed since August\.$/);
+  // The mail-server check sits right before the paid email lookup, as the lead finder runs it.
+  assert.equal(WORKFLOWS[0].steps.findIndex((s) => s.id === "skill-deliverability") + 1, WORKFLOWS[0].steps.findIndex((s) => s.id === "skill-emails"));
+  // What isn't live is never a step: the timed follow-up sender is off, and the Claygent gate is merged only.
+  assert.doesNotMatch(JSON.stringify(WORKFLOWS), /timed|on a schedule, follow-ups|segment that misses|Tender Radar|daily run/i);
+});
+
+test("every tool keeps its best number on the page (his ask, 2 Jan 2027: at the fullest, never undersold)", () => {
+  // Where each tool went, and the words that carry its best provable result. Coverage of the private table, row by row.
+  const best = {
+    "skill-roundtable": "41 positive replies from 1,820 emails", "skill-finder": "11,000", "skill-clay": "34,044 companies to 12,030 verified emails", "skill-emails": "17,000+ people",
+    "skill-deliverability": "2.7% to 0.7%", "skill-phone": "96 of 98", "skill-lookalike": "431 lookalike companies", "test-signals": "98 signal tests, 25 passed", "step-reads": "2,195 of 7,819",
+    "skill-launch": "34 campaigns", "skill-listcheck": "426 people stopped", "skill-inbox": "571 inbox problems", "step-bounces": "141 of the last 143", "skill-exclusions": "13 live leads removed",
+    "result-send": "7,738 emails", "skill-agents": "77 of 85", "result-replies": "526 drafts for 127 people", "skill-sorter": "the agency and 4 clients", "skill-stop": "0 of 243", "skill-assistant": "55 of 55",
+    "skill-crm": "12,000+ HubSpot contacts", "skill-alerts": "381 of 666", "test-alerts": "flagged the miss", "skill-event": "45 came", "also-scan": "230 posts", "skill-warmup": "7,000 sends",
+    "skill-inbound": "206 of 206 tests", "skill-python": "60 tests", "also-drawings": "7 of its 419", "test-code": "149 tests",
+  };
+  for (const [id, words] of Object.entries(best)) assert.ok(row(id).includes(words), `${id} lost "${words}"`);
+  assert.match(row("skill-lookalike"), /79 people that replies pointed to/);
+  assert.match(row("skill-launch"), /about 50 of them from May to September/);
+  assert.match(row("skill-inbound"), /deals that hang on one person/);
+  const click28 = squash(plain(click("how-i-test")));
+  for (const t of ["2,454 entries since October, 2,311 with a named approver", "872 tests"]) assert.ok(click28.includes(t), `the tests' click lost: ${t}`);
+  assert.ok(squash(plain(section("failures"))).includes("47 of 50"));
+});
+
+test("the words each number must carry with it, and the ones it must never have (2 Jan 2027)", () => {
+  // The approval is a gate on sending, never "a person approves each one"; its one live exception is in view.
+  assert.match(shown("agents"), /^Approve it a person decides: a person, in Slack Usually after a rewrite\. One exception: when a lead accepts a call time we offered, the system books it and sends the confirmation itself\.$/);
+  assert.match(row("agents"), /People rewrote 81 of the 120 drafts they sent from Slack\.$/);
+  assert.doesNotMatch(row("agents") + row("skill-agents"), /approves each/, "the flow claims every draft was approved");
+  assert.match(row("skill-agents"), /77 of 85 replies drafted More than half of those within two minutes\..*Interested replies since 24 November\./);
+  // 2 Jan 2027, his yes: campaign and mailbox only. No real reply has come through the two reply fields since their fix.
+  assert.match(row("skill-crm"), /Campaign and sending mailbox\..*12,172 of the 13,212 people emailed since August carry their campaign\.$/);
   for (const [name, s] of [["page", text()], ["copy", md()], ["r\u00e9sum\u00e9", read("data/resume.ts")], ["r\u00e9sum\u00e9 PDF text", read("data/resume-pdf.txt")], ["llms-full.txt", app("llms-full.txt.body")], ["llms.txt", app("llms.txt.body")]]) {
     assert.doesNotMatch(squash(s), /reply categor|last reply date|reply fields|lead category/i, `${name}: claims a HubSpot reply field`);
   }
-  assert.match(testRow("skill-python"), /60 tests and a release gate in CI: champion-move-checker\./);
-  // 9 Nov, late (his pick, "Drop them"): no "Not yet" line; a gap stays out unless they ask (his 5 Nov rule).
-  const skills = section("skills");
-  assert.ok(!skills.includes("skills-notyet") && !/Not yet:/.test(text()), "the Not yet line is back");
-  assert.doesNotMatch(skills, /skill-gap|skill-proof|skill-to/, "a gap label, receipt or arrow link is back");
-  assert.equal(VISUAL.kickers.skills, "What I've built");
-  // How I test (9 Nov, late): the rows' shape, one sentence each, in their sources' words.
-  assert.equal(VISUAL.kickers.testing, "How I test");
-  const tests = section("how-i-test");
+  // The held list (SOURCES.md row 34): agreement with a Claude review, never hand labels, never "fit check".
+  assert.equal(HELD.line, "My agents' company picks matched a second Claude session on 43 of 50, under my 90% bar; I held the list until a fix passed 47 of 50 new ones.");
+  assert.doesNotMatch(HELD.line, /fit check/, "the held list is called the fit check");
+  assert.doesNotMatch(text(), /42 of my 82 AI steps|11 of them are solid/, "the step count is back on the page");
+  // The inbox bot: 414 judged, never the 436 tested; "cleared" proves nothing; the credit is in view, and the 52 keep their scope.
+  assert.match(row("skill-inbox"), /judged 414 inboxes; 307 of the problems were later checked as cleared, which doesn't prove the bot fixed them\..*problems run from 15 October\. The 52 came out from 7 November to 29 December, 6 in a run I asked for, some from paused or draft campaigns\. Google failures are only reported\.$/);
+  assert.doesNotMatch(text(), /\b436\b|scores about 350/, "the tested count is said as judged");
+  assert.ok(squash(plain(flow("inbox-fleet").replace(/<details[\s\S]*?<\/details>/g, ""))).includes("A teammate built its renewal tracker; 650 of the bot's 671 commits are mine."), "the teammate's credit is not in view");
+  assert.match(row("result-inbox"), /50 of 85 slipped inboxes are back above a warm-up score of 90 Most had slipped a few points\..*I can't say what brought them back\.$/);
+  // The lead finder: his line word for word, in the step's click and in Clay in depth; what the judge missed is in view.
+  const FOUND = "From 1 to 29 December it found 41,000+ companies, qualified 11,000 and turned up 1,000+ verified work emails.";
+  assert.ok(row("skill-finder").endsWith(`My lead finder searches for companies that fit each of my agency's clients. ${FOUND}`));
+  assert.ok(NERD.clay.some((l) => l.startsWith("My lead finder searches for companies that fit each of my agency's clients.") && l.endsWith(FOUND)));
+  assert.match(shown("step-fit"), /a separate AI called none of its 121 passes wrong, but it missed about half the good ones\.$/);
+  assert.match(row("step-fit"), /One client's test, 617 rows\. The separate AI agreed with 114 of the 121 and was unsure about 7\. No person has marked a sample yet\.$/);
+  const outsideLog = squash(plain(page().replace(/<details class="more" id="corrections">[\s\S]*?<\/details>/, "")));
+  assert.doesNotMatch(outsideLog, /46,000|15,700|10,700|lead finder[^.]*\bdaily\b/, "an old lead finder number, or \"daily\", is back");
+  assert.doesNotMatch(text(), /4,400/, "the dropped contactable count is back (his call, 18 Dec)");
+  // The campaign: its comparison scoped, its list and topic said to differ; the client never hinted at.
+  assert.match(row("skill-roundtable"), /13 people came, 12 of them from companies that had replied with interest\..*more than seven times the rate per person of our other roundtable invites over the same six weeks, with a different list and topic\.$/);
+  // The alerts: what the 666 were; what was left went to a person.
+  assert.match(row("skill-alerts"), /381 of 666 alerts sorted without me 72 of our 91 live workflows report their own failures\..*206 needed no fix, 9 it fixed and 166 matched a known problem\.$/);
+  assert.match(row("step-rest"), /285 alerts\..*As of 2 January, all 285 are still marked open\.$/);
+  // Stop on reply: two facts, never one causing the other; email only, and "extended", never "built".
+  assert.match(shown("skill-stop"), /4 accounts 0 of 243 got another campaign email in 30 days Before, 19 of 431 did\. I can't say the pause alone did it\.$/);
+  assert.match(row("skill-stop"), /The 30 days after a reply, before and since mid October, campaign emails only\. I run this sync and extended it from a version that covered one client\./);
+  assert.doesNotMatch(shown("skill-stop"), /\bbecause\b|\bbuilt\b|four clients|4 clients/);
+  // Some versions were never sent, and one upload never landed, so no "before they went out" and no total of leads.
+  assert.match(row("step-reads"), /On my own uploads, both pass or a named person signs off\..*some were never sent\./);
+  assert.match(row("skill-launch"), /34 campaigns read back It showed 399 of one upload's 1,341 leads were cut off\./);
+  // 942 of the 1,341 landed; the script's 0 was counted too early.
+  assert.doesNotMatch(row("skill-launch"), /none of (?:its )?1,341|came back empty/);
+  assert.doesNotMatch(text(), /before they went out|6,023/, "a launch claim the record can't back");
+  assert.match(row("step-write"), /That check covers emails AI writes for one lead\./);
+  assert.doesNotMatch(row("skill-sorter"), /64 of (?:the )?75|41 of/, "his own score, or another tool's, is told as the sorter's");
+  assert.match(row("skill-sorter"), /On the first 50 the sorter matched my label on 27\./);
+  assert.match(row("skill-assistant"), /Another AI labelled them\..*6,000 made-up campaigns.*Nothing on record yet shows that one of its suggestions was used\.$/);
+  assert.match(row("test-signals"), /Two AI readers, blind to each other, graded.*no clear difference between won and lost deals yet\.$/);
+  // The meetup: registrations and who came; the reply count is only in the corrections log.
+  assert.match(row("skill-event"), /90 people registered and 45 came\..*46 of the 90 trace back to our outreach.*The 45 is my own count\.$/);
+  assert.doesNotMatch(row("skill-event"), /67/);
+  assert.match(row("skill-inbound"), /Made-up leads only\./);
+  assert.match(row("skill-exclusions"), /All 13 leads came out of live campaigns; 5 had already been emailed\. An n8n sync now keeps excluded companies out\. It matches on the exact company domain and covers email only\.$/);
+  assert.match(row("result-send"), /none to an excluded domain by mistake One client, 30 October to 11 December\. One went there at the client's request\.$/);
+  assert.match(row("skill-clay"), /Clay's search and trade-show directories for 0 data credits;.*Claygent checked 24,506 at about 0\.18 credits each\. Three of its five segments cleared my bar only after I relabelled borderline companies; the other two missed it and still ran\.$/);
+  assert.match(row("skill-emails"), /17,000\+ people 76% of those looked up\..*had already taken some people out before the 76% was counted\./);
+  assert.match(row("skill-deliverability"), /loaded before 16 September bounced 2\.7%, and those loaded in the month after, 0\.7%\..*\(47 of 5,374 leads, 16 October to 11 December\)/);
+  assert.match(row("skill-deliverability"), /After this check\. A teammate's lists fell a little too\./);
+  assert.doesNotMatch(row("skill-deliverability"), /\bbecause\b/, "the bounce drop said as because");
+  assert.doesNotMatch(row("test-alerts"), /\bcaught\b/, "the regression test is told as a catch");
+  // How each thing is tested: the rows' shape, one sentence each, in their sources' words.
+  const tests = click("how-i-test");
   assert.deepEqual([...tests.matchAll(/<li id="([^"]+)" class="skill">/g)].map((m) => m[1]), TESTING.map((s) => s.id));
   for (const s of TESTING) {
     assert.equal((s.line.match(/[.!?](?=\s|$)/g) ?? []).length, 1, `${s.id}: not one sentence`);
-    assert.ok(squash(plain(tests)).includes(s.line.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")), `${s.id}: not on the page`);
+    assert.ok(squash(plain(tests)).includes(s.line), `${s.id}: not on the page`);
   }
-  const test = (id) => TESTING.find((s) => s.id === id)?.line ?? "";
+  const test = (id) => [...TESTING, ...ALSO_BUILT].find((s) => s.id === id)?.line ?? "";
+  assert.match(row("skill-n8n"), /Error alerts cover 72 of our 91 live workflows, as of 2 January; my public n8n repo runs 45 tests\./);
+  assert.match(row("skill-python"), /60 tests and a release gate in CI: champion-move-checker\./);
   assert.ok(NERD.testing[0].includes("149 automated tests") && test("test-code").includes("149 tests"));
   assert.ok(NERD.testing[1].includes("passed 872 tests on 19 Oct") && test("test-suite").includes("passed 872 tests on 19 Oct"));
-  assert.match(test("test-alerts"), /when I replayed 13 Oct, a day our webhook dropped a reply, it flagged the miss\.$/);
-  assert.doesNotMatch(test("test-alerts"), /\bcaught\b/, "the regression test is told as a catch");
   assert.match(test("test-gates"), /^On campaigns I upload myself, /, "the gate lost its scope");
   // Jury (9 Nov, late, truth, a blocker): the gate is merged, never live (SOURCES.md "Claygent production gate").
   assert.ok(FAILURES.stories[0].changed.includes("On 3 Nov I merged a check for this market: a segment that misses its bar stops before it runs"));
   assert.match(test("test-stop"), /^On 3 Nov I merged a gate for the 34,044-company market: /, "the gate lost its date, its market or its merged");
   for (const s of [text(), unmark(md())]) assert.doesNotMatch(s, /(?<!it said a miss stops the run )since 3 Nov,? a miss stops|Since 3 Nov it does|The same check ran on new companies/i, "the gate is told as running live");
   assert.ok(FAILURES.stories[0].changed.includes("Until the lead finder paused on 27 Oct, Claygent also checked the new companies it brought in, with no gate."), "the lead finder's checks read as the merged gate's");
+  assert.ok(!/Not yet:/.test(text()), "the Not yet line is back");
 });
 
 test("labels say what the section is: no slogans (verify loop round 2, 2 Nov)", () => {
   // Round 1: 4 of 4 readers flagged "One habit, with receipts" (a build session's label). Round 6 (2 Nov): no ban on "not
   // just": "you see every miss, not just a score" is his own (claims row 56), back on /working-with-me.
-  assert.equal(VISUAL.kickers.habits, "Before I change a rule");
   for (const s of [text(), unmark(md())]) assert.doesNotMatch(s, /One habit, with receipts/i);
   // Round 3 (2 Nov): the bounce chart's line lost "After, not because:" (two round 2 readers flagged it); the story
   // behind its click still says "so I say after, not because".
@@ -687,13 +699,14 @@ test("labels say what the section is: no slogans (verify loop round 2, 2 Nov)", 
   assert.doesNotMatch(text(), /After, not because|Not all of the drop is the screen/);
   // Round 5: "Two times it broke" undersold the bounce chart under it (the round 4 agency reader). 9 Nov, late: the
   // stories follow What I've built and How I test, and the label says what they show.
-  assert.equal(VISUAL.kickers.failures, "What I caught, and what I changed");
+  assert.equal(VISUAL.kickers.failures, "How I work");
+  assert.equal(VISUAL.kickers.workflows, "The workflows I run");
   assert.doesNotMatch(text(), /Two times it broke/);
   // Round 4 (2 Nov): the click is named by its own three sub-heads, and the GitHub profile is a link only (its gloss was
   // flagged by 3 of 4 round 3 readers; the repos above it show what can be checked).
   // 9 Nov, late (jury, 3 of 4): How I test is a section with its own click, so this click names what it holds.
-  assert.equal(NERD.summary, "The pipeline and Clay in depth");
-  assert.equal(VISUAL.clicks["how-i-test"], "How each test works");
+  assert.equal(NERD.summary, "All twelve pipeline steps, and Clay in depth");
+  assert.equal(VISUAL.clicks["how-i-test"], "Every test, and how it works");
   const profile = LIVE.items.find((l) => l.id === "live-profile");
   assert.ok(profile && !profile.text && !profile.code, "the GitHub profile has a gloss again");
   assert.match(section("live"), /<li id="live-profile"><a class="link" href="https:\/\/github\.com\/Manveen07" target="_blank" rel="noopener">My GitHub profile ↗<\/a><\/li>/);
@@ -707,7 +720,7 @@ test("habit: the email check replayed before switching, struck and circled, with
   const h = HABITS[0];
   // Round 5 (2 Nov): "0 of 123 passed → 70 of 123 pass" needed two reads for all 4 round 4 readers, and its struck 0 was
   // true by construction (they were the check's own refusals).
-  assert.deepEqual(h.exhibit, { struck: "123 refused", circled: "70 of them", rest: " pass the new rules" });
+  assert.deepEqual(h.exhibit, { struck: "123 refused", now: "70 of them", rest: " pass the new rules" });
   assert.ok(h.lines.length >= 2 && h.lines.length <= 3, "two or three short lines");
   // Reviews (2 Nov): "email match check", never a bare "email check" (it read as an email verifier). Round 3: it says what
   // it matches (all 4 round 2 readers stumbled on it), in the same 16 words.
@@ -719,15 +732,16 @@ test("habit: the email check replayed before switching, struck and circled, with
   assert.match(h.lines.join(" "), /Before switching, I ran old and new rules on all 2,376 past emails: 77 more passed and no old pass was lost\./);
   // The limit, said last, covers both numbers: the 70 came from the same 123 the rules did, and nobody checked the 77
   // (round 3: the cto read the old line as contradicting the head). Round 4: in the first person.
-  assert.equal(h.lines.at(-1), "I built the rules from those 123; an AI review found 63 of the 77 look right, none clearly wrong and 14 unclear; no person has checked them.");
+  // 2 Jan 2027: it opens the card's click, one click from its numbers.
+  assert.ok(squash(plain(click("identity"))).startsWith(`${VISUAL.clicks.identity} ${h.limit}`), "the limit does not open the click");
+  assert.equal(h.limit, "I built the rules from those 123; an AI review found 63 of the 77 look right, none clearly wrong and 14 unclear; no person has checked them.");
   assert.match(h.checked, /^checked against: the old rules' answers$/);
   assert.equal(h.story, EMAILS);
-  const card = section("habits").match(/<article class="habit" id="habit-replay">[\s\S]*?<\/article>/)?.[0] ?? "";
+  const card = section("failures").match(/<article class="habit" id="habit-replay">[\s\S]*?<\/article>/)?.[0] ?? "";
   assert.ok(card.includes('<s class="pen-strike">123 refused</s>'), "123 refused is not struck through");
-  // The circle keeps the one word after it, and the rest wraps (the whole phrase is wider than a phone's line).
-  assert.match(card, /<span class="pc-nb"><span class="pen pen-circle">70 of them<svg[\s\S]*?<\/svg><\/span> pass<\/span> the new rules<\/p>/);
+  assert.match(card, /<span class="pc-nb"><span class="pen"><span class="pen-under">70 of them<\/span><\/span> pass<\/span> the new rules<\/p>/);
   assert.ok(card.indexOf('class="habit-tag"') < card.indexOf("<details"), "the click is not under the tag");
-  for (const s of [squash(plain(section("habits"))), squash(plain(section("habits").replace(/<details[\s\S]*?<\/details>/g, "")))]) {
+  for (const s of [squash(plain(card)), squash(plain(card.replace(/<details[\s\S]*?<\/details>/g, "")))]) {
     assert.doesNotMatch(s, /fake AI job|11 of 11|leadlens|\bA\/B\b/, "the leadlens story or an A/B is on the habit card");
   }
 });
@@ -757,13 +771,13 @@ const css = () => {
   return readdirSync(dir).filter((f) => f.endsWith(".css")).map((f) => readFileSync(path.join(dir, f), "utf8")).join("\n");
 };
 
-test("red discipline: skills, habit tags, the log, the limit line and the live command are ink", () => {
+test("red discipline: the steps' words, habit tags, the log, the limit line and the live command are ink", () => {
   const styles = css();
   for (const [, sel, body] of styles.matchAll(/([^{}]*(?:\.skill|\.habit-tag|\.fixlog|\.pc-limit|\.linkgrid code)[^{}]*)\{([^}]*)\}/g)) {
     assert.doesNotMatch(body, /--red|#c4161c/i, `${sel.trim()} paints red`);
   }
   // No inline red on the page outside the pen, and no red post links (Inline's prose-link) on this page.
-  for (const id of ["skills", "inbox-fleet", "live", "agents", "habits", "contact"]) {
+  for (const id of ["skills", "failures", "live", "contact"]) {
     const html = section(id).replace(/<details[\s\S]*?<\/details>/g, "");
     assert.doesNotMatch(html, /style="[^"]*(?:#c4161c|rgb\(196, ?22, ?28\)|var\(--red\))/i, `#${id}: an inline red style`);
   }
@@ -779,16 +793,12 @@ test("the inbox fleet: seven stages in order, the person's three circled in red,
   // renewal all automated but i don;t thnk we mention it", then "start with outcome how it would look on the website and
   // then we can build", and "but [teammate] built an app that tracked renwals we imporved it and built all of the rest". The
   // bot's checked inventory: ordering, retiring and renewing each wait on a person, and the warm-up change is a test.
-  assert.equal(VISUAL.kickers.fleet, "The inbox fleet");
   assert.deepEqual(INBOX.stages.map((s) => s.name), ["order", "set up", "score", "watch", "warm-up", "retire list", "before the bill"]);
   assert.deepEqual(INBOX.stages.map((s) => s.who), ["person", "bot", "bot", "bot", "bot", "person", "person"]);
-  const html = page();
-  // 9 Nov (his pick, "Proof first"): after Me and my agents, before Check it yourself.
-  const at = ["agents", "inbox-fleet", "live"].map((id) => html.indexOf(`<section id="${id}"`));
-  assert.ok(at[0] >= 0 && at[0] < at[1] && at[1] < at[2], `not after Me and my agents and before Check it yourself: ${at}`);
-  const sec = section("inbox-fleet");
+  // 2 Jan 2027: the third workflow; the drawing and each stage sit in its click.
+  const sec = flow("inbox-fleet");
   const copy = unmark(md());
-  const drawing = sketch(sec, INBOX.label);
+  const drawing = sketch(click("inbox-bot"), INBOX.label);
   assert.ok(drawing, "#inbox-fleet does not hold its drawing");
   assert.ok(copy.includes(INBOX.label), "the drawing's reading is not in the copy");
   for (const cls of ["sketch-wide", "sketch-tall"]) {
@@ -834,16 +844,14 @@ test("the inbox fleet: seven stages in order, the person's three circled in red,
   const cx = [...wide.matchAll(/<circle cx="(\d+)" cy="(\d+)" r="5" class="(?:dot|open)"/g)].map((m) => Number(m[1]));
   assert.ok(ends, "the wide line is missing");
   assert.ok(cx[0] - Number(ends[1]) <= 15 && Number(ends[2]) <= cx[INBOX.stages.length - 1] && cx[INBOX.stages.length - 1] - Number(ends[2]) <= 15, `the wide line runs from ${ends[1]} to ${ends[2]}, the stages from ${cx[0]} to ${cx[INBOX.stages.length - 1]}`);
-  // What shows without a click: the lead line, the drawing, one caption and the credit; one click holds each stage's detail.
-  const shown = sec.replace(/<details[\s\S]*?<\/details>/g, "");
-  assert.deepEqual([...shown.matchAll(/<p class="([^"]+)">([\s\S]*?)<\/p>/g)].map((m) => [m[1], squash(plain(m[2]))]), [["body", INBOX.lead], ["body", INBOX.credit]]);
-  assert.equal(squash(plain(shown.match(/<figcaption class="cap">([\s\S]*?)<\/figcaption>/)?.[1] ?? "")), INBOX.caption);
+  // The lead line, his credit line, the drawing and its caption open the click; the short credit shows under the flow.
+  const bot = click("inbox-bot");
+  for (const t of [INBOX.lead, INBOX.credit, INBOX.caption]) assert.ok(squash(plain(bot)).includes(t), `the click lost: ${t}`);
   assert.equal(INBOX.lead, "A bot runs the routine work on our sending inboxes; a person decides what we buy and what we retire.");
   assert.equal(INBOX.caption, "About 350 sending inboxes tracked, as of 2 Nov.");
   // His wording (3 Nov), with the bot's commit count beside it (git shortlog, 2 Jan 2027: 650 of 671).
   assert.equal(INBOX.credit, "My teammate built its renewal tracker; I improved it and built the rest: 650 of the bot's 671 commits are mine.");
-  const clicks = [...sec.matchAll(/<details[\s\S]*?<\/details>/g)].map((m) => m[0]);
-  assert.equal(clicks.length, 1, "#inbox-fleet should hold one click");
+  const clicks = [bot];
   assert.equal(INBOX.summary, "How the inbox bot works");
   assert.match(clicks[0], /^<details class="more" id="inbox-bot"><summary><span class="more-line more-label">How the inbox bot works<\/span>/);
   const items = [...clicks[0].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => squash(plain(m[1])));
@@ -966,33 +974,24 @@ test("the free check (3 Nov): under Clay in depth, every bar to scale of the mar
 
 test("what runs on its own (3 Nov): its own click under the agents drawing, the two agents lines inside it, two columns, real lines only, each in the site's words", () => {
   const S = SPLIT;
-  const sec = section("agents");
-  const clicks = [...sec.matchAll(/<details[\s\S]*?<\/details>/g)].map((m) => m[0]);
-  assert.equal(clicks.length, 1, "#agents should hold one click");
-  const click = clicks[0];
-  // 9 Nov: the two lines under the drawing moved inside the click, before its columns (two readers found them repeating
-  // step 5 and the AI agents row); nothing sits between the drawing and the click.
-  assert.ok(sec.indexOf(AGENTS.lines[0]) > sec.indexOf("<details"), "the agents lines are back under the drawing");
-  assert.ok(sec.indexOf("<svg") >= 0 && sec.indexOf("<svg") < sec.indexOf("<details"), "the click is above the agents drawing");
+  // 2 Jan 2027: the click under the replies workflow, which holds the agents drawing, then the two lines, then the columns.
+  const box = click(S.id);
+  assert.ok(flow("built-replies").includes(box), "the click is not under the replies workflow");
   assert.equal(VISUAL.clicks[S.id], "What runs on its own, and what waits for a person");
   const lines = AGENTS.lines.map((l) => `<p class="body">${l}</p>`).join("");
-  assert.ok(
-    decode(click).startsWith(
-      `<details class="more" id="${S.id}"><summary><span class="more-line more-label">${VISUAL.clicks[S.id]}</span><span class="more-hint" aria-hidden="true"></span></summary>${lines}<div class="split"><div class="split-top"><button type="button" class="replay">${S.replay}</button></div><div class="split-cols">`,
-    ),
-    "the click is not styled like the page's other clicks, its lines aren't first, or its figure doesn't open it",
-  );
+  assert.ok(decode(box).includes(`${lines}<div class="split"><div class="split-top"><button type="button" class="replay">${S.replay}</button></div><div class="split-cols">`), "the two lines don't open the figure");
+  assert.ok(box.indexOf("<svg") < box.indexOf('<p class="body">'), "the agents drawing does not come first");
   // The columns: the drawing's lane name for the person; every line in the server HTML, in order.
-  assert.deepEqual([...click.matchAll(/<h3 class="split-head[^"]*">([^<]*)<\/h3>/g)].map((m) => decode(m[1])), ["agents and bots", "a person"]);
-  assert.match(click, /<h3 class="split-head split-head-person">a person<\/h3>/, "the person's head is not the one red");
+  assert.deepEqual([...box.matchAll(/<h3 class="split-head[^"]*">([^<]*)<\/h3>/g)].map((m) => decode(m[1])), ["agents and bots", "a person"]);
+  assert.match(box, /<h3 class="split-head split-head-person">a person<\/h3>/, "the person's head is not the one red");
   assert.equal(S.heads.person, AGENTS.lanes.person);
-  const list = (cls) => click.match(new RegExp(`<ul class="${cls}" role="list">([\\s\\S]*?)</ul>`))?.[1] ?? "";
+  const list = (cls) => box.match(new RegExp(`<ul class="${cls}" role="list">([\\s\\S]*?)</ul>`))?.[1] ?? "";
   assert.deepEqual([...list("split-bots").matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((m) => squash(plain(m[1]))), S.bots);
   const calls = [...list("split-calls").matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((m) => [...m[1].matchAll(/<p class="split-(?:call|why)">([\s\S]*?)<\/p>/g)].map((p) => squash(plain(p[1]))));
   assert.deepEqual(calls, S.person.map((c) => [c.call, ...(c.why ? [c.why] : [])]));
-  assert.equal(squash(plain(click.match(/<p class="split-cap">([\s\S]*?)<\/p>/)?.[1] ?? "")), S.note);
+  assert.equal(squash(plain(box.match(/<p class="split-cap">([\s\S]*?)<\/p>/)?.[1] ?? "")), S.note);
   // The copy prints it under the agents drawing, its two lines first, before The inbox fleet (9 Nov).
-  const mdAt = [`## ${VISUAL.kickers.agents}\n`, `### ${VISUAL.clicks[S.id]}\n`, `${AGENTS.lines[0]}\n`, `#### ${S.heads.bots}\n`, `#### ${S.heads.person}\n`, `## ${VISUAL.kickers.fleet}\n`].map((s) => md().indexOf(s));
+  const mdAt = [`### 4. ${WORKFLOWS[3].head}\n`, `#### ${VISUAL.clicks[S.id]}\n`, `${AGENTS.lines[0]}\n`, `##### ${S.heads.bots}\n`, `##### ${S.heads.person}\n`, `### 5. ${WORKFLOWS[4].head}\n`].map((s) => md().indexOf(s));
   assert.ok(mdAt.every((i) => i >= 0) && inOrder(mdAt), `the copy is not in page order: ${mdAt}`);
 
   // Left: every line is already on this page, in its words, in the order things ran (review, 3 Nov: the free check
@@ -1009,7 +1008,7 @@ test("what runs on its own (3 Nov): its own click under the agents drawing, the 
   assert.ok(AGENTS.lines[0].startsWith(`Since 16 Oct ${agentsLine.replace(" since 16 Oct", "")}`), "the agents line is not the section's");
   assert.match(INBOX.stages.find((s) => s.name === "score")?.detail ?? "", /scores it 0 to 100/);
   assert.equal(INBOX.caption, "About 350 sending inboxes tracked, as of 2 Nov.");
-  assert.equal(inboxLine, "our inbox bot scores every sending inbox 0 to 100; about 350 are tracked, as of 2 Nov");
+  assert.equal(inboxLine, "our inbox bot scores every inbox it can read 0 to 100; about 350 are tracked, as of 2 Nov");
   // 72 of 91 is the 2 Jan count, so "as of", never "since".
   assert.match(skill("skill-n8n"), /^Error alerts cover 72 of our 91 live workflows, as of 2 January;/);
   assert.equal(alertsLine, "error alerts on 72 of our 91 live n8n workflows, as of 2 Jan");
@@ -1040,15 +1039,15 @@ test("what runs on its own (3 Nov): its own click under the agents drawing, the 
 
   // Retired: the mockup's heading (he said not to brag) and its made-up feed lines; no "daily" here (the follow-up agents'
   // runs failed on 1 and 2 Nov), no "every list" (ticked rows skip the gates), no "since 14 Oct" for a count of that day.
-  for (const s of [squash(plain(click)), unmark(md())]) {
+  for (const s of [squash(plain(box)), unmark(md())]) {
     assert.doesNotMatch(s, /do the volume|I set the bar and decide|company 1,2\d\d|\b(?:87|41|92)\/100\b|a reseller|Mimecast · skipped|waits for a person's yes|reads the thread first/i);
   }
-  assert.doesNotMatch(squash(plain(click)), /\bdaily\b|\bevery list\b|since 14 Oct|before anything uses it|becomes a check/i);
+  assert.doesNotMatch(squash(plain(box)), /\bdaily\b|\bevery list\b|since 14 Oct|before anything uses it|becomes a check/i);
 
   for (const b of [VISUAL.clicks[S.id], ...S.bots, ...S.person.flatMap((c) => [c.call, c.why ?? ""]), S.note]) assert.ok(words(b) <= 30, `over 30 words: ${b}`);
   // The left lines first, then each call in turn, about 4 seconds (3 Nov, two of four readers: at 7.5 the calls sat
   // dimmed so long they looked switched off).
-  const d = delays(click);
+  const d = delays(box);
   assert.equal(d.length, S.bots.length + S.person.length);
   assert.ok(inOrder(d), `delays out of order: ${d}`);
   assert.ok(Math.max(...d) >= 3 && Math.max(...d) <= 4.5, `the last call lights at ${Math.max(...d)} s`);
@@ -1096,7 +1095,7 @@ test("the two figures (3 Nov) play once in view and hold their last frame; no Ja
   // One rule with the free check's since 3 Nov late (components/sketches/whole.tsx): an inline-block, so text-wrap:
   // balance weighs the word as one box.
   assert.match(styles, /\.fc \.nw,\.split \.nw\{(?=[^}]*display:inline-block)(?=[^}]*white-space:nowrap)[^}]*\}/);
-  assert.match(section("agents"), /<span class="nw">do-not-contact<\/span>/);
+  assert.match(click("on-its-own"), /<span class="nw">do-not-contact<\/span>/);
   // Phones: one column; the free check's two columns and the split's only from 640px.
   assert.doesNotMatch(outsideMedia640(styles), /\.split-cols\{[^}]*grid-template-columns/, "the split's two columns apply on phones");
   assert.match(styles, /\.split-cols\{[^}]*grid-template-columns:minmax\(0,1\.15fr\) ?minmax\(0,1fr\)/, "no two columns from 640px");
