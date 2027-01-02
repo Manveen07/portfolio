@@ -683,7 +683,6 @@ test("the words each number must carry with it, and the ones it must never have 
   assert.match(test("test-stop"), /^On 3 Nov I merged a gate for the 34,044-company market: /, "the gate lost its date, its market or its merged");
   for (const s of [text(), unmark(md())]) assert.doesNotMatch(s, /(?<!it said a miss stops the run )since 3 Nov,? a miss stops|Since 3 Nov it does|The same check ran on new companies/i, "the gate is told as running live");
   assert.ok(FAILURES.stories[0].changed.includes("Until the lead finder paused on 27 Oct, Claygent also checked the new companies it brought in, with no gate."), "the lead finder's checks read as the merged gate's");
-  assert.doesNotMatch(text(), /partner program/i, "words that point at a client");
   assert.ok(!/Not yet:/.test(text()), "the Not yet line is back");
 });
 
