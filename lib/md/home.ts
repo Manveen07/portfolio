@@ -10,7 +10,7 @@ import { abs, mdHref, SITE } from "@/lib/site";
 import { para, list, link, image, pen } from "@/lib/md/format";
 import { PROOF, HOME_CARDS, HOME_BAND, HOME_OWN_BAND, HOME_OWN_CARDS, type ProofCard } from "@/data/proof";
 import { proofMarkdown } from "@/lib/md/proof";
-import { freeCheck } from "@/lib/md/how";
+import { freeCheck, tileMarkdown } from "@/lib/md/how";
 
 // The week and the pilot's drawings left with the pilot (round 3, 2 Nov): lib/md/working.ts. Tender Radar's section and
 // its drawing left the home page in round 6 (2 Nov; components/Proof.tsx says why).
@@ -80,7 +80,8 @@ export function homeMarkdown(): string {
 
     // 10 Nov: the first rows of What I've built, as on the page.
     `## ${VISUAL.kickers.skills}`,
-    list(HOME_BUILT.rows.map((s) => `**${s.title}**: ${s.line}${s.note ? ` ${s.note}` : ""}`)),
+    list(HOME_BUILT.rows.map(tileMarkdown)),
+    para(`${HOME_BUILT.also.label} ${HOME_BUILT.also.links.map((l) => link(l.label, mdHref(l.href))).join(" ")}`),
     para(link(HOME_BUILT.link.label, mdHref(HOME_BUILT.link.href))),
 
     `## ${HOME_BAND.kicker}`,

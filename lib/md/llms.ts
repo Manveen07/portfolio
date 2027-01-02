@@ -12,7 +12,7 @@ import { resumeMarkdown } from "@/lib/md/resume";
 import { postMarkdown } from "@/lib/md/posts";
 import { howMarkdown } from "@/lib/md/how";
 import { workingMarkdown } from "@/lib/md/working";
-import { TESTS_SHOWN, moreLabel, TESTING, HOW, HELD, LIVE, CONTACT, VISUAL, SPLIT, NERD, INBOX, FREE_CHECK, logSummary, shortDate } from "@/data/how";
+import { FINE, SKILL_GROUPS, TESTS_SHOWN, moreLabel, TESTING, HOW, HELD, LIVE, CONTACT, VISUAL, SPLIT, NERD, INBOX, FREE_CHECK, logSummary, shortDate } from "@/data/how";
 import { HOME_OWN_BAND, PROOF } from "@/data/proof";
 
 const lc = (s: string) => `${s.charAt(0).toLowerCase()}${s.slice(1)}`;
@@ -51,7 +51,7 @@ function workLine(w: WorkItem): string {
   // reference line under the card: an agent working from this file alone saw only the counts.
   const points = w.points?.length ? ` ${w.points.join(" ")}` : "";
   const reference = w.reference ? ` ${REFERENCE}` : "";
-  return `${link(w.title, home)}: ${where}. ${w.lead ?? w.detail ?? ""}${points}${numbers ? ` Numbers: ${numbers}` : ""}${reference}`;
+  return `${link(w.title, home)}: ${where}. ${[w.lead, w.detail].filter(Boolean).join(" ")}${points}${numbers ? ` Numbers: ${numbers}` : ""}${reference}`;
 }
 
 /** /how-i-build's line: the h1, then its sections in page order, read off its markdown copy so a new section shows up
@@ -61,7 +61,8 @@ function howLine(): string {
   const K = VISUAL.kickers;
   const clicks: Record<string, string[]> = {
     [K.agents]: [VISUAL.clicks[SPLIT.id]],
-    [K.skills]: [NERD.summary],
+    // 2 Jan 2027: each tile's own click is named once, not twenty times.
+    [K.skills]: [`${FINE} on each tile`, ...SKILL_GROUPS.filter((g) => g.folded).map((g) => moreLabel(g.rows)), NERD.summary],
     // 9 Nov, late: How I test's own click.
     [K.testing]: [moreLabel(TESTING.slice(TESTS_SHOWN)), VISUAL.clicks["how-i-test"]],
     [K.habits]: [VISUAL.clicks.identity],

@@ -218,7 +218,7 @@ export const NOW_LINE = "B.Tech Computer Science, MSIT Delhi, 2026.";
 export type WorkItem = {
   title: string;
   where: string;
-  /** Optional since round 4 (2 Nov): Caprae's detail line says what the system does, so it has no lead. */
+  /** Optional since round 4 (2 Nov). */
   lead?: string;
   /** Optional: leadlens has none; its story is the caught-my-own-test proof card (1 Nov). */
   detail?: string;
@@ -279,7 +279,7 @@ export const JOBS: WorkItem[] = [
       // 22 of the 365 are his pull-request merges, so the line says "are mine", never "I wrote" (the truth review, 3 Nov).
       // 18 words; /how-i-build's The inbox fleet tells the rest.
       "Our inbox bot gives every inbox it can read a daily health score, and a person approves the orders.",
-      "I built the tool that turns a client's sequence into a ready campaign.",
+      "I built the tool that turned client sequences into draft campaigns, about 50 of them from May to September.",
       "My weekday scan of 10 Slack communities and Reddit has passed about 230 posts to sales since September.",
     ],
     // Round 3 (2 Nov): the "0 contradicted claims in 300 drafted emails, scored by an AI judge with no human check" tile
@@ -316,7 +316,9 @@ export const JOBS: WorkItem[] = [
     // team spent about ten hours a week reading resumes by hand." is cut: its number has the same unsettled, self-reported
     // source as the tiles. Ranking against the role, the shortlist and the scheduling are the resume's and his drafts'
     // (claims row 30).
-    detail: "I built a screener that ranks each incoming resume against the role and books calls with the shortlist.",
+    // 2 Jan 2027: the number is back on his word ("i did it") and his yes to this line; the resume says the same.
+    lead: "I built a screener that ranks each incoming resume against the role and books calls with the shortlist.",
+    detail: "I led a team of 3, and it cut resume screening from 10 to 3 hours a week.",
     metrics: [],
     stack: ["python", "embeddings", "slack"],
   },

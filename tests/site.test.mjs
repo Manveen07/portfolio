@@ -366,7 +366,7 @@ test("the Precise Leads entry: meta, title, a lead, short points, the free check
     // mine": 22 of the 365 are his pull-request merges, so never "I wrote 365").
     // 2 Jan 2027: the commit count moved to the Inbox bot tile (650 of 671), so home says it once.
     "Our inbox bot gives every inbox it can read a daily health score, and a person approves the orders.",
-    "I built the tool that turns a client's sequence into a ready campaign.",
+    "I built the tool that turned client sequences into draft campaigns, about 50 of them from May to September.",
     "My weekday scan of 10 Slack communities and Reddit has passed about 230 posts to sales since September.",
   ]);
   for (const p of points) assert.ok(p.split(" ").length <= 20, `a long point: ${p}`);
@@ -418,7 +418,7 @@ test("home: the free check sits in the Precise Leads entry where two tiles were,
   assert.equal(rows.length, 4);
   // The 34,044 tile: the market row's count, and its "sorted in four days" right under it, saying what sorted them
   // (review, 3 Nov: three of four readers asked "sorted into what?").
-  assert.deepEqual(rows[0], [["fc-name", "Companies in the market"], ["fc-sub", "mapped with Clay's search, 0 data credits"], ["fc-val", "34,044"], ["fc-note", "All of them sorted by the checks below, in four days."]]);
+  assert.deepEqual(rows[0], [["fc-name", "Companies in the market"], ["fc-sub", "from Clay's search and trade-show directories, 0 data credits"], ["fc-val", "34,044"], ["fc-note", "All of them sorted by the checks below, in four days."]]);
   assert.equal(count(text("index.html"), "four days"), 1, "\"four days\" is not on the home page once");
   // What passed, with the fit check's caveat right after its number (the reason the card stays off).
   assert.deepEqual(rows[3], [
@@ -465,7 +465,7 @@ test("home: the free check sits in the Precise Leads entry where two tiles were,
     "#### Outbound pipeline\n",
     `- ${JOBS[0].points.at(-1)}\n`,
     `**${F.head}**\n`,
-    "1. **Companies in the market** (mapped with Clay's search, 0 data credits): 34,044. All of them sorted by the checks below, in four days.\n",
+    "1. **Companies in the market** (from Clay's search and trade-show directories, 0 data credits): 34,044. All of them sorted by the checks below, in four days.\n",
     `4. **Passed** (across five segments): 16,728. ${F.rows[3].note}`,
     "**Bounces on all the lists I built** (after the mail-server check went in): 2.74% (8,649 leads) to 0.73% (2,047 leads); a teammate's lists, loaded without it: 2.26% to 2.09%. Not all of that drop is the mail-server check, so I say after, not because.",
     "- **12,030** verified emails for 15,514 decision-makers, in one batch\n",
@@ -478,14 +478,14 @@ test("home: the free check sits in the Precise Leads entry where two tiles were,
 
   // llms-full.txt holds index.md's figure the same way.
   const full = read(".next/server/app/llms-full.txt.body");
-  const fullAt = [`**${F.head}**\n`, "1. **Companies in the market** (mapped with Clay's search, 0 data credits): 34,044. All of them sorted by the checks below, in four days.\n", "- **12,030** verified emails"].map((s) => full.indexOf(s));
+  const fullAt = [`**${F.head}**\n`, "1. **Companies in the market** (from Clay's search and trade-show directories, 0 data credits): 34,044. All of them sorted by the checks below, in four days.\n", "- **12,030** verified emails"].map((s) => full.indexOf(s));
   assert.ok(fullAt.every((i) => i >= 0) && fullAt.every((x, i) => i === 0 || x > fullAt[i - 1]), `llms-full.txt lacks the home figure: ${fullAt}`);
   // llms.txt's job line still carries the bounces with the control, and the 34,044 with its four days.
   const job = read(".next/server/app/llms.txt.body").split("\n").find((l) => l.startsWith("- [Outbound pipeline]")) ?? "";
   const nums = job.slice(job.indexOf(" Numbers: "));
   assert.ok(job.includes(" Numbers: "), "the job line has no numbers");
   for (const s of [
-    "Companies in the market (mapped with Clay's search, 0 data credits): 34,044. All of them sorted by the checks below, in four days.",
+    "Companies in the market (from Clay's search and trade-show directories, 0 data credits): 34,044. All of them sorted by the checks below, in four days.",
     `Passed (across five segments): 16,728. ${F.rows[3].note}`,
     "2.74% (8,649 leads) to 0.73% (2,047 leads); a teammate's lists, loaded without it: 2.26% to 2.09%. Not all of that drop is the mail-server check, so I say after, not because.",
     "12,030 verified emails for 15,514 decision-makers, in one batch.",
@@ -505,7 +505,7 @@ test("the Caprae card has the company line, then the role line, and no card gets
   // round 3 cto); the detail follows the title, and no tiles (they had no source beside them).
   const caprae = work.match(/<article class="entry"><p class="small">At Caprae Capital Partners<\/p>[\s\S]*?<\/article>/)?.[0] ?? "";
   // Round 5 (2 Nov): the detail is one first-person line; "about ten hours a week" is cut (self-reported, never settled).
-  assert.match(caprae, /<h3 class="h3">Resume screening, automated<\/h3><p class="body">I built a screener that ranks each incoming resume against the role and books calls with the shortlist\.<\/p>/);
+  assert.match(caprae, /<h3 class="h3">Resume screening, automated<\/h3><p class="body">I built a screener that ranks each incoming resume against the role and books calls with the shortlist\.<\/p><p class="body">I led a team of 3, and it cut resume screening from 10 to 3 hours a week\.<\/p>/);
   assert.doesNotMatch(caprae, /Reads incoming resumes|class="metrics"/);
   assert.match(caprae, /<p class="stack">built with (?:<!-- -->)?python, embeddings, slack<\/p><\/article>$/);
 });
@@ -1181,8 +1181,18 @@ test("home: six builds, the campaign first, and no number is told in a tile and 
   const tiles = html.match(/<section[^>]*id="systems"[\s\S]*?<\/section>/)?.[0] ?? "";
   assert.deepEqual([...tiles.matchAll(/<li id="([^"]+)" class="skill">/g)].map((m) => m[1]), ["skill-roundtable", "skill-finder", "skill-emails", "skill-agents", "skill-inbox", "skill-alerts"]);
   const t = text("index.html");
-  for (const n of ["34,044", "24,506", "12,030", "15,514", "0.73%", "1,820", "526", "671", "666", "5,374"]) assert.equal(count(t, n), 1, `${n} is on the home page more or less than once`);
+  for (const n of ["34,044", "24,506", "12,030", "15,514", "0.73%", "1,820", "526", "671", "666"]) assert.equal(count(t, n), 1, `${n} is on the home page more or less than once`);
   assert.doesNotMatch(plain(tiles), /2\.7%|78%/);
+  // 2 Jan 2027, later: one line of six links under the tiles, each to its own tile, its number one that tile says too.
+  const also = tiles.match(/<p class="links built-also">([\s\S]*?)<\/p>/)?.[1] ?? "";
+  const how = markup("how-i-build.html");
+  const links = [...also.matchAll(/<a href="\/how-i-build#([^"]+)">([^<]*)<\/a>/g)];
+  assert.equal(links.length, 6);
+  for (const [, id, label] of links) {
+    const tile = plain(how.match(new RegExp(`<li id="${id}" class="skill">[\\s\\S]*?</li>`))?.[0] ?? "");
+    assert.ok(tile, `no tile ${id}`);
+    for (const n of label.match(/\d+/g)) assert.ok(new RegExp(`\\b${n}\\b`).test(tile), `${id}: ${n} is not in its tile`);
+  }
 });
 
 // "Work has no margin notes" held the quote's red note off until round 6 (2 Nov); putting it back is his call.

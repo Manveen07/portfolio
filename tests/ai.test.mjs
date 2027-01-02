@@ -575,7 +575,9 @@ test("llms.txt's /how-i-build line names its sections in page order, read off th
   // corrections log is named by its own summary.
   const summaries = [...app("how-i-build.html").matchAll(/<summary[^>]*>([\s\S]*?)<\/summary>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").replace(/&#x27;/g, "'").trim());
   assert.ok(summaries.length >= 8, `only ${summaries.length} clicks found`);
-  for (const s of summaries) assert.ok(line.toLowerCase().includes(s.toLowerCase()), `the llms.txt line misses the click "${s}"`);
+  // 2 Jan 2027: the tiles' own clicks are named once, together ("details on each tile").
+  assert.ok(line.toLowerCase().includes("details on each tile"), "the line misses the tiles' clicks");
+  for (const s of summaries.filter((s) => !/^Details: /.test(s))) assert.ok(line.toLowerCase().includes(s.toLowerCase()), `the llms.txt line misses the click "${s}"`);
   for (const click of ["on-its-own", "held-list", "identity", "claygent", "bounces"].map((k) => VISUAL.clicks[k])) assert.ok(line.toLowerCase().includes(click.toLowerCase()), `the line misses the click ${click}`);
   // Second in the list, after the home page: it is the page for hiring managers.
   assert.match(part(txt, "Pages"), /^- \[Home page\][^\n]*\n- \[How I build GTM systems\]/);

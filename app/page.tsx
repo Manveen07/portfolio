@@ -28,6 +28,15 @@ export default function Home() {
       <section id={HOME_BUILT.id} className="wrap sec">
         <h2 className="kicker">{VISUAL.kickers.skills}</h2>
         <SkillRows rows={HOME_BUILT.rows} />
+        {/* 2 Jan 2027: six more tools, a name and a number each, linked to their tiles on /how-i-build. */}
+        <p className="links built-also">
+          <span>{HOME_BUILT.also.label}</span>{" "}
+          {HOME_BUILT.also.links.map((l) => (
+            <span key={l.href}>
+              <Link href={l.href}>{l.label}</Link>{" "}
+            </span>
+          ))}
+        </p>
         <p className="links built-more">
           <Link href={HOME_BUILT.link.href}>{HOME_BUILT.link.label}</Link>
         </p>

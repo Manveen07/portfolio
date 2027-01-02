@@ -151,7 +151,7 @@ export const PROOF = {
     limit: "The reviewer is an AI, so I treat this as a second opinion.",
     links: [{ href: "/writing/an-inbound-crm-on-hubspot-and-n8n", label: "How the whole thing works →" }],
     compact: { check: 1, result: 3 },
-    line: "I built an inbound CRM on HubSpot and n8n: each enquiry gets one team and a written reason. Tested on made-up leads only; 206 automated tests pass.",
+    line: "My inbound CRM on HubSpot and n8n takes forms and cold-email replies; each gets one team and a written reason. Tested on made-up leads only; 206 automated tests pass.",
     open: [{ href: "https://github.com/Manveen07/hubspot-n8n-inbound-crm", label: "The code on GitHub ↗" }],
   },
   // His own project (drawing-proof), labels his (confirmed 1 Nov). Source: its EVAL.md lines 3, 14 to 19 and 91 to
