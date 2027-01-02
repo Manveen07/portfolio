@@ -422,14 +422,17 @@ export const SKILLS: Skill[] = [
 ];
 const tile = (id: string) => SKILLS.find((s) => s.id === id)!;
 
-/** The two campaigns that open /how-i-build, above the workflows: the same facts as the tiles, in fewer words (the page's cap). */
+/** The two campaigns and the research job that open /how-i-build, above the workflows: the same facts as the tiles, in fewer words (the page's cap). */
 // The event, its city and its guests stay unnamed. 45 is his count ("keep 45"). Never that the invites brought all 90.
+// The research job (2 Jan 2027, his yes to these words): recounted from the raw rows that day. The client is never named or
+// hinted at, and the missing sales result stays in its click.
 export const CAMPAIGNS: SkillGroup = {
   id: "built-campaigns",
-  head: "Two campaigns",
+  head: "Two campaigns and one research job",
   rows: [
     { id: "skill-roundtable", title: "B2B roundtable", line: "I built the list and ran the email campaign: 41 positive replies from 1,820 emails; 13 people came, 12 of them from companies that had replied with interest.", note: "That's more than seven times the rate per person of our other roundtable invites over the same six weeks, with a different list and topic." },
     { id: "skill-event", title: "Meetup invites", line: "The agency's own. I built the invites and the reply tracker.", fine: "90 people registered and 45 came. The invites went out by email and LinkedIn, with an n8n tracker for the replies. 46 of the 90 trace back to our outreach, and 17 of those are colleagues of people we invited. The 45 is my own count." },
+    { id: "skill-research", title: "Account research for one client", line: "I checked 22,000+ CRM contacts to see who still works there, then found 9,500+ more people at the same target accounts.", note: "Accounts with 10 or more relevant people went from 107 to 148.", fine: "One client's list of about 800 target accounts, December. Nothing was written to the CRM; every change was left as a list for a person to approve. Some profiles came from saved data, so not every check was same-day. There's no sales result on record yet." },
   ],
 };
 
@@ -1009,6 +1012,7 @@ export const VISUAL = {
 export const FIGS: Record<string, string> = {
   "skill-roundtable": "41 positive replies from 1,820 emails",
   "skill-event": "90 registered, 45 came",
+  "skill-research": "9,500+ people the CRM was missing",
   "skill-finder": "11,000 companies qualified in December",
   "skill-emails": "Verified emails for 17,000+ people",
   "skill-inbox": "571 inbox problems flagged",

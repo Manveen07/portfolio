@@ -27,7 +27,7 @@ export function Fine({ title, fine }: { title: string; fine: string }) {
 export default function SkillRows({ rows, ledger = false, level = 3, open = false }: { rows: Skill[]; ledger?: boolean; level?: 3 | 4; open?: boolean }) {
   const Title = level === 4 ? "h4" : "h3";
   return (
-    <ul className={ledger ? "skills ledger" : rows.length % 3 === 0 ? "skills" : rows.length === 2 ? "skills pair" : "skills lead"}>
+    <ul className={ledger ? "skills ledger" : rows.length === 3 ? "skills three" : rows.length % 3 === 0 ? "skills" : rows.length === 2 ? "skills pair" : "skills lead"}>
       {rows.map((s) => (
         <li key={s.id} id={s.id} className="skill">
           {/* 10 Nov: the figure is drawn above the title from this attribute (globals.css), so the row's own words stay

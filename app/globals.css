@@ -596,6 +596,10 @@ h1 { font-size: clamp(34px, 5.2vw, 62px); line-height: 1.05; font-weight: 800; m
 @media (min-width: 560px) {
   .skills.lead > .skill:first-child { grid-column: span 2; }
 }
+/* Three tiles: two and a full row between 560px and 900px, so no half row stands empty; one row of three above. */
+@media (min-width: 560px) and (max-width: 899.98px) {
+  .skills.three > .skill:last-child { grid-column: span 2; }
+}
 @media (min-width: 900px) {
   .skills.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .skills.lead > .skill:first-child .skill-title::before { font-size: 28px; }
