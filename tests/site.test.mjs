@@ -366,7 +366,7 @@ test("the Precise Leads entry: meta, title, a lead, short points, the free check
     // mine": 22 of the 365 are his pull-request merges, so never "I wrote 365").
     // 2 Jan 2027: the commit count moved to the Inbox bot tile (650 of 671), so home says it once.
     "Our inbox bot gives every inbox it can read a daily health score, and a person approves the orders.",
-    "I built the tool that turns a client's sequence into a ready campaign.",
+    "I built the tool that turned client sequences into draft campaigns, about 50 of them from May to September.",
     "My weekday scan of 10 Slack communities and Reddit has passed about 230 posts to sales since September.",
   ]);
   for (const p of points) assert.ok(p.split(" ").length <= 20, `a long point: ${p}`);
@@ -1181,8 +1181,18 @@ test("home: six builds, the campaign first, and no number is told in a tile and 
   const tiles = html.match(/<section[^>]*id="systems"[\s\S]*?<\/section>/)?.[0] ?? "";
   assert.deepEqual([...tiles.matchAll(/<li id="([^"]+)" class="skill">/g)].map((m) => m[1]), ["skill-roundtable", "skill-finder", "skill-emails", "skill-agents", "skill-inbox", "skill-alerts"]);
   const t = text("index.html");
-  for (const n of ["34,044", "24,506", "12,030", "15,514", "0.73%", "1,820", "526", "671", "666", "5,374"]) assert.equal(count(t, n), 1, `${n} is on the home page more or less than once`);
+  for (const n of ["34,044", "24,506", "12,030", "15,514", "0.73%", "1,820", "526", "671", "666"]) assert.equal(count(t, n), 1, `${n} is on the home page more or less than once`);
   assert.doesNotMatch(plain(tiles), /2\.7%|78%/);
+  // 2 Jan 2027, later: one line of six links under the tiles, each to its own tile, its number one that tile says too.
+  const also = tiles.match(/<p class="links built-also">([\s\S]*?)<\/p>/)?.[1] ?? "";
+  const how = markup("how-i-build.html");
+  const links = [...also.matchAll(/<a href="\/how-i-build#([^"]+)">([^<]*)<\/a>/g)];
+  assert.equal(links.length, 6);
+  for (const [, id, label] of links) {
+    const tile = plain(how.match(new RegExp(`<li id="${id}" class="skill">[\\s\\S]*?</li>`))?.[0] ?? "");
+    assert.ok(tile, `no tile ${id}`);
+    for (const n of label.match(/\d+/g)) assert.ok(new RegExp(`\\b${n}\\b`).test(tile), `${id}: ${n} is not in its tile`);
+  }
 });
 
 // "Work has no margin notes" held the quote's red note off until round 6 (2 Nov); putting it back is his call.

@@ -372,8 +372,19 @@ export type Skill = {
   title: string;
   /** One plain sentence of what he did, with its number. An inline [text](url) link sits at its end. */
   line: string;
-  /** 2 Jan 2027: a second short block under the line, for the comparison or the limit that belongs to its number. */
+  /** 2 Jan 2027: a second short block under the line, for the comparison that belongs to its number. */
   note?: string;
+  /** 2 Jan 2027, later: how the number was counted and what it can't show, behind the tile's own "Details" click. */
+  fine?: string;
+};
+
+/** A few tiles under one short heading: the job they do. */
+export type SkillGroup = {
+  id: string;
+  head: string;
+  rows: Skill[];
+  /** The whole group sits behind one click named for its tiles (the page's word cap), each limit right under its tile. */
+  folded?: true;
 };
 
 // 9 Nov, late (his ask: "i want this page to act as my portfolio show my edge with ai in gtm space we should not
@@ -388,73 +399,99 @@ export type Skill = {
 // 10 Nov (three blind readers, his ask: "have some blid reader act as a recuiter and fix all gaps"): the order a
 // recruiter reads for: the plain results first (bounces, emails found, the market, the Clay workflows), then the AI rows,
 // whose figures now say what happened in words. All three readers stopped at "43 of 50, then 47" as the first tile.
-export const SKILLS: Skill[] = [
-  // 2 Jan 2027 (his yes to the recount): the six builds home shows come first.
-  // 2 Jan 2027 (his yes): one campaign, its own list and topic; the client is never named or hinted at. The
-  // comparison is per person, against the agency's other 22 roundtable campaigns over the same six weeks (7.7 times).
-  { id: "skill-roundtable", title: "A campaign that worked", line: "For one B2B roundtable I built the list and ran the email campaign: 41 positive replies from 1,820 emails; 13 people came, 12 from companies that had replied with interest.", note: "That's more than seven times the rate per person of our other roundtable invites over the same six weeks, with a different list and topic." },
-  // NERD.clay[0] (SOURCES.md row 9: 31 loops across 3 accounts), past tense: the searches paused on 27 Oct.
-  // Jury (9 Nov, late, hiring manager): "3 accounts" read as 3 target accounts, and "until 27 Oct" as broken; NERD.clay[0]
-  // says why it stopped ("paused to save search quota").
-  // 31 Dec 2026: his line, word for word (resume and NERD.clay say the same). 1-29 Dec: 41,204 found, 11,037 qualified,
-  // 1,014 verified emails; a company counts once per client and imported old lists are left out (his private sourcing
-  // answers, section 1). The 18 Dec totals came from a report that wasn't deduplicated: see the corrections log. No
-  // "daily": it runs on his PC and missed days. How it works, the signals lane and the history sit in NERD.clay.
-  // 2 Jan 2027, the note: AI labels, one client; no person has marked a sample yet.
-  { id: "skill-finder", title: "Lead finder", line: "My lead finder searches for companies that fit each of my agency's clients. From 1 to 29 December it found 41,000+ companies, qualified 11,000 and turned up 1,000+ verified work emails.", note: "On 617 rows for one client it passed 121 companies: a separate AI agreed with 114, was unsure about 7, called none wrong. It missed about half the good ones." },
-  // SOURCES.md rows 17 and 18: one batch, never a rate; "multi-provider", never "cheapest first".
-  // 2 Jan 2027: 17,164 of 22,491 looked up. The 12,030 batch stays in NERD.clay and on home's tile.
-  { id: "skill-emails", title: "Finding and checking emails", line: "From October to December I found verified emails for 17,000+ people: 76% of those looked up, after a free mail-server check had already taken some out.", note: "On one client's lists loaded after I screened out high-bounce mail servers, 0.9% bounced (47 of 5,374 leads, to 11 December)." },
-  // SOURCES.md row 33 and the follow-up step (line 13: "daily 09:00 IST since 16 Oct"; the 16 Oct run has drafts).
-  // Never "every morning". Review (2 Nov, truth): the approval is a gate ("approves each draft before it sends"), not a
-  // claim that a person has approved every draft: the run logs list cards waiting unapproved since 23 Oct.
-  // Jury (9 Nov, late, founder): who the follow-ups are for (SOURCES.md row 34, "leads who replied with interest").
-  // 2 Jan 2027: was "AI follow-up agents". Median 1.5 min, 42 of the 77 inside two minutes.
-  { id: "skill-agents", title: "Reply system", line: "When a lead replies with interest, an AI draft goes to Slack: 77 of 85 since 24 November, more than half of those within two minutes.", note: "It has written 526 drafts for 127 people since 16 October. A person approves them; the one exception is confirming a call time we offered and they accepted." },
-  // Proof bank 9 and the fleet section below: "365 of the bot's 386 commits are mine" (so "most", with the teammate
-  // credit beside it), "scores it 0 to 100", "a person decides what we buy". Jury (9 Nov, late, truth): never "scores
-  // about 350": on 2 Nov it scored one client's 72 while about 281 dropped out (the plan lapse); 350 is the tracked count,
-  // in the fleet caption. 28 words.
-  // 2 Jan 2027: 650 of 671 counts his merges, so "are mine"; nothing shows what brought the 50 back.
-  { id: "skill-inbox", title: "Inbox bot", line: "650 of our inbox bot's 671 commits are mine (a teammate built its renewal tracker): it scores our sending inboxes 0 to 100, and a person decides what we buy.", note: "It tracks every inbox whose warm-up score falls below 90: of 85 since mid November, 50 are back above 90 and cleared to send. Most had slipped a few points." },
-  // 2 Jan 2027: the n8n API (91 active, 72 with an error workflow) and the second bot's own log (666 triaged).
-  { id: "skill-alerts", title: "Knowing when it breaks", line: "72 of our 91 live n8n workflows post their own failures to Slack, as of 2 January.", note: "A second bot triaged 666 alerts: it closed 206 that needed no fix, fixed 9, matched 166 to a known problem and passed 285 to me." },
-  // 10 Nov (his words, answering the blind readers' top gap, no business result on the page: "for kochi we got 60
-  // attendes"). The count is his; the build is in the day-job run folders (22 to 29 Oct: LinkedIn and email invites in
-  // five waves, the reply tracker synced by an n8n workflow). The event, its city and its guests stay unnamed, and the
-  // sentence says who attended, never that the invites caused it (the first lists were the owner's).
-  // Same day: the tracker sheet he linked has 67 people who replied (61 by email, 6 on LinkedIn) and 22 registered as of
-  // its 28 Oct export; its Attending column is empty, so the 60 is not on the page until a source shows it.
-  // Later the same day, his words: "eveent happened and 45 attended". The count is his; 22 had registered by 28 Oct.
-  { id: "skill-event", title: "Event invites", line: "For the agency's own meetup I built the LinkedIn and email invites, sent in five waves, and an n8n reply tracker: 67 people replied and 45 came to the event." },
-  // Jury (9 Nov, late, hiring manager): Checking AI output first, the line that proves the h1; the n8n alerts and the
-  // public Python repo moved to How I test (TESTING), ids kept so DM links still work.
-  // 9 Nov: back the same evening, his call: "i think they add value". Its sentence is HELD.line.
-  { id: "skill-checking", title: "Checking AI output", line: HELD.line },
-  // SOURCES.md rows 11 and 13 and the credits row (about 0.18 each). "checked 24,506", never "qualified"; never beside
-  // 17,056. Round 5 (2 Nov): 3 of 4 round 4 readers asked how a map costs 0 credits, so the row says why (SOURCES.md
-  // row 11: "70,508 rows in 382 queries, search quota only").
-  { id: "skill-clay", title: "Clay and Claygent", line: "I mapped a 34,044-company market for 0 data credits, because Clay's search spends search quota; then Claygent checked 24,506 of them at about 0.18 credits each." },
-  // SOURCES.md row 31 and his claims-checked LinkedIn line: his lists 2.74% then 0.73%, said to one decimal as the
-  // résumé does, "after", never "because" (with gateway leads out of both periods his drop is 1.31% to 0.49%). The
-  // inbox checks: the capabilities index (the DNS auth checker, the daily setup audit with its warm-up checks, the
-  // placement testing suite), his own commits from July to November.
-  { id: "skill-deliverability", title: "Deliverability", line: "After I screened out high-bounce mail servers, bounces on my lists went from 2.7% to 0.7%; I built DNS, inbox placement and warm-up checks." },
-  // SOURCES.md "CRM builds" row 4 (his 4 Nov "we built it though both of them"): from an agency client's HubSpot, the
-  // live check of 30 Oct found 13 leads at 6 excluded companies, 5 already sent the first email; the daily n8n job
-  // (06:15 IST since 30 Oct) adds new customers to the sending tool's block list, which stops uploads. 29 words.
-  // Jury (9 Nov, late, truth): the 13 were removed by hand, and the sync keeps excluded companies, not those leads, out of
-  // new uploads (Proof bank 10's short form). 30 words.
-  { id: "skill-exclusions", title: "HubSpot exclusions", line: "My first check of an agency client's HubSpot exclusions found 13 live leads, 5 already emailed, all removed; a daily n8n sync now keeps excluded companies out of new uploads." },
-  // SOURCES.md's HubSpot section (2 Nov): "a reply-event sync into HubSpot through n8n", past tense (nothing has come
-  // in since 2 Oct); never "HubSpot admin" or CRM work beyond it.
-  // Jury (9 Nov, late, hiring manager): the row a RevOps reader looks for named no fields; SOURCES.md's HubSpot section
-  // (his 7 Nov wording: "writes last reply date, campaign and lead category into contact properties"), past tense.
-  // 18 Dec 2026 (his words: "on hubspot we sync every touch"): the sync now writes every outreach touch, not only reply
-  // events, so the row is present tense again; the reply fields are said as where it started.
-  // 2 Jan 2027: "every outreach touch" was wrong (12,176 contacts carry a campaign; it is not a log of touches).
-  { id: "skill-crm", title: "HubSpot outreach sync", line: "I built an n8n sync that stamps the campaign and sending mailbox on a client's HubSpot contacts: 12,000+ so far." },
+// 2 Jan 2027, later (his ask: "make sure that ... for all the tools we are showcasing our capabilities at the fullest in our
+// website, and we are not underselling ourselves"; and, earlier, "people don't have that much intrest to read wall of
+// text"). Every tool was checked against what it can prove. The tiles are grouped by the job they do, each leads with a
+// result or what it does, the sentence under it says the rest without repeating the figure, and no tile ends on its own weakness: the limit that gives a number its meaning sits behind that
+// tile's "Details" click, never cut. The Checking AI output tile is out, because the story right below the tiles says it
+// (HELD.line stays for llms.txt and home's five steps). Numbers were recounted that day; his private table holds each source.
+export const SKILL_GROUPS: SkillGroup[] = [
+  {
+    id: "built-campaigns",
+    head: "Campaigns",
+    rows: [
+      // His yes, 2 Jan 2027: one campaign, its own list and topic; the client is never named or hinted at. The comparison is
+      // per person, against the agency's other 22 roundtable campaigns over the same six weeks (7.7 times).
+      { id: "skill-roundtable", title: "B2B roundtable", line: "For one B2B roundtable I built the list and ran the email campaign: 41 positive replies from 1,820 emails; 13 people came, 12 from companies that had replied with interest.", note: "That's more than seven times the rate per person of our other roundtable invites over the same six weeks, with a different list and topic." },
+      // The event, its city and its guests stay unnamed. 45 is his count ("eveent happened and 45 attended"; 2 Jan 2027: "keep
+      // 45"). "67 people replied" is out: see the corrections log. Never that the invites brought all 90.
+      { id: "skill-event", title: "Meetup invites", line: "For the agency's own meetup I built the invites and reply tracker.", fine: "90 people registered and 45 came. The invites went out by email and LinkedIn, with an n8n tracker for the replies. 46 of the 90 trace back to our outreach, and 17 of those are colleagues of people we invited. The 45 is my own count." },
+    ],
+  },
+  {
+    id: "built-find",
+    head: "Find the right people",
+    rows: [
+      // 31 Dec 2026: his line, word for word (resume and NERD.clay say the same). 1-29 Dec: 41,204 found, 11,037 qualified,
+      // 1,014 verified emails; a company counts once per client and imported old lists are left out. No "daily": it runs on
+      // his PC and missed days. The note: 114 agreed, 7 unsure, 0 called wrong.
+      { id: "skill-finder", title: "Lead finder", line: "My lead finder searches for companies that fit each of my agency's clients. From 1 to 29 December it found 41,000+ companies, qualified 11,000 and turned up 1,000+ verified work emails.", note: "On a 617-row test for one client, a separate AI called none of the 121 companies it passed wrong.", fine: "The separate AI agreed with 114 of the 121 and was unsure about 7. In that test my finder missed about half the good ones. No person has marked a sample yet." },
+      // SOURCES.md rows 11, 13, 17 and 18. One batch, never a rate. "checked 24,506", never "qualified".
+      { id: "skill-clay", title: "Market mapping with Clay", line: "A free mail-server check cut 28% of one market before I spent a credit.", fine: "One batch: 34,044 companies became 12,030 verified emails. Mapping cost 0 data credits, because Clay's search spends search quota; then Claygent checked 24,506 of them at about 0.18 credits each. Three of its five segments cleared my bar only after I relabelled borderline companies." },
+      // 17,164 of 22,491 looked up, 1 Oct to 2 Jan.
+      { id: "skill-emails", title: "Email finder", line: "From October to December I found verified emails for 17,000+ people: 76% of those looked up.", fine: "Several providers in order, with a cap on each. A free mail-server check had already taken some people out before the 76% was counted." },
+      // 104 lookups, 98 people, 96 found, 20 Nov to 4 Dec, on the one copy that logs its lookups.
+      { id: "skill-phone", title: "Phone finder", line: "Tick a box in the sales sheet and the person's phone number comes back.", fine: "Found for 96 of 98 people, and the number goes back to the sending tool too. Counted on the one copy that logs its lookups, 20 November to 4 December; two more copies don't." },
+      // 15 Oct to 23 Dec. The 444 has two sources; the 337 and 216 are one tally of the run reports.
+      { id: "skill-lookalike", title: "Lookalikes and referrals", line: "A good reply starts a search for companies like it. Another workflow added 79 people that replies pointed to.", fine: "From 15 October to 23 December, 101 runs found 444 companies, 337 people and 216 verified emails. 28 lookalikes and 58 referred people had been emailed by then, with no interested reply yet. The 79 include stand-ins named in away messages." },
+    ],
+  },
+  {
+    id: "built-send",
+    head: "Send safely",
+    rows: [
+      // 2 Jan 2027: 17,461 seed results on 436 inboxes, 414 of them judged pass, watch or fail. Never that the bot brought
+      // an inbox back. The teammate credit also stays in view in The inbox fleet. "are mine": 650 of 671 counts his merges.
+      { id: "skill-inbox", title: "Inbox bot", line: "Our inbox bot read 17,461 test emails and posted 571 problems; 307 have since been checked as cleared.", fine: "It judged 414 inboxes. 650 of its 671 commits are mine; a teammate built its renewal tracker, and a person decides what we buy and retire. Cleared doesn't prove the bot fixed it. Of 85 inboxes whose warm-up score fell below 90 since mid November, 50 are back above; most had slipped a few points." },
+      // Never "before they went out": some of those versions were never sent. The read-back: 90 uploads, 34 campaigns,
+      // 28 Oct to 11 Dec; no lead count, because one upload of 1,341 hit the sending tool's lead limit and none landed.
+      { id: "skill-launch", title: "Copy and launch checks", line: "Fresh AI readers check my sequences, and a script reads each loaded campaign back: 34 so far.", fine: "The readers refused 2,195 of 7,819 versions at least once. This covers campaigns I upload myself, and some of those versions were never sent. On 41 pairs of emails our AI reviewer agreed with a person 54% of the time, so a named person can overrule it. One read-back showed that none of 1,341 leads had landed: the sending tool's lead limit was used up." },
+      // 121 saved runs, 2 Oct to 9 Dec: 295 of the 426 on do-not-contact lists.
+      { id: "skill-listcheck", title: "List check", line: "Anyone on a do-not-contact list, contacted recently, or already in another campaign.", fine: "426 people stopped in 121 saved runs, 2 October to 9 December. 295 of them were on do-not-contact lists." },
+      // SOURCES.md row 31: 2.74% then 0.73%, said to one decimal, "after", never "because". The logger: 141 of 143 since
+      // 16 Oct, current clients, to 29 Dec.
+      { id: "skill-deliverability", title: "Deliverability", line: "Before and after I screened out high-bounce mail servers. 141 of the last 143 bounces were logged automatically.", fine: "Bounces on my lists went from 2.7% to 0.7%; a teammate's lists fell a little too. On one client's lists loaded after the change, 0.9% bounced (47 of 5,374 leads, to 11 December). 99.8% of bounced addresses are blocked. The 143 are current clients' bounces, 16 October to 29 December. I also built DNS, inbox placement and warm-up checks." },
+      // The 13 came from his first check on 30 Oct, before the daily job existed, and were removed by hand.
+      { id: "skill-exclusions", title: "HubSpot exclusions", line: "Found on my first check of a client's exclusions. A daily n8n sync now keeps excluded companies out.", fine: "All 13 leads came out of live campaigns; 5 had already been emailed. None of the 7,738 emails sent from 30 October to 11 December reached an excluded domain by mistake; one went there at the client's request. That covers email only, matched on the exact company domain." },
+    ],
+  },
+  {
+    id: "built-replies",
+    head: "Handle replies, know when it breaks",
+    rows: [
+      // Median 1.5 min, 42 of the 77 inside two minutes. The approval and its one exception stay in view.
+      { id: "skill-agents", title: "Reply system", line: "When a lead replies with interest, an AI draft goes to Slack: 77 of 85 since 24 November, more than half of those within two minutes.", note: "526 drafts for 127 people since 16 October. A person approves them, except when confirming a call time we offered and they accepted.", fine: "People rewrote 81 of the 120 drafts they sent from Slack." },
+      // Two facts, never one causing the other. "extended": an earlier version covered one client.
+      { id: "skill-stop", title: "Stop on reply", line: "Email or LinkedIn, whichever they answer, across 4 accounts.", note: "Since mid October, 0 of 243 people who replied got another campaign email within 30 days; before, 19 of 431 did.", fine: "I run this sync and extended it from a version that covered one client. The count is campaign emails only, and it doesn't show that the pause caused the drop. On one LinkedIn tool a person still does the stopping." },
+      // Never 64 of 75 as the sorter's accuracy: that is his own score.
+      { id: "skill-sorter", title: "Reply sorter", line: "It sorts and routes each reply. I labelled 75 real ones by hand to find its mistakes.", fine: "Switched on for the agency and 4 clients. The sorter matched my label on 41 of the 75. I was right on 18 of the 34 differences, and the fixes went in the same day." },
+      // The blind set is from 3 Nov; 260 and 1,333 of 6,000, rerun 2 Jan 2027.
+      { id: "skill-assistant", title: "Campaign assistant", line: "From a blind set of 214 people. It calls a false winner 4% of the time; a plain test does 22%.", fine: "It found all 55 yeses and marked none wrongly; another AI labelled the 214. The 4% and 22% come from 6,000 made-up campaigns with no real difference between versions. Nothing on record yet shows that one of its suggestions was used." },
+      // 2 Jan 2027: the lead category and last reply date write again since that day's fix. Not a log of touches.
+      { id: "skill-crm", title: "HubSpot outreach sync", line: "My n8n sync writes campaign, mailbox, reply category and last reply date on a client's contacts.", fine: "12,000+ contacts carry their campaign: 12,172 of the 13,212 people emailed since August. The two reply fields were broken until I fixed them on 2 January and refilled 108 contacts; older replies outside those have no date." },
+      // The n8n API (91 active, 72 with an error workflow) and the second bot's own log (666 triaged), 2 Jan 2027.
+      { id: "skill-alerts", title: "Failure alerts", line: "72 of our 91 live n8n workflows post their own failures to Slack, and a second bot sorts them.", fine: "As of 2 January the bot had sorted 381 of 666 alerts: 206 needed no fix, 9 it fixed and 166 matched a known problem. The other 285 came to me." },
+    ],
+  },
+  {
+    id: "built-also",
+    head: "Also built",
+    folded: true,
+    rows: [
+      // The public repo: 206 of 206, rerun 2 Jan 2027. Never "clients" or "real leads".
+      { id: "skill-inbound", title: "Inbound CRM demo", line: "Forms and cold-email replies land in one HubSpot, each with one owner, a deadline and a written reason.", fine: "Made-up leads only. It also flags deals that hang on one person and opens one task for each: 23 of 23 live checks passed. 24 replies were sent twice, and the second pass wrote nothing. 206 of 206 tests pass." },
+      // 38 daily reports, two sending domains: 3,887 and 3,175 sends. The store is never named.
+      { id: "skill-warmup", title: "Online store warm-up", line: "I automated an online store's email warm-up and cleared 19,000 dead profiles.", fine: "About 7,000 sends over 38 days, with no spam complaints. They went to warm-up addresses, never to customers." },
+    ],
+  },
 ];
+
+/** Every tile, in page order. */
+export const SKILLS: Skill[] = SKILL_GROUPS.flatMap((g) => g.rows);
+
+/** What a tile's click opens, for a reader who hears the label without seeing the tile. */
+export const FINE = "Details";
+export const fineLabel = (s: Skill) => `${FINE}: ${s.title}`;
 
 // ── How I test (9 Nov, late): the second section, right after What I've built ──
 // Manveen, 9 Nov: "i want it to showcase how i build and make sure it has a narative and shows my skills and make them
@@ -475,12 +512,14 @@ export const SKILLS: Skill[] = [
 export const TESTING: Skill[] = [
   // Jury (9 Nov, late, round 2): the day-job suite first, then his own tracker.
   { id: "test-suite", title: "A test suite", line: "My day-job pipeline's test suite passed 872 tests on 19 Oct, including replays of stored data and old-versus-new runs on past results." },
-  // SOURCES.md row 74: 40 is the 14 Oct count (the error workflow was linked that day). The public repo's README: 45
-  // tests.
-  { id: "skill-n8n", title: "n8n error alerts", line: "Error alerts cover 72 of our 91 live workflows, as of 2 January; my public n8n repo runs 45 tests." },
+  // 2 Jan 2027: 98 source tests on 6 Dec, 25 at the bar. Two AI readers graded; the limits are in NERD.testing.
+  { id: "test-signals", title: "Buying-signal tests", line: "I had 98 small tests run on sources of buying signals, and 25 passed my bar." },
   // Jury (9 Nov, late, truth): the replay with its actor, a regression test (Proof bank 8: "when I replayed 13 Oct's data,
   // a day our webhook had dropped a reply, it flagged the miss"), in 27 words.
   { id: "test-alerts", title: "A daily health check", line: "A daily health check matches replies and bounces to webhook runs; when I replayed 13 Oct, a day our webhook dropped a reply, it flagged the miss." },
+  // SOURCES.md row 74: 40 is the 14 Oct count (the error workflow was linked that day). The public repo's README: 45
+  // tests.
+  { id: "skill-n8n", title: "n8n error alerts", line: "Error alerts cover 72 of our 91 live workflows, as of 2 January; my public n8n repo runs 45 tests." },
   { id: "test-gates", title: "Checks before a send", line: "On campaigns I upload myself, my scripts can't upload, start or resume one until the rule checks pass and AI readers clear the wording; a named person can overrule either." },
   // Jury (9 Nov, late, truth): "My own n8n task tracker" (NERD.testing[0]), so the 149 tests don't read as the agency's
   // workflows'. The agency's 40 live workflows have error alerts (the next row), not tests.
@@ -516,14 +555,14 @@ export const NERD = {
     // rates the fresh-reader gates "accuracy unmeasured", so the line says so (review, 2 Nov).
     "On campaigns I upload myself, my scripts can't upload, start or resume a campaign until the rule checks pass, or a named person waives one, and fresh AI readers or a named person clear the wording. When AI writes a personal email for one lead, a draft is rejected if a name or number isn't in its research. Those readers have no known-answer test yet.",
     // Resume bullet 3 ("per-provider caps and a spend ledger").
-    "Each paid provider in my pipeline has a cap and every lookup goes into a spend ledger, so a run stops and asks before it goes over.",
+    "Each paid provider in my pipeline has a cap and every lookup goes into a spend ledger, so a run stops and asks before it goes over. The ledger holds 2,454 entries since October, 2,311 with a named approver.",
     // things-ai-got-confidently-wrong, 11 Aug note. 2 Nov: the October outage line is out until it has a claims-table
     // row. Round 6 (2 Nov): the bars left the home page (its runs showed green while its AI step failed on every new
     // notice since September, a suspended API key), so the line says that instead of pointing at them.
     "My Tender Radar once passed 12 of 12 tests and still crashed every morning for three weeks, because no test opened the new files. [The three-week story](/writing/things-ai-got-confidently-wrong)",
     // 2 Jan 2027 (his yes): five results recounted at the source that day. "After", never "because".
     "Fresh AI readers have checked 7,819 versions of my email sequences, written for about 3,200 people, and refused 2,195 at least once.",
-    "Two AI readers, blind to each other, graded 98 small tests of buying-signal sources. 56 scored under 80%, and most of those stayed off.",
+    "Two AI readers, blind to each other, graded 98 small tests of buying-signal sources. 25 passed my bar. 56 scored under 80%, and most of those stayed off; a few still add a little weight. A signal decides who to write to first and predicts nothing.",
     "My campaign assistant named a false winner in 4% of 6,000 made-up campaigns with no real difference. A plain test did in 22%.",
     "Since mid October, nobody who replied got another campaign email in the next 30 days (0 of 243). Before, 19 of 431 did.",
     "Before 16 October, 92 of 21,775 leads loaded had already bounced once. After I blocked every old bounce, it was 4 of 16,019.",
@@ -547,10 +586,10 @@ export const NERD = {
     "Claygent prompts live as code: one shared template, five segments, built by a script, and tested against companies I labelled by hand, after reading its misses, before the 24,506-company run.",
     // Review (2 Nov, truth): the Clay lookalike workflow is live, its n8n caller a prototype, so "I built a Clay
     // workflow"; the line before already says Clay posted people to n8n.
-    "I built a Clay workflow that takes a company from n8n by webhook and posts its lookalikes back.",
+    "I built a Clay workflow that takes a company from n8n by webhook and posts its lookalikes back: 444 companies from 101 runs, 15 October to 23 December.",
     // SOURCES.md's HubSpot section (2 Nov). "No Salesforce" (his profile). 18 Dec 2026 (his words: "on hubspot we sync
     // every touch"): every outreach touch now, so the reply fields are said as where it started.
-    "Through n8n, the campaign and sending mailbox are stamped on a client's HubSpot contacts: 12,000+ so far.",
+    "Through n8n, the campaign and sending mailbox are written on a client's HubSpot contacts, 12,000+ so far, with the reply category and date when someone answers.",
   ],
 };
 
@@ -788,6 +827,12 @@ export const LIVE: { items: LiveItem[]; privacy: string; log: LogEntry[] } = {
   // link: that commit's diff shows old comments with internal folder names (decision 4).
   log: [
     {
+      // 2 Jan 2027: the tracker's 67 rows held 3 copied-in colleagues and 4 people who registered without replying.
+      id: "log-2027-01-02-meetup",
+      date: "2027-01-02",
+      text: "Corrected my meetup line. It said 67 people replied, but that count held 3 colleagues copied in and 4 people who registered without replying. It now gives registrations and who came.",
+    },
+    {
       // 2 Jan 2027 (his yes): a field-by-field count in the client's HubSpot.
       id: "log-2027-01-02-hubspot",
       date: "2027-01-02",
@@ -1019,18 +1064,27 @@ export const VISUAL = {
 // skimmer reads nine results and seven tests without reading a paragraph. Nothing here may say more than its sentence:
 // the gate is "merged", never running; the agents "draft". components/SkillRows.tsx draws it above the title. ──
 export const FIGS: Record<string, string> = {
-  "skill-event": "67 replies, 45 attended",
-  "skill-checking": "Held a list under my 90% bar",
   "skill-roundtable": "41 positive replies from 1,820 emails",
-  "skill-agents": "77 of 85 replies drafted",
-  "skill-inbox": "650 of 671 commits",
-  "skill-alerts": "72 of 91 workflows report failures",
-  "skill-finder": "11,000 companies qualified",
-  "skill-clay": "34,044 companies, 0 data credits",
+  "skill-event": "90 registered, 45 came",
+  "skill-finder": "11,000 companies qualified in December",
+  "skill-clay": "34,044 companies to 12,030 emails",
   "skill-emails": "Verified emails for 17,000+ people",
+  "skill-phone": "Phone numbers for 96 of 98",
+  "skill-lookalike": "444 lookalike companies",
+  "skill-inbox": "414 inboxes judged",
+  "skill-launch": "2,195 of 7,819 versions refused",
+  "skill-listcheck": "426 people stopped",
   "skill-deliverability": "Bounces 2.7% to 0.7%",
   "skill-exclusions": "13 live leads removed",
-  "skill-crm": "12,000+ HubSpot contacts stamped",
+  "skill-agents": "77 of 85 replies drafted",
+  "skill-stop": "A reply pauses the other channel",
+  "skill-sorter": "Live for the agency and 4 clients",
+  "skill-assistant": "55 of 55 yeses found",
+  "skill-crm": "12,000+ HubSpot contacts synced",
+  "skill-alerts": "381 of 666 alerts sorted without me",
+  "skill-inbound": "206 tests pass",
+  "skill-warmup": "7,000 sends, no spam complaints",
+  "test-signals": "98 tests, 25 passed",
   "test-suite": "872 tests",
   "test-code": "149 tests",
   "skill-n8n": "Alerts on 72 workflows",
@@ -1042,7 +1096,7 @@ export const FIGS: Record<string, string> = {
 
 // ── 10 Nov (blind readers, 3 of 3: seven rows of test counts lost them): How I test shows this many rows; the rest sit
 // behind one click whose label counts and names them from their own titles (components/SkillRows.tsx). ──
-export const TESTS_SHOWN = 4;
+export const TESTS_SHOWN = 3;
 export const moreLabel = (rest: { title: string }[]) => `${rest.length} more: ${rest.map((s) => s.title).join(", ")}`;
 
 // ── 10 Nov (his ask: "any impovement you want to make on landing page"; the blind readers' top gap on /how-i-build was
@@ -1053,8 +1107,18 @@ export const moreLabel = (rest: { title: string }[]) => `${rest.length} more: ${
 // below prints the same numbers with their caveats (data/portfolio.ts JOBS, FREE_CHECK). /how-i-build keeps all ten.
 // 2 Jan 2027 (his yes): six builds, the campaign first; the event and both HubSpot rows are on /how-i-build only.
 const HOME_ROWS = ["skill-roundtable", "skill-finder", "skill-emails", "skill-agents", "skill-inbox", "skill-alerts"];
+// 2 Jan 2027, later: the same six, then one line of links to six more tiles, each a name and its number (data above).
+const ALSO: [string, string][] = [
+  ["skill-phone", "phone finder, 96 of 98"],
+  ["skill-lookalike", "lookalike engine, 444 companies"],
+  ["skill-stop", "stop on reply, 4 accounts"],
+  ["skill-assistant", "campaign assistant, 55 of 55"],
+  ["skill-launch", "launch checks, 34 campaigns"],
+  ["skill-listcheck", "list check, 426 stopped"],
+];
 export const HOME_BUILT = {
   id: "systems",
   rows: HOME_ROWS.map((id) => SKILLS.find((s) => s.id === id)!),
+  also: { label: "Also built:", links: ALSO.map(([id, label]) => ({ label, href: `/how-i-build#${id}` })) },
   link: { label: `All ${SKILLS.length}, and how I test them \u2192`, href: "/how-i-build#skills" },
-} as const;
+};

@@ -279,7 +279,7 @@ export const JOBS: WorkItem[] = [
       // 22 of the 365 are his pull-request merges, so the line says "are mine", never "I wrote" (the truth review, 3 Nov).
       // 18 words; /how-i-build's The inbox fleet tells the rest.
       "Our inbox bot gives every inbox it can read a daily health score, and a person approves the orders.",
-      "I built the tool that turns a client's sequence into a ready campaign.",
+      "I built the tool that turned client sequences into draft campaigns, about 50 of them from May to September.",
       "My weekday scan of 10 Slack communities and Reddit has passed about 230 posts to sales since September.",
     ],
     // Round 3 (2 Nov): the "0 contradicted claims in 300 drafted emails, scored by an AI judge with no human check" tile

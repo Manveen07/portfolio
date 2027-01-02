@@ -3,7 +3,7 @@
 // is written out (what is struck, what is circled), so nothing is only a picture. tests/how.test.mjs checks every block
 // and number against the built page.
 
-import { HOW, AGENTS, SPLIT, HABITS, HELD, FAILURES, PIPELINE_STEPS, SKILLS, TESTING, NERD, FREE_CHECK, INBOX, LIVE, CONTACT, VISUAL, logSummary, shortDate, stageHead, type Story } from "@/data/how";
+import { HOW, AGENTS, SPLIT, HABITS, HELD, FAILURES, PIPELINE_STEPS, SKILL_GROUPS, TESTING, NERD, FREE_CHECK, INBOX, LIVE, CONTACT, VISUAL, logSummary, shortDate, stageHead, FIGS, FINE, type Skill, type Story } from "@/data/how";
 import { ME, PHOTO } from "@/data/portfolio";
 import { PROOF } from "@/data/proof";
 import { abs, mdHref } from "@/lib/site";
@@ -16,6 +16,9 @@ const href = (h: string) => (h.startsWith("#") ? abs(`/how-i-build${h}`) : mdHre
 const md = (s: string) => s.replace(/\]\(([/#][^)]*)\)/g, (_, h: string) => `](${href(h)})`);
 const bare = (s: string) => s.replace(/\s*[↑↓→↗]$/, "");
 const CHART: Record<string, () => string> = { claygent: claygentLabel, bounces: bounceLabel };
+
+/** One tile: its name, its words, then what its click opens. lib/md/home.ts prints the same. */
+export const tileMarkdown = (s: Skill) => `**${s.title}**${FIGS[s.id] ? ` (${FIGS[s.id]})` : ""}: ${s.line}${s.note ? ` ${s.note}` : ""}${s.fine ? ` ${FINE}: ${s.fine}` : ""}`;
 
 /** A story's four parts, as its click opens them. */
 const parts = (s: Story) => [
@@ -106,7 +109,7 @@ export function howMarkdown(): string {
     ...(VISUAL.heroLinks.length ? [list(VISUAL.heroLinks.map((l) => link(bare(l.label), href(l.href))))] : []),
 
     `## ${K.skills}`,
-    list(SKILLS.map((s) => `**${s.title}**: ${md(s.line)}${s.note ? ` ${s.note}` : ""}`)),
+    ...SKILL_GROUPS.flatMap((g) => [`### ${g.head}`, list(g.rows.map((s) => md(tileMarkdown(s))))]),
     `### ${NERD.summary}`,
     para(`Drawing: ${PIPELINE_STEPS.label}`),
     para(pen(PIPELINE_STEPS.note)),

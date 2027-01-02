@@ -10,7 +10,7 @@ import A from "@/components/A";
 import ProofCard from "@/components/ProofCard";
 import HabitRow, { PenExhibit } from "@/components/HabitRow";
 import StoryCard from "@/components/StoryCard";
-import SkillRows from "@/components/SkillRows";
+import SkillRows, { SkillGroups } from "@/components/SkillRows";
 import FixLog from "@/components/FixLog";
 import OpenOnHash from "@/components/OpenOnHash";
 import AgentLanes from "@/components/sketches/AgentLanes";
@@ -97,7 +97,8 @@ export default function HowIBuild() {
 
       <section id="skills" className="wrap sec">
         <h2 className="kicker">{K.skills}</h2>
-        <SkillRows />
+        {/* 2 Jan 2027: the tiles grouped by the job they do (data/how.ts SKILL_GROUPS). */}
+        <SkillGroups />
         <details className="more" id="nerd">
           <summary>
             <span className="more-line more-label">{NERD.summary}</span>
