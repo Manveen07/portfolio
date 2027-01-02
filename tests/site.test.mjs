@@ -355,16 +355,19 @@ test("the Precise Leads entry: meta, title, a lead, short points, the free check
   assert.equal(count(entry, "34,044"), 1, "34,044 prints more than once");
   const points = [...(entry.match(/<ul class="points">([\s\S]*?)<\/ul>/)?.[1] ?? "").matchAll(/<li>([^<]*)<\/li>/g)].map((m) => m[1].replace(/&#x27;/g, "'"));
   assert.deepEqual(points, [
-    "Since 16 Oct my Claude Code agents have drafted follow-ups to interested leads; a person approves each before it sends.",
-    "Each draft I upload myself is checked claim by claim against the research.",
+    // 2 Jan 2027 (his yes to the recount): who drafts, for whom, and what the per-person check covers; the approval and its
+    // one exception are in the Reply system tile.
+    "AI drafters I built have written follow-ups for the agency and a client since 16 Oct.",
+    "A personal email AI writes for one lead is rejected if a name or number isn't in its research.",
     // Round 6 (2 Nov, 2 of 3 jurors): the past event itself (3 of 4 round 5 readers flagged "Each new kind of mistake
     // becomes a check before upload, like ..."); the event is /how-i-build's How I test line (data/how.ts NERD.testing).
     "A merge once put emails on the wrong people; now the list check blocks one email address on two people.",
     // 3 Nov (his ask): the old inbox-bot point was untrue as written; the bot's git history backs the new one ("are
     // mine": 22 of the 365 are his pull-request merges, so never "I wrote 365").
-    "365 of our inbox bot's 386 commits are mine: daily health scores for every inbox, and orders a person approves.",
+    // 2 Jan 2027: the commit count moved to the Inbox bot tile (650 of 671), so home says it once.
+    "Our inbox bot gives every inbox it can read a daily health score, and a person approves the orders.",
     "I built the tool that turns a client's sequence into a ready campaign.",
-    "My daily scan of five sales-tool Slack communities passes likely buyers to the sales team.",
+    "My weekday scan of 10 Slack communities and Reddit has passed about 230 posts to sales since September.",
   ]);
   for (const p of points) assert.ok(p.split(" ").length <= 20, `a long point: ${p}`);
   // Round 3: the AI-judge tile is out (claims row 81: all 4 round 2 readers said its caveat cancels it). One email batch
@@ -738,8 +741,8 @@ test("five habits: every example is already on the site, in its words, with its 
   assert.ok(email.some((l) => l.includes("I ran old and new rules on all 2,376 past emails: 77 more passed and no old pass was lost")), "the habit card lost its line");
   assert.ok(EMAILS.tested.includes("On all 2,376 past provider emails, a wider set, I ran old and new side by side: the new one accepted 77 more and didn't lose a single old pass."), "the match story lost its line");
   assert.ok(email.some((l) => l.includes(FIVE_HABITS.notes[0].replace(/^step 3: /, ""))), "step 3's caveat is not the card's");
-  // 4. The n8n row (the row is n8n's, so the strip says "n8n workflows").
-  assert.ok(skill("skill-n8n").startsWith(`${ship.lines[0].replace(/^on/, "On").replace(" n8n workflows", " workflows")};`), "step 4 is not the n8n row's words");
+  // 4. The alerts row's words; its count (72 of 91) is in the tile, so home says it once (2 Jan 2027).
+  assert.ok(skill("skill-alerts").startsWith(`${ship.lines[0].replace(/^most of/, "72 of").replace("our live", "our 91 live")}, `), "step 4 is not the alerts row's words");
   // 5. The Precise Leads points (home's Work section), the merge that put emails on the wrong people; its second half in
   // the testing line's plainer words, with "email" (3 of 4 readers found "one address on two people" cryptic). 3 Nov evening,
   // his yes: the Work point says "one email address" too.
@@ -969,7 +972,7 @@ test("home page headings: one h1, an h2 per section, h3 for cards and job histor
   ]);
   // Three proof cards (two of them behind their clicks), two work entries and the three newest posts (round 3: the
   // pilot's sub-heading left with the pilot, leadlens's entry with its duplicate; round 4: PresentAI's entry left).
-  assert.equal(count(html, /<h3[\s>]/), 12); // 10 Nov: plus the four rows of What I've built
+  assert.equal(count(html, /<h3[\s>]/), 14); // 10 Nov: plus the rows of What I've built (six since 2 Jan 2027)
 });
 
 test("a kicker that is now a heading still looks like a kicker", () => {
@@ -1173,12 +1176,12 @@ test("sketch red marks hide only under pen-js and never under reduced motion", (
 });
 
 // ── Show the machine, Task 3: real artifacts on the work cards ────────
-test("home: the lead finder leads What I've built, and no number is told in a tile and again in Work (31 Dec)", () => {
+test("home: six builds, the campaign first, and no number is told in a tile and again in Work (31 Dec; 2 Jan)", () => {
   const html = markup("index.html");
   const tiles = html.match(/<section[^>]*id="systems"[\s\S]*?<\/section>/)?.[0] ?? "";
-  assert.deepEqual([...tiles.matchAll(/<li id="([^"]+)" class="skill">/g)].map((m) => m[1]), ["skill-finder", "skill-event", "skill-crm", "skill-exclusions"]);
+  assert.deepEqual([...tiles.matchAll(/<li id="([^"]+)" class="skill">/g)].map((m) => m[1]), ["skill-roundtable", "skill-finder", "skill-emails", "skill-agents", "skill-inbox", "skill-alerts"]);
   const t = text("index.html");
-  for (const n of ["34,044", "24,506", "12,030", "15,514", "0.73%"]) assert.equal(count(t, n), 1, `${n} is on the home page more or less than once`);
+  for (const n of ["34,044", "24,506", "12,030", "15,514", "0.73%", "1,820", "526", "671", "666", "5,374"]) assert.equal(count(t, n), 1, `${n} is on the home page more or less than once`);
   assert.doesNotMatch(plain(tiles), /2\.7%|78%/);
 });
 

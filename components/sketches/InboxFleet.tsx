@@ -4,8 +4,7 @@ import { loop, width } from "@/lib/sketch";
 
 // The inbox fleet (3 Nov 2026), on /how-i-build: the agency's inbox bot, stage by stage, and where a person decides.
 // Wide (from 640px): a snake like the pipeline's, stages 1 to 4 left to right, then the line curves down and runs back
-// right to left through 5 to 7. Tall (phones): one column. An ink dot: the bot does it. The open dot (stage 5): a test,
-// not yet running for every inbox. A red loop: a person decides (stages 1, 6 and 7), and the key circles its own words
+// right to left through 5 to 7. Tall (phones): one column. An ink dot: the bot does it. A red loop: a person decides (stages 1, 6 and 7), and the key circles its own words
 // the same way. The one red note is why stage 6 waits for two strikes. The wide line starts 12 units before stage 1's
 // dot and ends 12 past stage 7's (the agency reader, 3 Nov: a longer tail read as a missing eighth stage). Words come
 // from data/how.ts (INBOX), so the
@@ -14,7 +13,6 @@ import { loop, width } from "@/lib/sketch";
 const STAGES = INBOX.stages;
 const KEY = INBOX.key;
 const label = (i: number) => `${i + 1} ${STAGES[i].name}`;
-const dot = (i: number) => (STAGES[i].who === "test" ? "open" : "dot");
 
 /** Wide text: the 760 viewBox fills the 660px column beside the rail, so 15 renders at 13px, as the other drawings do. */
 const WIDE = 15;
@@ -22,7 +20,7 @@ const WIDE_SUB = 13.5;
 const ROWS = [36, 150];
 // Each stage's dot. Row 1 runs left to right; row 2 runs back from the curve, right to left. Set so each grey line ends
 // 20 or more units before the next stage's text (at 10, stage 6's grey line ran into stage 5's as one phrase), the
-// loops around 6 and 7 stay apart, and the curve down passes 13 or more units clear of the end of "12 kinds of problem".
+// loops around 6 and 7 stay apart, and the curve down passes 13 or more units clear of the end of "16 kinds of problem".
 const WIDE_AT = [
   { x: 40, y: ROWS[0] },
   { x: 214, y: ROWS[0] },
@@ -63,7 +61,7 @@ export default function InboxFleet() {
           const ty = y + 26;
           return (
             <g key={s.name}>
-              <circle cx={x} cy={y} r="5" className={dot(i)} />
+              <circle cx={x} cy={y} r="5" className="dot" />
               <text x={tx} y={ty}>{label(i)}</text>
               <text x={tx} y={ty + 24} fontSize={WIDE_SUB} className="dim">{s.sub}</text>
               {s.who === "person" && <path className="mark" pathLength={1} d={loop(tx, ty, width(label(i), WIDE), WIDE)} />}
@@ -72,10 +70,8 @@ export default function InboxFleet() {
         })}
         <circle cx="40" cy="241" r="5" className="dot" />
         <text x="52" y="246" fontSize={WIDE_SUB} className="dim">{KEY.bot}</text>
-        <circle cx="214" cy="241" r="5" className="open" />
-        <text x="226" y="246" fontSize={WIDE_SUB} className="dim">{KEY.test}</text>
-        <text x="372" y="246" fontSize={WIDE_SUB}>{KEY.person}</text>
-        <path className="mark" pathLength={1} d={loop(372, 246, width(KEY.person, WIDE_SUB), WIDE_SUB)} />
+        <text x="214" y="246" fontSize={WIDE_SUB}>{KEY.person}</text>
+        <path className="mark" pathLength={1} d={loop(214, 246, width(KEY.person, WIDE_SUB), WIDE_SUB)} />
         <text x="34" y="281" fontSize="14" className="red">{NOTE}</text>
       </svg>
       <svg className="sketch-tall" viewBox="0 0 300 496" aria-hidden="true" fontSize="13">
@@ -84,7 +80,7 @@ export default function InboxFleet() {
           const y = tallY(i);
           return (
             <g key={s.name}>
-              <circle cx="16" cy={y} r="5" className={dot(i)} />
+              <circle cx="16" cy={y} r="5" className="dot" />
               <text x="38" y={y + 4}>{label(i)}</text>
               <text x="38" y={y + 26} fontSize="12" className="dim">{s.sub}</text>
               {s.who === "person" && <path className="mark" pathLength={1} d={loop(38, y + 4, width(label(i), 13))} />}
@@ -93,8 +89,6 @@ export default function InboxFleet() {
         })}
         <circle cx="16" cy="388" r="5" className="dot" />
         <text x="30" y="392" fontSize="12" className="dim">{KEY.bot}</text>
-        <circle cx="160" cy="388" r="5" className="open" />
-        <text x="174" y="392" fontSize="12" className="dim">{KEY.test}</text>
         <text x="30" y="420" fontSize="12">{KEY.person}</text>
         <path className="mark" pathLength={1} d={loop(30, 420, width(KEY.person, 12), 12)} />
         {NOTE_TALL.map((line, k) => (

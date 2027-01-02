@@ -144,7 +144,9 @@ test("the first screen: the photo, the kicker, the h1, the role line, no proof c
 // 10 Nov (his ask, social proof for a recruiter): the reference sentence on the first screen, +21: 1034.
 // 10 Nov (his ask, "easy to follow"): the four jump links under the h1, +9: 1043. The rows' lead figures are drawn from an
 // attribute, not counted: each repeats words of its own sentence.
-const VISIBLE_CAP = 1043;
+// 2 Jan 2027 (his yes to the recount, "i don't want to undersell myself"): two more systems, and a second short block on
+// four tiles for the comparison or the limit that belongs to its number.
+const VISIBLE_CAP = 1246;
 
 test("visible words stay at the count measured at the build", (t) => {
   // 2 Nov, v2: 844 measured with the design's full copy; the session's call was to apply its cut order (section 15,
@@ -343,8 +345,16 @@ test("retired claims stay off the page and its copy", () => {
   // 2 Nov (verify loop round 2): no "daily" for the agents (the 1 and 2 Nov runs failed: the sending tool's 401, "Plan
   // expired"), and no Tender Radar morning count here (the home page counts live; the README's 104 read as a clash).
   assert.doesNotMatch(squash(plain(section("agents"))), /\bdaily\b/i);
-  assert.match(AGENTS.lines[0], /^Since 16 Oct my Claude Code agents have drafted follow-ups to leads who replied with interest to our outbound\.$/);
+  assert.match(AGENTS.lines[0], /^Since 16 Oct AI drafters I built have written follow-ups for the agency and a client\.$/);
   for (const s of [text(), unmark(md())]) assert.doesNotMatch(s, /\b104 mornings\b|\bruns to 15 Oct\b/);
+  // 2 Jan 2027, the recount: one confirmation sends without a person, so no line says every draft or send waits for one;
+  // the HubSpot sync is not a log of touches (the corrections log may say so); nobody's activity is followed.
+  const live = (s) => s.replace(/Updated my lead finder lines with its first 18 days[^\n]*?not only replies\./g, "");
+  for (const s of [text(), unmark(md())].map(live)) {
+    assert.doesNotMatch(s, /each send needs a person's yes|Each follow-up send needs|approves each (?:draft|one) before|my Claude Code agents have drafted/i, "the approval has lost its exception");
+    assert.doesNotMatch(s, /every outreach touch|whole TAM|follow their activity|recent news, running ads|386 commits|first 9 days/i, "a line the 2 January recount corrected is back");
+  }
+  assert.match(AGENTS.lines[1], /with one exception: when a lead accepts a call time we offered, the system books it and sends the confirmation itself\.$/);
 });
 
 test("the day job is described, never named, and nothing points into private work", () => {
@@ -486,7 +496,7 @@ test("the words match their sources, as written down in data/how.ts", () => {
   const t = text();
   for (const s of ["34,044", "24,506", "505,461", "a second Claude session agrees on 43"]) assert.ok(t.includes(s), `${s} is missing`);
   const all = unmark(md());
-  for (const s of ["2,800+", "28%", "8,649", "2,047", "16,728", "12,030", "15,514", "872", "149", "45", "so I say after, not because"]) {
+  for (const s of ["about 2,800 people", "28%", "8,649", "2,047", "16,728", "12,030", "15,514", "872", "149", "45", "so I say after, not because"]) {
     assert.ok(all.includes(s), `${s} is missing from the page's full text`);
   }
   assert.match(all, /in one batch, verified emails for 12,030 of 15,514 decision makers \(78%\)/i, "78% is not said as one batch");
@@ -522,7 +532,7 @@ test("the review's retired wordings stay off the page and its copy (2 Nov)", () 
 });
 
 // ── 2 Nov: the new sections' data rules ─────────────────────────────────
-test("what I've built: eleven systems, one plain sentence each with its number, no Not yet line (v2.1; 9 Nov late)", () => {
+test("what I've built: twelve systems, one plain sentence each with its number, a short note on four, no Not yet line (v2.1; 9 Nov late; 2 Jan)", () => {
   // Manveen, 2 Nov, on the rows with a receipt and a gap each: "i was not sure what we are going for in this".
   // 9 Nov: "Checking AI output" left the rows with the redesign and came back the same evening, his call ("i think they
   // add value"), in the same sentence as the first story's line (HELD.line).
@@ -531,12 +541,13 @@ test("what I've built: eleven systems, one plain sentence each with its number, 
     // 9 Nov, late (his pick, "What I've built"): the rows name the systems; Testing AI steps is out, three systems are in.
     // Jury (9 Nov, late): Checking AI output first; the n8n and Python rows moved to How I test; the CRM row names its sync.
     // 10 Nov (three blind readers; his ask to fix what they found): plain results first, then the AI rows.
-    // 18 Dec 2026: the lead finder is not only Clay now, and the HubSpot sync writes every outreach touch.
-    ["Event invites", "Deliverability", "Finding emails", "Clay and Claygent", "Lead finder", "Checking AI output", "AI follow-up agents", "HubSpot exclusions", "HubSpot outreach sync", "Inbox bot"],
+    // 2 Jan 2027 (his yes): home's six first, led by the campaign.
+    ["A campaign that worked", "Lead finder", "Finding and checking emails", "Reply system", "Inbox bot", "Knowing when it breaks", "Event invites", "Checking AI output", "Clay and Claygent", "Deliverability", "HubSpot exclusions", "HubSpot outreach sync"],
   );
   assert.equal(new Set(SKILLS.map((s) => s.id)).size, SKILLS.length, "two rows share an id");
   for (const s of SKILLS) {
-    assert.deepEqual(Object.keys(s).sort(), ["id", "line", "title"], `${s.id}: a receipt, gap, level or arrow link is back`);
+    assert.deepEqual(Object.keys(s).filter((k) => k !== "note").sort(), ["id", "line", "title"], `${s.id}: a receipt, gap, level or arrow link is back`);
+    if (s.note) assert.ok(squash(plain(section("skills"))).includes(s.note) && unmark(md()).includes(s.note), `${s.id}: its note is not on the page and in the copy`);
     assert.doesNotMatch(s.title, /,/, `${s.id}: the title is a tool list`);
     assert.match(s.line, /\d/, `${s.id}: no number`);
     // One sentence (a semicolon may join two halves), readable on its own: a link only at its end, never arrow-only.
@@ -547,7 +558,7 @@ test("what I've built: eleven systems, one plain sentence each with its number, 
   }
   const row = (id) => squash(plain(section("skills").match(new RegExp(`<li id="${id}" class="skill">[\\s\\S]*?</li>`))?.[0] ?? ""));
   // Review (2 Nov, truth): the approval is a gate on sending, never "a person approves each one" (cards wait unapproved).
-  assert.match(row("skill-agents"), /Since 16 Oct my Claude Code agents have drafted follow-ups to leads who replied with interest; each send needs a person's yes\./);
+  assert.match(row("skill-agents"), /an AI draft goes to Slack: 77 of 85 since 24 November, more than half of those within two minutes\. It has written 526 drafts for 127 people since 16 October\. A person approves them; the one exception is confirming a call time we offered and they accepted\./);
   assert.doesNotMatch(row("skill-agents"), /approves each/, "the agents row claims every draft was approved");
   // The held list (SOURCES.md row 34): agreement with a Claude review, never hand labels; under the bar, then a fix and
   // 47 on new rows. Review (2 Nov): the card's terms, never "fit check" (the Claygent step's name on this page). Round 4:
@@ -562,11 +573,16 @@ test("what I've built: eleven systems, one plain sentence each with its number, 
   assert.doesNotMatch(text(), /42 of my 82 AI steps|11 of them are solid/, "the step count is back on the page");
   // 9 Nov, late: three systems from his claims table, each with its must-say.
   // Jury (9 Nov, late, truth): never "scores about 350" (on 2 Nov it scored one client's 72); the credit and the person's call stay.
-  assert.match(row("skill-inbox"), /I built most of our inbox bot \(a teammate built its renewal tracker\): it scores our sending inboxes 0 to 100, and a person decides what we buy\./);
+  assert.match(row("skill-inbox"), /650 of our inbox bot's 671 commits are mine \(a teammate built its renewal tracker\): it scores our sending inboxes 0 to 100, and a person decides what we buy\./);
   assert.doesNotMatch(row("skill-inbox"), /scores about 350/, "the tracked count is said as scored");
   // 31 Dec 2026: his line, word for word, in the row and in Clay in depth. The 18 Dec totals live only in the corrections log.
   const FOUND = "From 1 to 29 December it found 41,000+ companies, qualified 11,000 and turned up 1,000+ verified work emails.";
-  assert.equal(row("skill-finder"), `Lead finder My lead finder searches for companies that fit each of my agency's clients. ${FOUND}`);
+  assert.ok(row("skill-finder").startsWith(`Lead finder My lead finder searches for companies that fit each of my agency's clients. ${FOUND}`));
+  // 2 Jan 2027: the test names its client count, its AI reader and what it missed, beside what it passed.
+  assert.match(row("skill-finder"), /On 617 rows for one client it passed 121 companies: a separate AI agreed with 114, was unsure about 7, called none wrong\. It missed about half the good ones\.$/);
+  // The campaign: one campaign, its comparison scoped and its list and topic said to differ; the client never hinted at.
+  assert.match(row("skill-roundtable"), /41 positive replies from 1,820 emails; 13 people came, 12 from companies that had replied with interest\. That's more than seven times the rate per person of our other roundtable invites over the same six weeks, with a different list and topic\.$/);
+  assert.match(row("skill-alerts"), /72 of our 91 live n8n workflows post their own failures to Slack, as of 2 January\. A second bot triaged 666 alerts: it closed 206 that needed no fix, fixed 9, matched 166 to a known problem and passed 285 to me\.$/);
   assert.ok(NERD.clay.some((l) => l.startsWith("My lead finder searches for companies that fit each of my agency's clients.") && l.endsWith(FOUND)));
   const outsideLog = squash(plain(page().replace(/<details class="more" id="corrections">[\s\S]*?<\/details>/, "")));
   assert.doesNotMatch(outsideLog, /46,000|15,700|10,700|lead finder[^.]*\bdaily\b/, "an old lead finder number, or \"daily\", is back");
@@ -575,13 +591,13 @@ test("what I've built: eleven systems, one plain sentence each with its number, 
   assert.doesNotMatch(row("skill-exclusions"), /BettrData|Bettr/i, "the client is named");
   // Round 5 (2 Nov): why the map cost 0 data credits (SOURCES.md row 11: "search quota only"; 3 of 4 round 4 readers asked).
   assert.match(row("skill-clay"), /I mapped a 34,044-company market for 0 data credits, because Clay's search spends search quota; then Claygent checked 24,506 of them at about 0\.18 credits each\./);
-  assert.match(row("skill-emails"), /verified emails for 12,030 of 15,514 decision-makers \(78%\) in one batch\./);
+  assert.match(row("skill-emails"), /verified emails for 17,000\+ people: 76% of those looked up, after a free mail-server check had already taken some out\. On one client's lists .* 0\.9% bounced \(47 of 5,374 leads, to 11 December\)\.$/);
   assert.match(row("skill-deliverability"), /^Deliverability After I screened out high-bounce mail servers, bounces on my lists went from 2\.7% to 0\.7%/);
   assert.doesNotMatch(row("skill-deliverability"), /\bbecause\b/, "the bounce drop said as because");
   const testRow = (id) => squash(plain(section("how-i-test").match(new RegExp(`<li id="${id}" class="skill">[\\s\\S]*?</li>`))?.[0] ?? ""));
-  assert.match(testRow("skill-n8n"), /On 14 Oct I put error alerts on 40 live workflows; my public n8n repo runs 45 tests\./);
-  // 18 Dec 2026 (his words, "on hubspot we sync every touch"): present tense again; the reply fields are where it started.
-  assert.match(row("skill-crm"), /I built an n8n sync that writes every outreach touch into a client's HubSpot; it started by writing the last reply date, campaign and lead category into contact properties\./);
+  assert.match(testRow("skill-n8n"), /Error alerts cover 72 of our 91 live workflows, as of 2 January; my public n8n repo runs 45 tests\./);
+  // 2 Jan 2027: what the fields in the client's HubSpot show, no more.
+  assert.match(row("skill-crm"), /I built an n8n sync that stamps the campaign and sending mailbox on a client's HubSpot contacts: 12,000\+ so far\./);
   assert.match(testRow("skill-python"), /60 tests and a release gate in CI: champion-move-checker\./);
   // 9 Nov, late (his pick, "Drop them"): no "Not yet" line; a gap stays out unless they ask (his 5 Nov rule).
   const skills = section("skills");
@@ -654,7 +670,7 @@ test("habit: the email check replayed before switching, struck and circled, with
   assert.match(h.lines.join(" "), /Before switching, I ran old and new rules on all 2,376 past emails: 77 more passed and no old pass was lost\./);
   // The limit, said last, covers both numbers: the 70 came from the same 123 the rules did, and nobody checked the 77
   // (round 3: the cto read the old line as contradicting the head). Round 4: in the first person.
-  assert.equal(h.lines.at(-1), "I built the rules from those 123, and no one has checked yet whether the 77 are the right people.");
+  assert.equal(h.lines.at(-1), "I built the rules from those 123; an AI review found 63 of the 77 look right, none clearly wrong and 14 unclear; no person has checked them.");
   assert.match(h.checked, /^checked against: the old rules' answers$/);
   assert.equal(h.story, EMAILS);
   const card = section("habits").match(/<article class="habit" id="habit-replay">[\s\S]*?<\/article>/)?.[0] ?? "";
@@ -709,14 +725,14 @@ test("red discipline: skills, habit tags, the log, the limit line and the live c
 });
 
 // ── 3 Nov: the inbox fleet ──────────────────────────────────────────────────
-test("the inbox fleet: seven stages in order, the person's three circled in red, the test an open dot, one click, the credit", () => {
+test("the inbox fleet: seven stages in order, the person's three circled in red, one click, the credit", () => {
   // Manveen, 3 Nov: "you did not have anything about inboxes we have ramping up killing odering fleet management domain
   // renewal all automated but i don;t thnk we mention it", then "start with outcome how it would look on the website and
   // then we can build", and "but [teammate] built an app that tracked renwals we imporved it and built all of the rest". The
   // bot's checked inventory: ordering, retiring and renewing each wait on a person, and the warm-up change is a test.
   assert.equal(VISUAL.kickers.fleet, "The inbox fleet");
   assert.deepEqual(INBOX.stages.map((s) => s.name), ["order", "set up", "score", "watch", "warm-up", "retire list", "before the bill"]);
-  assert.deepEqual(INBOX.stages.map((s) => s.who), ["person", "bot", "bot", "bot", "test", "person", "person"]);
+  assert.deepEqual(INBOX.stages.map((s) => s.who), ["person", "bot", "bot", "bot", "bot", "person", "person"]);
   const html = page();
   // 9 Nov (his pick, "Proof first"): after Me and my agents, before Check it yourself.
   const at = ["agents", "inbox-fleet", "live"].map((id) => html.indexOf(`<section id="${id}"`));
@@ -737,7 +753,7 @@ test("the inbox fleet: seven stages in order, the person's three circled in red,
       const texts = [...g.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => decode(m[1]));
       assert.deepEqual(texts, [`${i + 1} ${s.name}`, s.sub], `${cls}: stage ${i + 1} is not drawn in its place`);
       assert.equal(/class="mark"/.test(g), s.who === "person", `${cls}: stage ${i + 1}: a red loop only where a person decides`);
-      assert.match(g, new RegExp(`<circle[^>]*class="${s.who === "test" ? "open" : "dot"}"`), `${cls}: stage ${i + 1} has the wrong dot`);
+      assert.match(g, /<circle[^>]*class="dot"/, `${cls}: stage ${i + 1} has the wrong dot`);
     });
     // The key circles its own "a person decides", so each layout has one red loop more than it has gates.
     assert.equal((svg.match(/class="mark"/g) ?? []).length, INBOX.stages.filter((s) => s.who === "person").length + 1, `${cls}: red loops`);
@@ -747,13 +763,11 @@ test("the inbox fleet: seven stages in order, the person's three circled in red,
     const red = [...svg.matchAll(/<text[^>]*class="red"[^>]*>([^<]*)<\/text>/g)].map((m) => decode(m[1])).join(" ");
     assert.equal(red, INBOX.note, `${cls}: the red note is not drawn whole`);
   }
-  // Stage 5 is a test, said as one and dated (his standup of 2 Nov, in the past tense), never as running for every
-  // inbox, and never as the bot's (the standup says "it", never which code).
+  // 2 Jan 2027: the November test never got a recorded result, so stage 5 says what runs (the bot watches) and what was
+  // done by hand once (the cut, never as the bot's), and that nothing shows the cut helps.
   const warm = INBOX.stages[4];
-  assert.match(warm.sub, /^a test, as of \d{1,2} [A-Z][a-z]{2}$/);
-  assert.match(warm.detail, /As of 2 Nov I was testing a change on a subset of the agency's own inboxes/);
-  assert.match(warm.detail, /only if it works\.$/);
-  assert.doesNotMatch(warm.detail, /\bthe bot\b|\bsince \d/i, "stage 5 names the bot or a start date");
+  assert.match(warm.detail, /The bot tracks every inbox whose warm-up score drops below 90 until it recovers\./);
+  assert.match(warm.detail, /In November we cut 32 of them to 10 warm-up emails a day; I have no proof yet that the cut helps\.$/);
   // The truth review (3 Nov), against the bot's own files: a person places each order by hand (Slack ordering is off);
   // the setup intake isn't shown to run, so the bot is never said to write the standard; the renewal review marks the
   // bot's own tracker, so "changes nothing" is said only of the provider.
@@ -777,8 +791,8 @@ test("the inbox fleet: seven stages in order, the person's three circled in red,
   assert.equal(squash(plain(shown.match(/<figcaption class="cap">([\s\S]*?)<\/figcaption>/)?.[1] ?? "")), INBOX.caption);
   assert.equal(INBOX.lead, "A bot runs the routine work on our sending inboxes; a person decides what we buy and what we retire.");
   assert.equal(INBOX.caption, "About 350 sending inboxes tracked, as of 2 Nov.");
-  // His wording (3 Nov), with the bot's commit count beside it (git shortlog, 3 Nov: 365 of 386).
-  assert.equal(INBOX.credit, "My teammate built its renewal tracker; I improved it and built the rest: 365 of the bot's 386 commits are mine.");
+  // His wording (3 Nov), with the bot's commit count beside it (git shortlog, 2 Jan 2027: 650 of 671).
+  assert.equal(INBOX.credit, "My teammate built its renewal tracker; I improved it and built the rest: 650 of the bot's 671 commits are mine.");
   const clicks = [...sec.matchAll(/<details[\s\S]*?<\/details>/g)].map((m) => m[0]);
   assert.equal(clicks.length, 1, "#inbox-fleet should hold one click");
   assert.equal(INBOX.summary, "How the inbox bot works");
@@ -942,14 +956,14 @@ test("what runs on its own (3 Nov): its own click under the agents drawing, the 
   assert.ok(CLAY_LINE.includes("a free mail-server check cut 28% of it"));
   assert.ok(FAILURES.stories[1].tested.includes("On the 34,044-company market it cut 28% before a single credit was spent"));
   assert.equal(cutLine, "a free mail-server check cut 28% of a 34,044-company market before a single credit was spent");
-  // 9 Nov, late: the row says who the follow-ups are for; the click's line is its first words.
-  assert.ok(skill("skill-agents").startsWith(`Since 16 Oct m${agentsLine.slice(1).replace(" since 16 Oct", "")}`), "the agents line is not the AI agents row's");
+  // 2 Jan 2027: the click's line is the agents section's own first line.
+  assert.ok(AGENTS.lines[0].startsWith(`Since 16 Oct ${agentsLine.replace(" since 16 Oct", "")}`), "the agents line is not the section's");
   assert.match(INBOX.stages.find((s) => s.name === "score")?.detail ?? "", /scores it 0 to 100/);
   assert.equal(INBOX.caption, "About 350 sending inboxes tracked, as of 2 Nov.");
   assert.equal(inboxLine, "our inbox bot scores every sending inbox 0 to 100; about 350 are tracked, as of 2 Nov");
-  // 40 is the 14 Oct count, so "as of", never "since".
-  assert.match(skill("skill-n8n"), /^On 14 Oct I put error alerts on 40 live workflows;/);
-  assert.equal(alertsLine, "error alerts on 40 live n8n workflows, as of 14 Oct");
+  // 72 of 91 is the 2 Jan count, so "as of", never "since".
+  assert.match(skill("skill-n8n"), /^Error alerts cover 72 of our 91 live workflows, as of 2 January;/);
+  assert.equal(alertsLine, "error alerts on 72 of our 91 live n8n workflows, as of 2 Jan");
   // Review (3 Nov, truth): the step's "what" ("Reads the whole list before anything uses it"), under "runs on its own",
   // read as the retired "nothing moves on" and hid the person who reads a sample; the line is its check's own words.
   const listCheck = PIPELINE_STEPS.steps.find((s) => s.name === "list check")?.check ?? "";
@@ -961,8 +975,8 @@ test("what runs on its own (3 Nov): its own click under the agents drawing, the 
   assert.equal(bar.why, skill("skill-checking").replace(/^My/, "my").replace(", under my 90% bar;", ", so").replace(/\.$/, ""));
   assert.equal(bar.call, "My 90% bar on a sample of 50");
   assert.equal(PROOF["held-list"].steps[1].name, "Sample of 50");
-  assert.ok(skill("skill-agents").endsWith("each send needs a person's yes."));
-  assert.equal(yes.call, "Each follow-up send needs a person's yes");
+  assert.equal(yes.call, "Approving the follow-up drafts");
+  assert.match(yes.why, /81 of the 120 drafts .*; the one exception is confirming a call time we offered and the lead accepted$/);
   assert.ok(INBOX.lead.endsWith(`; ${buy.call[0].toLowerCase()}${buy.call.slice(1)}.`), "the buy and retire call is not the inbox fleet's lead");
   assert.equal(INBOX.never, `T${buy.why.slice(1)}.`);
   // The merge from home's Work point, its second half in the testing line's plainer words with "email" (3 of 4 readers

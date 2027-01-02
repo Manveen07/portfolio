@@ -135,8 +135,8 @@ export const FIVE_HABITS: { id: string; eyebrow: string; head: string; steps: Ha
     },
     {
       name: "ship, then watch the runs",
-      lines: ["on 14 Oct I put error alerts on 40 live n8n workflows"],
-      keys: ["40 live n8n workflows"],
+      lines: ["most of our live n8n workflows post their own failures to Slack"],
+      keys: ["post their own failures to Slack"],
     },
     {
       name: "turn a mistake into a check",
@@ -145,7 +145,7 @@ export const FIVE_HABITS: { id: string; eyebrow: string; head: string; steps: Ha
     },
   ],
   notes: [
-    "step 3: no one has checked yet whether the 77 are the right people",
+    "step 3: an AI review found 63 of the 77 look right, none clearly wrong and 14 unclear; no person has checked them",
   ],
   replay: "replay",
 };
@@ -270,17 +270,17 @@ export const JOBS: WorkItem[] = [
     // past event itself, from the same NERD.testing[1] line. 19 words.
     lead: "I built the agency's outbound pipeline. The AI step that sorts companies asks for a quote from the company's own website behind every yes.",
     points: [
-      "Since 16 Oct my Claude Code agents have drafted follow-ups to interested leads; a person approves each before it sends.",
-      "Each draft I upload myself is checked claim by claim against the research.",
+      "AI drafters I built have written follow-ups for the agency and a client since 16 Oct.",
+      "A personal email AI writes for one lead is rejected if a name or number isn't in its research.",
       "A merge once put emails on the wrong people; now the list check blocks one email address on two people.",
       // 3 Nov (his ask): was "I also built the Slack bot that buys and warms up the sending inboxes.", untrue as written
       // (the bot's checked inventory: a teammate started it, a person places every order, and Smartlead does the
       // warming). The bot's git history: 365 of its 386 commits are his, the health scores and the order code all his.
       // 22 of the 365 are his pull-request merges, so the line says "are mine", never "I wrote" (the truth review, 3 Nov).
       // 18 words; /how-i-build's The inbox fleet tells the rest.
-      "365 of our inbox bot's 386 commits are mine: daily health scores for every inbox, and orders a person approves.",
+      "Our inbox bot gives every inbox it can read a daily health score, and a person approves the orders.",
       "I built the tool that turns a client's sequence into a ready campaign.",
-      "My daily scan of five sales-tool Slack communities passes likely buyers to the sales team.",
+      "My weekday scan of 10 Slack communities and Reddit has passed about 230 posts to sales since September.",
     ],
     // Round 3 (2 Nov): the "0 contradicted claims in 300 drafted emails, scored by an AI judge with no human check" tile
     // is out (claims row 81: all 4 round 2 readers said its caveat cancels it). In its place a number that stands on its

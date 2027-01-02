@@ -23,6 +23,7 @@ export default function SkillRows({ rows = SKILLS, ledger = false, first, moreId
           <p className="skill-line">
             <Inline s={keep(s.line)} linkClass="link" />
           </p>
+          {s.note && <p className="skill-line skill-note">{keep(s.note)}</p>}
         </li>
       ))}
     </ul>

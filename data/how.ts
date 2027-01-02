@@ -73,7 +73,7 @@ export type AgentStep = { name: string; lane: "agents" | "person" | "tool"; gate
 
 export const AGENTS: { label: string; note: string; lanes: { agents: string; person: string }; steps: AgentStep[]; lines: [string, string] } = {
   label:
-    "How the follow-up agents work, in order. Agents: 1 a lead replies with interest, 2 the agent reads the thread, 3 it drafts the next message, 4 a rule check runs. A person: 5 edits and approves each draft, circled in red as the gate. 6 Then the sending tool sends it.",
+    "How the follow-up agents work, in order. Agents: 1 a lead replies with interest, 2 the agent reads the thread, 3 it drafts the next message, 4 a rule check runs. A person: 5 edits and approves the draft, circled in red as the gate. 6 Then the sending tool sends it.",
   // His own words for how he works (voice notes, line 18): "i ike to check first asess what happend and then come up
   // with plans and i put gaurdrails so same thing does not happen twice". Cut in round 2 (2 Nov: 3 of 4 round 1 readers
   // flagged it as a slogan) without his yes; back in round 6 (2 Nov), his keep or cut asked. 3 Nov: reworded at his
@@ -90,10 +90,12 @@ export const AGENTS: { label: string; note: string; lanes: { agents: string; per
     { name: "sent by the tool", lane: "tool" },
   ],
   lines: [
-    "Since 16 Oct my Claude Code agents have drafted follow-ups to leads who replied with interest to our outbound.",
+    // 2 Jan 2027 (his yes to the recount): since 25 Nov most drafts come from an n8n workflow calling Claude, and most were
+    // for a client, so "AI drafters I built"; one send needs no approval, and it is said.
+    "Since 16 Oct AI drafters I built have written follow-ups for the agency and a client.",
     // "a graded test on my agents' drafts" is in the skills section's Not yet line, and the sub line says 40 steps have
     // no test.
-    "A person edits and approves each draft before it sends.",
+    "A person approves the drafts, with one exception: when a lead accepts a call time we offered, the system books it and sends the confirmation itself.",
   ],
 };
 
@@ -135,14 +137,14 @@ export const SPLIT = {
   bots: [
     "a free mail-server check cut 28% of a 34,044-company market before a single credit was spent",
     "Claygent checked 24,506 companies at about 0.18 credits each",
-    "my Claude Code agents have drafted follow-ups since 16 Oct",
+    "AI drafters I built have written follow-ups since 16 Oct",
     "our inbox bot scores every sending inbox 0 to 100; about 350 are tracked, as of 2 Nov",
-    "error alerts on 40 live n8n workflows, as of 14 Oct",
+    "error alerts on 72 of our 91 live n8n workflows, as of 2 Jan",
     "the list check blocks duplicates, do-not-contact and recent contact; a person reads a sample",
   ],
   person: [
     { call: "My 90% bar on a sample of 50", why: "my agents' company picks matched a second Claude session on 43 of 50, so I held the list until a fix passed 47 of 50 new ones" },
-    { call: "Each follow-up send needs a person's yes" },
+    { call: "Approving the follow-up drafts", why: "people rewrote 81 of the 120 drafts they sent from Slack; the one exception is confirming a call time we offered and the lead accepted" },
     { call: "A person decides what we buy and what we retire", why: "the bot never orders, renews or retires anything by itself" },
     { call: "Turning a mistake into a check", why: "a merge once put emails on the wrong people; now the list check blocks a list where one email address sits on two people" },
   ] as { call: string; why?: string }[],
@@ -222,7 +224,8 @@ export const HABITS: Habit[] = [
     lines: [
       "Each wrong refusal costs twice: we paid for that email, then pay the next provider.",
       "Before switching, I ran old and new rules on all 2,376 past emails: 77 more passed and no old pass was lost.",
-      "I built the rules from those 123, and no one has checked yet whether the 77 are the right people.",
+      // 2 Jan 2027: an AI review of the 77 (63 right, 0 wrong, 14 can't tell).
+      "I built the rules from those 123; an AI review found 63 of the 77 look right, none clearly wrong and 14 unclear; no person has checked them.",
     ],
     checked: "checked against: the old rules' answers",
     story: EMAILS,
@@ -317,9 +320,9 @@ export const FAILURES: { stories: Story[] } = {
       found:
         "So I split 505,461 of our sends by the receiving company's mail server. Mimecast domains bounced 5.1%. Barracuda 2.4%. Google 0.5%.",
       tested:
-        "Now a DNS check (a free lookup of which mail server a company uses) runs before any paid email lookup and skips the servers that bounce. The order's pinned in tests, because a company can put a security gateway in front of its Microsoft mail, and then the gateway is the one that decides. On the 34,044-company market it cut 28% before a single credit was spent, and in the first 9 days of daily runs it skipped 2,800+ people before a paid lookup. It's a trade-off: most mail to those servers still lands, but bounces put the sending domains at risk, so those servers are always skipped; each client's list of allowed servers decides the rest.",
+        "Now a DNS check (a free lookup of which mail server a company uses) runs before any paid email lookup and skips the servers that bounce. The order's pinned in tests, because a company can put a security gateway in front of its Microsoft mail, and then the gateway is the one that decides. On the 34,044-company market it cut 28% before a single credit was spent, and in its first two weeks of daily runs it skipped about 2,800 people before a paid lookup. It's a trade-off: most mail to those servers still lands, but bounces put the sending domains at risk, so those servers are always skipped; each client's list of allowed servers decides the rest.",
       changed:
-        "Bounces on the lists I built went from 2.74% (8,649 leads) to 0.73% (2,047 leads) after the check went in. A teammate's lists, loaded without it, went from 2.26% to 2.09% over the same weeks. With gateway leads taken out of both periods, mine still went from 1.31% to 0.49%. Not all of that drop is this one check, so I say after, not because.",
+        "Bounces on the lists I built went from 2.74% (8,649 leads) to 0.73% (2,047 leads) after the check went in. On one client's lists loaded after that, 0.9% bounced (47 of 5,374 leads, to 11 December). A teammate's lists, loaded without it, went from 2.26% to 2.09% over the same weeks. With gateway leads taken out of both periods, mine still went from 1.31% to 0.49%. Not all of that drop is this one check, so I say after, not because.",
     },
   ],
 };
@@ -349,10 +352,10 @@ export const PIPELINE_STEPS: { label: string; note: string; steps: Step[] } = {
     // 1 Nov: "multi-provider", never "cheapest first" (the 12,030 batch ran one provider first; SOURCES.md row 19).
     { name: "find emails", what: "A waterfall of providers, with a cap on each.", check: "The address must match the person at that company, and be verified.", gate: true },
     { name: "list check", what: "Reads the whole list before anything uses it.", check: "Blocks duplicates, one address on two people, do-not-contact, recent contact and shared addresses like info@; a person reads a sample.", gate: true },
-    { name: "write copy", what: "Writes emails that only say what the research found.", check: "Every name and number is traced to the research, and a blind reader must be able to say what's on offer." },
-    { name: "wording variants", what: "Writes a few versions of each line, so the same email doesn't go out word for word to everyone.", check: "Every combination is checked, and a separate judge drops any variant that changes the meaning." },
-    { name: "launch", what: "Builds the campaign in the sending tool as a draft, never started by the script.", check: "Needs a passed list check and every email rendered and read clean before upload.", gate: true },
-    { name: "follow-up", what: "Drafts replies to the people who answer.", check: "The drafts are checked, and a person approves each one before it's sent." },
+    { name: "write copy", what: "Writes emails that only say what the research found.", check: "When AI writes a personal email for one lead, a draft is rejected if a name or number isn't in its research." },
+    { name: "wording variants", what: "Writes a few versions of each line, so the same email doesn't go out word for word to everyone.", check: "Every combination is checked, and a separate judge drops variants that change the meaning (it caught 29 of 31 planted ones)." },
+    { name: "launch", what: "Builds the campaign in the sending tool as a draft, never started by the script.", check: "Needs a passed list check, and every email rendered and read clean, or approved by a person, before upload.", gate: true },
+    { name: "follow-up", what: "Drafts replies to the people who answer.", check: "The drafts are checked and a person approves them; the one exception is confirming a call time we offered and the lead accepted." },
   ],
 };
 
@@ -369,6 +372,8 @@ export type Skill = {
   title: string;
   /** One plain sentence of what he did, with its number. An inline [text](url) link sits at its end. */
   line: string;
+  /** 2 Jan 2027: a second short block under the line, for the comparison or the limit that belongs to its number. */
+  note?: string;
 };
 
 // 9 Nov, late (his ask: "i want this page to act as my portfolio show my edge with ai in gtm space we should not
@@ -384,6 +389,36 @@ export type Skill = {
 // recruiter reads for: the plain results first (bounces, emails found, the market, the Clay workflows), then the AI rows,
 // whose figures now say what happened in words. All three readers stopped at "43 of 50, then 47" as the first tile.
 export const SKILLS: Skill[] = [
+  // 2 Jan 2027 (his yes to the recount): the six builds home shows come first.
+  // 2 Jan 2027 (his yes): one campaign, its own list and topic; the client is never named or hinted at. The
+  // comparison is per person, against the agency's other 22 roundtable campaigns over the same six weeks (7.7 times).
+  { id: "skill-roundtable", title: "A campaign that worked", line: "For one B2B roundtable I built the list and ran the email campaign: 41 positive replies from 1,820 emails; 13 people came, 12 from companies that had replied with interest.", note: "That's more than seven times the rate per person of our other roundtable invites over the same six weeks, with a different list and topic." },
+  // NERD.clay[0] (SOURCES.md row 9: 31 loops across 3 accounts), past tense: the searches paused on 27 Oct.
+  // Jury (9 Nov, late, hiring manager): "3 accounts" read as 3 target accounts, and "until 27 Oct" as broken; NERD.clay[0]
+  // says why it stopped ("paused to save search quota").
+  // 31 Dec 2026: his line, word for word (resume and NERD.clay say the same). 1-29 Dec: 41,204 found, 11,037 qualified,
+  // 1,014 verified emails; a company counts once per client and imported old lists are left out (his private sourcing
+  // answers, section 1). The 18 Dec totals came from a report that wasn't deduplicated: see the corrections log. No
+  // "daily": it runs on his PC and missed days. How it works, the signals lane and the history sit in NERD.clay.
+  // 2 Jan 2027, the note: AI labels, one client; no person has marked a sample yet.
+  { id: "skill-finder", title: "Lead finder", line: "My lead finder searches for companies that fit each of my agency's clients. From 1 to 29 December it found 41,000+ companies, qualified 11,000 and turned up 1,000+ verified work emails.", note: "On 617 rows for one client it passed 121 companies: a separate AI agreed with 114, was unsure about 7, called none wrong. It missed about half the good ones." },
+  // SOURCES.md rows 17 and 18: one batch, never a rate; "multi-provider", never "cheapest first".
+  // 2 Jan 2027: 17,164 of 22,491 looked up. The 12,030 batch stays in NERD.clay and on home's tile.
+  { id: "skill-emails", title: "Finding and checking emails", line: "From October to December I found verified emails for 17,000+ people: 76% of those looked up, after a free mail-server check had already taken some out.", note: "On one client's lists loaded after I screened out high-bounce mail servers, 0.9% bounced (47 of 5,374 leads, to 11 December)." },
+  // SOURCES.md row 33 and the follow-up step (line 13: "daily 09:00 IST since 16 Oct"; the 16 Oct run has drafts).
+  // Never "every morning". Review (2 Nov, truth): the approval is a gate ("approves each draft before it sends"), not a
+  // claim that a person has approved every draft: the run logs list cards waiting unapproved since 23 Oct.
+  // Jury (9 Nov, late, founder): who the follow-ups are for (SOURCES.md row 34, "leads who replied with interest").
+  // 2 Jan 2027: was "AI follow-up agents". Median 1.5 min, 42 of the 77 inside two minutes.
+  { id: "skill-agents", title: "Reply system", line: "When a lead replies with interest, an AI draft goes to Slack: 77 of 85 since 24 November, more than half of those within two minutes.", note: "It has written 526 drafts for 127 people since 16 October. A person approves them; the one exception is confirming a call time we offered and they accepted." },
+  // Proof bank 9 and the fleet section below: "365 of the bot's 386 commits are mine" (so "most", with the teammate
+  // credit beside it), "scores it 0 to 100", "a person decides what we buy". Jury (9 Nov, late, truth): never "scores
+  // about 350": on 2 Nov it scored one client's 72 while about 281 dropped out (the plan lapse); 350 is the tracked count,
+  // in the fleet caption. 28 words.
+  // 2 Jan 2027: 650 of 671 counts his merges, so "are mine"; nothing shows what brought the 50 back.
+  { id: "skill-inbox", title: "Inbox bot", line: "650 of our inbox bot's 671 commits are mine (a teammate built its renewal tracker): it scores our sending inboxes 0 to 100, and a person decides what we buy.", note: "It tracks every inbox whose warm-up score falls below 90: of 85 since mid November, 50 are back above 90 and cleared to send. Most had slipped a few points." },
+  // 2 Jan 2027: the n8n API (91 active, 72 with an error workflow) and the second bot's own log (666 triaged).
+  { id: "skill-alerts", title: "Knowing when it breaks", line: "72 of our 91 live n8n workflows post their own failures to Slack, as of 2 January.", note: "A second bot triaged 666 alerts: it closed 206 that needed no fix, fixed 9, matched 166 to a known problem and passed 285 to me." },
   // 10 Nov (his words, answering the blind readers' top gap, no business result on the page: "for kochi we got 60
   // attendes"). The count is his; the build is in the day-job run folders (22 to 29 Oct: LinkedIn and email invites in
   // five waves, the reply tracker synced by an n8n workflow). The event, its city and its guests stay unnamed, and the
@@ -392,34 +427,19 @@ export const SKILLS: Skill[] = [
   // its 28 Oct export; its Attending column is empty, so the 60 is not on the page until a source shows it.
   // Later the same day, his words: "eveent happened and 45 attended". The count is his; 22 had registered by 28 Oct.
   { id: "skill-event", title: "Event invites", line: "For the agency's own meetup I built the LinkedIn and email invites, sent in five waves, and an n8n reply tracker: 67 people replied and 45 came to the event." },
+  // Jury (9 Nov, late, hiring manager): Checking AI output first, the line that proves the h1; the n8n alerts and the
+  // public Python repo moved to How I test (TESTING), ids kept so DM links still work.
+  // 9 Nov: back the same evening, his call: "i think they add value". Its sentence is HELD.line.
+  { id: "skill-checking", title: "Checking AI output", line: HELD.line },
+  // SOURCES.md rows 11 and 13 and the credits row (about 0.18 each). "checked 24,506", never "qualified"; never beside
+  // 17,056. Round 5 (2 Nov): 3 of 4 round 4 readers asked how a map costs 0 credits, so the row says why (SOURCES.md
+  // row 11: "70,508 rows in 382 queries, search quota only").
+  { id: "skill-clay", title: "Clay and Claygent", line: "I mapped a 34,044-company market for 0 data credits, because Clay's search spends search quota; then Claygent checked 24,506 of them at about 0.18 credits each." },
   // SOURCES.md row 31 and his claims-checked LinkedIn line: his lists 2.74% then 0.73%, said to one decimal as the
   // résumé does, "after", never "because" (with gateway leads out of both periods his drop is 1.31% to 0.49%). The
   // inbox checks: the capabilities index (the DNS auth checker, the daily setup audit with its warm-up checks, the
   // placement testing suite), his own commits from July to November.
   { id: "skill-deliverability", title: "Deliverability", line: "After I screened out high-bounce mail servers, bounces on my lists went from 2.7% to 0.7%; I built DNS, inbox placement and warm-up checks." },
-  // SOURCES.md rows 17 and 18: one batch, never a rate; "multi-provider", never "cheapest first".
-  { id: "skill-emails", title: "Finding emails", line: "My multi-provider waterfall found verified emails for 12,030 of 15,514 decision-makers (78%) in one batch." },
-  // SOURCES.md rows 11 and 13 and the credits row (about 0.18 each). "checked 24,506", never "qualified"; never beside
-  // 17,056. Round 5 (2 Nov): 3 of 4 round 4 readers asked how a map costs 0 credits, so the row says why (SOURCES.md
-  // row 11: "70,508 rows in 382 queries, search quota only").
-  { id: "skill-clay", title: "Clay and Claygent", line: "I mapped a 34,044-company market for 0 data credits, because Clay's search spends search quota; then Claygent checked 24,506 of them at about 0.18 credits each." },
-  // NERD.clay[0] (SOURCES.md row 9: 31 loops across 3 accounts), past tense: the searches paused on 27 Oct.
-  // Jury (9 Nov, late, hiring manager): "3 accounts" read as 3 target accounts, and "until 27 Oct" as broken; NERD.clay[0]
-  // says why it stopped ("paused to save search quota").
-  // 31 Dec 2026: his line, word for word (resume and NERD.clay say the same). 1-29 Dec: 41,204 found, 11,037 qualified,
-  // 1,014 verified emails; a company counts once per client and imported old lists are left out (his private sourcing
-  // answers, section 1). The 18 Dec totals came from a report that wasn't deduplicated: see the corrections log. No
-  // "daily": it runs on his PC and missed days. How it works, the signals lane and the history sit in NERD.clay.
-  { id: "skill-finder", title: "Lead finder", line: "My lead finder searches for companies that fit each of my agency's clients. From 1 to 29 December it found 41,000+ companies, qualified 11,000 and turned up 1,000+ verified work emails." },
-  // Jury (9 Nov, late, hiring manager): Checking AI output first, the line that proves the h1; the n8n alerts and the
-  // public Python repo moved to How I test (TESTING), ids kept so DM links still work.
-  // 9 Nov: back the same evening, his call: "i think they add value". Its sentence is HELD.line.
-  { id: "skill-checking", title: "Checking AI output", line: HELD.line },
-  // SOURCES.md row 33 and the follow-up step (line 13: "daily 09:00 IST since 16 Oct"; the 16 Oct run has drafts).
-  // Never "every morning". Review (2 Nov, truth): the approval is a gate ("approves each draft before it sends"), not a
-  // claim that a person has approved every draft: the run logs list cards waiting unapproved since 23 Oct.
-  // Jury (9 Nov, late, founder): who the follow-ups are for (SOURCES.md row 34, "leads who replied with interest").
-  { id: "skill-agents", title: "AI follow-up agents", line: "Since 16 Oct my Claude Code agents have drafted follow-ups to leads who replied with interest; each send needs a person's yes." },
   // SOURCES.md "CRM builds" row 4 (his 4 Nov "we built it though both of them"): from an agency client's HubSpot, the
   // live check of 30 Oct found 13 leads at 6 excluded companies, 5 already sent the first email; the daily n8n job
   // (06:15 IST since 30 Oct) adds new customers to the sending tool's block list, which stops uploads. 29 words.
@@ -432,12 +452,8 @@ export const SKILLS: Skill[] = [
   // (his 7 Nov wording: "writes last reply date, campaign and lead category into contact properties"), past tense.
   // 18 Dec 2026 (his words: "on hubspot we sync every touch"): the sync now writes every outreach touch, not only reply
   // events, so the row is present tense again; the reply fields are said as where it started.
-  { id: "skill-crm", title: "HubSpot outreach sync", line: "I built an n8n sync that writes every outreach touch into a client's HubSpot; it started by writing the last reply date, campaign and lead category into contact properties." },
-  // Proof bank 9 and the fleet section below: "365 of the bot's 386 commits are mine" (so "most", with the teammate
-  // credit beside it), "scores it 0 to 100", "a person decides what we buy". Jury (9 Nov, late, truth): never "scores
-  // about 350": on 2 Nov it scored one client's 72 while about 281 dropped out (the plan lapse); 350 is the tracked count,
-  // in the fleet caption. 28 words.
-  { id: "skill-inbox", title: "Inbox bot", line: "I built most of our inbox bot (a teammate built its renewal tracker): it scores our sending inboxes 0 to 100, and a person decides what we buy." },
+  // 2 Jan 2027: "every outreach touch" was wrong (12,176 contacts carry a campaign; it is not a log of touches).
+  { id: "skill-crm", title: "HubSpot outreach sync", line: "I built an n8n sync that stamps the campaign and sending mailbox on a client's HubSpot contacts: 12,000+ so far." },
 ];
 
 // ── How I test (9 Nov, late): the second section, right after What I've built ──
@@ -461,11 +477,11 @@ export const TESTING: Skill[] = [
   { id: "test-suite", title: "A test suite", line: "My day-job pipeline's test suite passed 872 tests on 19 Oct, including replays of stored data and old-versus-new runs on past results." },
   // SOURCES.md row 74: 40 is the 14 Oct count (the error workflow was linked that day). The public repo's README: 45
   // tests.
-  { id: "skill-n8n", title: "n8n error alerts", line: "On 14 Oct I put error alerts on 40 live workflows; my public n8n repo runs 45 tests." },
+  { id: "skill-n8n", title: "n8n error alerts", line: "Error alerts cover 72 of our 91 live workflows, as of 2 January; my public n8n repo runs 45 tests." },
   // Jury (9 Nov, late, truth): the replay with its actor, a regression test (Proof bank 8: "when I replayed 13 Oct's data,
   // a day our webhook had dropped a reply, it flagged the miss"), in 27 words.
-  { id: "test-alerts", title: "Knowing when it breaks", line: "A daily health check matches replies and bounces to webhook runs; when I replayed 13 Oct, a day our webhook dropped a reply, it flagged the miss." },
-  { id: "test-gates", title: "Checks before a send", line: "On campaigns I upload myself, my scripts can't upload, start or resume a campaign until every email's facts trace to the research and a fresh AI reader passes it." },
+  { id: "test-alerts", title: "A daily health check", line: "A daily health check matches replies and bounces to webhook runs; when I replayed 13 Oct, a day our webhook dropped a reply, it flagged the miss." },
+  { id: "test-gates", title: "Checks before a send", line: "On campaigns I upload myself, my scripts can't upload, start or resume one until the rule checks pass and AI readers clear the wording; a named person can overrule either." },
   // Jury (9 Nov, late, truth): "My own n8n task tracker" (NERD.testing[0]), so the 149 tests don't read as the agency's
   // workflows'. The agency's 40 live workflows have error alerts (the next row), not tests.
   { id: "test-code", title: "My n8n task tracker", line: "My own n8n task tracker has 149 tests: its JavaScript runs in Node exactly as n8n runs it, and recorded Slack clicks are replayed against the webhook." },
@@ -498,13 +514,19 @@ export const NERD = {
     "My day-job pipeline's test suite passed 872 tests on 19 Oct, in a private repo. They include replays of stored data, old-versus-new runs on past results, and tests for mistakes that reached a draft. One that paid off: a merge once matched rows by position and put email addresses on the wrong people, and now the list check blocks a list where one address sits on two people.",
     // Said of campaigns he uploads himself: ticked rows reach the sending tool without these checks. The eval inventory
     // rates the fresh-reader gates "accuracy unmeasured", so the line says so (review, 2 Nov).
-    "On campaigns I upload myself, each email's names and numbers are traced to the research behind it, and a fresh AI reader with no context reads it cold, as the prospect would. My scripts can't upload, start or resume a campaign until that check passes. That reader has no known-answer test yet.",
+    "On campaigns I upload myself, my scripts can't upload, start or resume a campaign until the rule checks pass, or a named person waives one, and fresh AI readers or a named person clear the wording. When AI writes a personal email for one lead, a draft is rejected if a name or number isn't in its research. Those readers have no known-answer test yet.",
     // Resume bullet 3 ("per-provider caps and a spend ledger").
     "Each paid provider in my pipeline has a cap and every lookup goes into a spend ledger, so a run stops and asks before it goes over.",
     // things-ai-got-confidently-wrong, 11 Aug note. 2 Nov: the October outage line is out until it has a claims-table
     // row. Round 6 (2 Nov): the bars left the home page (its runs showed green while its AI step failed on every new
     // notice since September, a suspended API key), so the line says that instead of pointing at them.
     "My Tender Radar once passed 12 of 12 tests and still crashed every morning for three weeks, because no test opened the new files. [The three-week story](/writing/things-ai-got-confidently-wrong)",
+    // 2 Jan 2027 (his yes): five results recounted at the source that day. "After", never "because".
+    "Fresh AI readers have checked 7,819 versions of my email sequences, written for about 3,200 people, and refused 2,195 at least once.",
+    "Two AI readers, blind to each other, graded 98 small tests of buying-signal sources. 56 scored under 80%, and most of those stayed off.",
+    "My campaign assistant named a false winner in 4% of 6,000 made-up campaigns with no real difference. A plain test did in 22%.",
+    "Since mid October, nobody who replied got another campaign email in the next 30 days (0 of 243). Before, 19 of 431 did.",
+    "Before 16 October, 92 of 21,775 leads loaded had already bounced once. After I blocked every old bounce, it was 4 of 16,019.",
   ],
   clay: [
     // SOURCES.md row 9 (31 loops enabled across 3 accounts); the lead finder in the past tense, paused 27 Oct. 2 Nov: no
@@ -512,23 +534,23 @@ export const NERD = {
     "It started as 31 Clay workflows across 3 accounts, finding new people on a schedule. The searches paused on 27 Oct to save search quota; the lead finder came back in December. Each Clay workflow served one account, wrote its people to Clay Audiences (Clay's saved lists) so nobody was found twice, and posted them to n8n by webhook.",
     // 18 Dec 2026, his words on how it works; 31 Dec 2026, his line around them (the skill-finder row's two sentences).
     // Never name a client.
-    "My lead finder searches for companies that fit each of my agency's clients. An AI judge checks fit from each company's website, then it finds the right buyers and verifies their emails within set spend limits. A signals lane scans qualified companies for buying signals (new leaders, open roles, recent news, running ads) and moves those companies to the front of the line. From 1 to 29 December it found 41,000+ companies, qualified 11,000 and turned up 1,000+ verified work emails.",
+    "My lead finder searches for companies that fit each of my agency's clients. An AI judge checks fit from each company's website, then it finds the right buyers and verifies their emails within set spend limits. A signals lane scans qualified companies for buying signals (new leaders, open roles and running ads) and moves those companies to the front of the line. From 1 to 29 December it found 41,000+ companies, qualified 11,000 and turned up 1,000+ verified work emails.",
     // 18 Dec 2026 (his words: "account based program for thier whole tam and getting those specific signals for them";
     // "we are building a buying commite that lets us get insight of how desicion would be made and we are also checking
     // continuously that they still work there and all of their activity inside the company and industry"). His approved
     // wording, word for word. Being built: present tense, no results, and the client (an agency client) is never named.
-    "I'm running an account-based program for one of our clients across their whole TAM, tracking the buying signals they care about. At each account we map the buying committee to see how decisions get made, keep checking that each person still works there, and follow their activity in the company and their industry.",
+    "For one client's list of target accounts, I map the likely buying committee, check in batches that people still work there, and collect dated public events about each company.",
     // 3 Nov evening, his yes: the line that said the free check figure's numbers in words is cut; the figure above
     // carries every number and caveat it had (FREE_CHECK; tests/how.test.mjs keeps the line as its source).
     // SOURCES.md rows 17 and 18: one batch, never a rate. "multi-provider", never "cheapest first".
-    "In one batch, verified emails for 12,030 of 15,514 decision makers (78%), from a multi-provider waterfall with a cap per provider.",
+    "In one batch, verified emails for 12,030 of 15,514 decision makers (78%), from a multi-provider waterfall with a cap per provider. From October to December: 17,000+ people with a verified email, 76% of those looked up, after a free mail-server check had already taken some out.",
     "Claygent prompts live as code: one shared template, five segments, built by a script, and tested against companies I labelled by hand, after reading its misses, before the 24,506-company run.",
     // Review (2 Nov, truth): the Clay lookalike workflow is live, its n8n caller a prototype, so "I built a Clay
     // workflow"; the line before already says Clay posted people to n8n.
     "I built a Clay workflow that takes a company from n8n by webhook and posts its lookalikes back.",
     // SOURCES.md's HubSpot section (2 Nov). "No Salesforce" (his profile). 18 Dec 2026 (his words: "on hubspot we sync
     // every touch"): every outreach touch now, so the reply fields are said as where it started.
-    "Through n8n, every outreach touch now goes into the client's HubSpot. It started with reply events from the sending tool, written into contact properties: last reply date, campaign and lead category.",
+    "Through n8n, the campaign and sending mailbox are stamped on a client's HubSpot contacts: 12,000+ so far.",
   ],
 };
 
@@ -616,8 +638,9 @@ export type InboxStage = {
   name: string;
   /** The drawing's grey line under the name. */
   sub: string;
-  /** bot: an ink dot (the bot does it). test: an open dot (being tested). person: circled in red (a person decides). */
-  who: "bot" | "test" | "person";
+  /** bot: an ink dot (the bot does it). person: circled in red (a person decides). 2 Jan 2027: the open dot (a test) is
+      gone with the warm-up test, which never got a recorded result. */
+  who: "bot" | "person";
   /** Behind the click. */
   detail: string;
 };
@@ -654,16 +677,16 @@ const INBOX_STAGES: InboxStage[] = [
     sub: "0 to 100, daily",
     who: "bot",
     detail:
-      "A daily job pulls every inbox from Smartlead and scores it 0 to 100: up to 45 points for placement tests, 25 for bounces, 20 for connection and DNS and 10 for warm-up, with a letter grade from A to D. Its first full run, on 3 Jul, scored and graded 442 inboxes.",
+      "A daily job pulls every inbox it can read from Smartlead and scores it 0 to 100: up to 45 points for placement tests, 25 for bounces, 20 for connection and DNS and 10 for warm-up, with a letter grade from A to D. Its first full run, on 3 Jul, scored and graded 442 inboxes.",
   },
   // The fleet watch (10:30 daily, no switch; posts only problems that start, each with what to do) and its 12 kinds; SPF,
   // DKIM and DMARC inside the daily sync; the Monday blocklist check (Spamhaus DBL, SURBL, URIBL).
   {
     name: "watch",
-    sub: "12 kinds of problem",
+    sub: "16 kinds of problem",
     who: "bot",
     detail:
-      "A daily fleet watch looks for 12 kinds of problem and posts only the new ones, each with a suggested fix. They include warm-up switched off, a disconnected inbox, bounces of 4% or more on a domain, a domain on a blocklist, and an inbox in a campaign before its ready date. Every day the bot also checks each domain's SPF, DKIM and DMARC, and every week it checks every domain against 3 blocklists.",
+      "A daily fleet watch looks for 16 kinds of problem; the daily post covers the 8 that need action, only the new ones, each with a suggested fix. The 16 include warm-up switched off, a disconnected inbox, bounces of 4% or more on a domain, a domain on a blocklist, and an inbox in a campaign before its ready date. Every day the bot also checks each domain's SPF, DKIM and DMARC, and every week it checks every domain against 3 blocklists.",
   },
   // His standup, 2 Nov, in the past tense ("I did a test on a subset of inboxes"): a test on the agency's own inboxes
   // that raises or lowers each inbox's warm-up from placement tests, how it does in active campaigns and in warm-up; "by
@@ -672,10 +695,10 @@ const INBOX_STAGES: InboxStage[] = [
   // warm-up).
   {
     name: "warm-up",
-    sub: "a test, as of 2 Nov",
-    who: "test",
+    sub: "watched below 90",
+    who: "bot",
     detail:
-      "Smartlead does the warming itself. As of 2 Nov I was testing a change on a subset of the agency's own inboxes: it raises or lowers each inbox's warm-up from its placement tests, how it does in live campaigns and how it does in warm-up. I expected results by the end of that week, and it goes to every inbox only if it works.",
+      "Smartlead does the warming itself. The bot tracks every inbox whose warm-up score drops below 90 until it recovers. In November we cut 32 of them to 10 warm-up emails a day; I have no proof yet that the cut helps.",
   },
   // The kill rule (agreed 8 Oct; a warning only, a person decides and acts): two strikes 7 or more days apart, one test
   // under 50% on 20 or more seeds, or a failing domain; its binomial note (about 17%, near 3%); the first live run, 33 to
@@ -699,11 +722,10 @@ const INBOX_STAGES: InboxStage[] = [
   },
 ];
 
-const INBOX_KEY = { bot: "the bot does it", test: "being tested", person: "a person decides" };
+const INBOX_KEY = { bot: "the bot does it", person: "a person decides" };
 // The kill rule's binomial note, said plainly: "a good inbox" is one that truly lands 85% in the inbox.
 const INBOX_NOTE = "one test wrongly flags a good inbox about 17% of the time; two strikes, about 3%";
 const INBOX_GATES = INBOX_STAGES.flatMap((s, i) => (s.who === "person" ? [i + 1] : []));
-const INBOX_TEST = INBOX_STAGES.findIndex((s) => s.who === "test") + 1;
 
 /** A stage's bold head behind the click: "Order, a person decides." */
 export const stageHead = (s: InboxStage) => `${s.name[0].toUpperCase()}${s.name.slice(1)}, ${INBOX_KEY[s.who]}.`;
@@ -714,11 +736,11 @@ export const INBOX = {
   key: INBOX_KEY,
   note: INBOX_NOTE,
   /** The drawing's reading, built from what it draws, so the markdown copy prints every drawn word. */
-  label: `Our inbox bot, stage by stage: ${INBOX_STAGES.map((s, i) => `${i + 1} ${s.name}, ${s.sub}.`).join(" ")} Steps ${INBOX_GATES.slice(0, -1).join(", ")} and ${INBOX_GATES.at(-1)} are circled in red: ${INBOX_KEY.person}. A dot means ${INBOX_KEY.bot}; step ${INBOX_TEST}'s open dot means ${INBOX_KEY.test}. Red note: ${INBOX_NOTE}.`,
+  label: `Our inbox bot, stage by stage: ${INBOX_STAGES.map((s, i) => `${i + 1} ${s.name}, ${s.sub}.`).join(" ")} Steps ${INBOX_GATES.slice(0, -1).join(", ")} and ${INBOX_GATES.at(-1)} are circled in red: ${INBOX_KEY.person}. A dot means ${INBOX_KEY.bot}. Red note: ${INBOX_NOTE}.`,
   // The inventory's count, read from the bot's database on 2 Nov: about 72 + 281 tracked inboxes.
   caption: "About 350 sending inboxes tracked, as of 2 Nov.",
   // His wording (3 Nov), and git's count (the bot's log, 3 Nov: 343 commits plus his 22 pull-request merges, of 386).
-  credit: "My teammate built its renewal tracker; I improved it and built the rest: 365 of the bot's 386 commits are mine.",
+  credit: "My teammate built its renewal tracker; I improved it and built the rest: 650 of the bot's 671 commits are mine.",
   summary: "How the inbox bot works",
   // The inventory's missing list, said once: a person places each order, renewals are the providers' own, retiring is
   // a person's button.
@@ -765,6 +787,12 @@ export const LIVE: { items: LiveItem[]; privacy: string; log: LogEntry[] } = {
   // records; tests/how.test.mjs warns when the newest is more than 21 days old. The two 1 Nov entries carry no commit
   // link: that commit's diff shows old comments with internal folder names (decision 4).
   log: [
+    {
+      // 2 Jan 2027 (his yes): a field-by-field count in the client's HubSpot.
+      id: "log-2027-01-02-hubspot",
+      date: "2027-01-02",
+      text: "Corrected my HubSpot line: the sync stamps the campaign and mailbox on each contact. It doesn't log every touch.",
+    },
     {
       // 31 Dec 2026 (his words: both "came from one day's Slack report that wasn't deduplicated, so remove both").
       id: "log-2026-12-31-lead-finder",
@@ -993,17 +1021,19 @@ export const VISUAL = {
 export const FIGS: Record<string, string> = {
   "skill-event": "67 replies, 45 attended",
   "skill-checking": "Held a list under my 90% bar",
-  "skill-agents": "A person's yes on every send",
-  "skill-inbox": "Inboxes scored 0 to 100",
+  "skill-roundtable": "41 positive replies from 1,820 emails",
+  "skill-agents": "77 of 85 replies drafted",
+  "skill-inbox": "650 of 671 commits",
+  "skill-alerts": "72 of 91 workflows report failures",
   "skill-finder": "11,000 companies qualified",
   "skill-clay": "34,044 companies, 0 data credits",
-  "skill-emails": "78% of 15,514 found",
+  "skill-emails": "Verified emails for 17,000+ people",
   "skill-deliverability": "Bounces 2.7% to 0.7%",
   "skill-exclusions": "13 live leads removed",
-  "skill-crm": "Every outreach touch in HubSpot",
+  "skill-crm": "12,000+ HubSpot contacts stamped",
   "test-suite": "872 tests",
   "test-code": "149 tests",
-  "skill-n8n": "Alerts on 40 workflows",
+  "skill-n8n": "Alerts on 72 workflows",
   "test-alerts": "Flagged a dropped reply",
   "skill-python": "60 tests, a release gate",
   "test-gates": "Blocks an unchecked send",
@@ -1021,7 +1051,8 @@ export const moreLabel = (rest: { title: string }[]) => `${rest.length} more: ${
 // 31 Dec 2026 (his go): picked by id, no longer the first four. The lead finder leads (his newest result), and the two
 // HubSpot builds are in; bounces, emails found and the Clay market are out of the tiles because the Work section right
 // below prints the same numbers with their caveats (data/portfolio.ts JOBS, FREE_CHECK). /how-i-build keeps all ten.
-const HOME_ROWS = ["skill-finder", "skill-event", "skill-crm", "skill-exclusions"];
+// 2 Jan 2027 (his yes): six builds, the campaign first; the event and both HubSpot rows are on /how-i-build only.
+const HOME_ROWS = ["skill-roundtable", "skill-finder", "skill-emails", "skill-agents", "skill-inbox", "skill-alerts"];
 export const HOME_BUILT = {
   id: "systems",
   rows: HOME_ROWS.map((id) => SKILLS.find((s) => s.id === id)!),

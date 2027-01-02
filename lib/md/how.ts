@@ -106,7 +106,7 @@ export function howMarkdown(): string {
     ...(VISUAL.heroLinks.length ? [list(VISUAL.heroLinks.map((l) => link(bare(l.label), href(l.href))))] : []),
 
     `## ${K.skills}`,
-    list(SKILLS.map((s) => `**${s.title}**: ${md(s.line)}`)),
+    list(SKILLS.map((s) => `**${s.title}**: ${md(s.line)}${s.note ? ` ${s.note}` : ""}`)),
     `### ${NERD.summary}`,
     para(`Drawing: ${PIPELINE_STEPS.label}`),
     para(pen(PIPELINE_STEPS.note)),
